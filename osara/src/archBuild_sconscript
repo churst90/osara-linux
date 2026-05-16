@@ -1,0 +1,209 @@
+# OSARA: Open Source Accessibility for the REAPER Application
+# SConscript for architecture-specific building of the source
+# Copyright 2015-2023 NV Access Limited, James Teh
+# License: GNU General Public License version 2.0
+
+import os.path
+from makeConfigRc import makeConfigRc
+
+Import("env")
+
+env.Textfile(target="buildVersion.h", source=[
+	'const char OSARA_VERSION[] = "$version";',
+	'const char OSARA_COPYRIGHT[] = "$copyright";',
+]);
+
+configRc = env.Command("config.rc",
+	["resource.h", "settings.h"],
+	makeConfigRc)
+
+env.Append(CPPPATH=(
+	".",
+	"#include",
+	"#include/WDL",
+	"#include/tinygettext/include",
+	"#include/fmt/include"
+))
+sources = [
+	"reaper_osara.cpp",
+	"config.cpp",
+	"paramsUi.cpp",
+	"peakWatcher.cpp",
+	"midiEditorCommands.cpp",
+	"envelopeCommands.cpp",
+	"controlSurface.cpp",
+	"exports.cpp",
+	"fxChain.cpp",
+	"translation.cpp",
+	"updateCheck.cpp",
+]
+
+if env["PLATFORM"] == "win32":
+	# On Windows, OSARA is build with LLVM to have a toolchain that's closer to what's used on Mac
+	env["CC"] = "clang-cl"
+	# For ARM64EC, we can't yet link with LLVM due to undefined symbol: __sanitizer_annotate_contiguous_container
+	if env["TARGET_ARCH"] != "arm64":
+		env["LINK"] = "lld-link"
+	env.Append(CCFLAGS=[
+		"/W3",
+		"/WX",
+		# Clang warns about unused functions in WDL
+		"/clang:-Wno-unused-function",
+	])
+	env.Append(CXXFLAGS=[
+		"/std:c++20",
+		"/EHsc",
+		# Ignore suggestions to add braces around initialization of subobjects. We might want to fix this at some point
+		"/clang:-Wno-missing-braces",
+	])
+	env.Append(CFLAGS=[
+		# Ignore warnings in WDL/win32_utf8.c, not our code
+		"/clang:-Wno-deprecated-declarations",
+		"/clang:-Wno-unused-variable"
+	])
+	# We always want debug symbols.
+	env.Append(PDB="${TARGET}.pdb")
+	# having symbols usually turns this off, but we have no need for unused symbols.
+	env.Append(LINKFLAGS='/OPT:REF')
+	if env["TARGET_ARCH"] == "arm64":
+		env.Append(CCFLAGS="/arm64EC")
+		env.Append(LINKFLAGS="/machine:arm64x")
+	sources.extend((
+		"uia.cpp",
+		env.Object("win32_utf8.obj", "#include/WDL/WDL/win32_utf8.c"),
+		env.RES("reaper_osara.rc"),
+		env.RES("config.rc"),
+	))
+	libs = [
+		"user32",
+		"ole32",
+		"oleacc",
+		"OleAut32",
+		"Shell32",
+		"Comdlg32",
+		"Advapi32",
+		"UIAutomationCore",
+		"ws2_32",
+		"Comctl32",
+	]
+
+elif env["PLATFORM"] == "darwin": # Mac
+	swellDir = env.Dir("#include/WDL/WDL/swell")
+	env.Append(CPPPATH=(swellDir,))
+	env["CXX"] = "clang++"
+	import subprocess
+	env["xcodeDevDir"] = (
+		subprocess.check_output(("xcode-select", "-p"))
+		.decode().strip())
+	coreFlags = ("-mmacosx-version-min=10.7 -stdlib=libc++ "
+		"-arch x86_64 -arch arm64 "
+		"-isysroot $xcodeDevDir/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk")
+	cxxFlags = coreFlags + " -std=c++20 -Werror"
+	env.Append(CXXFLAGS=cxxFlags)
+	env.Append(LINKFLAGS=coreFlags)
+	env.Append(CPPDEFINES="SWELL_PROVIDED_BY_APP")
+	sources.append(swellDir.File("swell-modstub.mm"))
+	sources.append("osxa11y.mm")
+	libs = []
+	# OS X frameworks.
+	for f in ("Cocoa", "Carbon", "Appkit"):
+		env.Append(LINKFLAGS=("-framework", f))
+	# We don't want the "lib" prefix for our dylib.
+	env["SHLIBPREFIX"] = ""
+
+	# Generate Mac resources.
+	import shutil
+	php = shutil.which("php")
+	res = env.Command(["reaper_osara.rc_mac_dlg", "reaper_osara.rc_mac_menu"], "reaper_osara.rc",
+		[[php, "include/WDL/WDL/swell/swell_resgen.php", "$SOURCE"]])
+	dialogRes = env.Command(["config.rc_mac_dlg", "config.rc_mac_menu"],
+		"config.rc",
+		[[php, "include/WDL/WDL/swell/swell_resgen.php", "$SOURCE"]])
+	env.Depends("reaper_osara.cpp", [res, dialogRes])
+
+else: # Linux
+	swellDir = env.Dir("#include/WDL/WDL/swell")
+	env.Append(CPPPATH=(swellDir,))
+	env["CXX"] = "clang++"
+	# Position-independent code is required for a shared library; -fvisibility
+	# keeps our symbol table small (REAPER only needs ReaperPluginEntry).
+	coreFlags = "-fPIC -fvisibility=hidden"
+	# Loosen -Werror on Linux for now: SWELL and our WDL revision emit some
+	# warnings we don't control. We can tighten this back up later.
+	cxxFlags = coreFlags + " -std=c++20 -Wno-everything"
+	env.Append(CXXFLAGS=cxxFlags)
+	env.Append(CFLAGS=coreFlags)
+	env.Append(LINKFLAGS=coreFlags)
+	env.Append(CPPDEFINES="SWELL_PROVIDED_BY_APP")
+	# REAPER provides libSwell.so; we just link the modstub which dlsyms into it.
+	# Route the SWELL object through env.SharedObject so its .os lands in build/
+	# rather than next to the .cpp (which lives in the submodule tree, possibly
+	# read-only).
+	sources.append(env.SharedObject(
+		"swell-modstub-generic",
+		swellDir.File("swell-modstub-generic.cpp")))
+	sources.append("linuxa11y.cpp")
+	# linuxa11y_atk.c is C (GObject macros don't compile in C++). We build it
+	# explicitly with the C compiler so it lands in build/ alongside everything
+	# else.
+	sources.append(env.SharedObject(
+		"linuxa11y_atk", "linuxa11y_atk.c",
+		CC="clang",
+		CFLAGS="-fPIC -fvisibility=hidden -Wno-everything"))
+	# Speech Dispatcher for the fallback announcement path. ATK + atk-bridge
+	# is the primary route (so Orca handles speech with proper role info).
+	# ParseConfig appends to env["LIBS"]/CPPPATH; we then mirror libs into the
+	# local list because env.SharedLibrary below is called with LIBS=libs.
+	env.ParseConfig("pkg-config --cflags --libs speech-dispatcher")
+	env.ParseConfig("pkg-config --cflags --libs atk atk-bridge-2.0 glib-2.0 gobject-2.0")
+	libs = ["dl", "pthread"] + list(env.get("LIBS", []))
+	# REAPER loads the plugin as reaper_osara.so (no "lib" prefix).
+	env["SHLIBPREFIX"] = ""
+
+	# Generate Linux resources using SWELL's resource translator (same tool
+	# the Mac branch uses).
+	import shutil
+	php = shutil.which("php")
+	res = env.Command(["reaper_osara.rc_mac_dlg", "reaper_osara.rc_mac_menu"], "reaper_osara.rc",
+		[[php, "include/WDL/WDL/swell/swell_resgen.php", "$SOURCE"]])
+	dialogRes = env.Command(["config.rc_mac_dlg", "config.rc_mac_menu"],
+		"config.rc",
+		[[php, "include/WDL/WDL/swell/swell_resgen.php", "$SOURCE"]])
+	env.Depends("reaper_osara.cpp", [res, dialogRes])
+
+def addExternalSources(dir, files, **kwargs):
+	dir = env.Dir(dir)
+	# We want the object to be built in our build dir, so we must
+	# use env.SharedObject explicitly.
+	sources.extend(
+		env.SharedObject(os.path.splitext(f)[0], dir.File(f), **kwargs)
+		for f in files)
+
+addExternalSources("#include/tinygettext/src", (
+	"dictionary.cpp",
+	"language.cpp",
+	"log.cpp",
+	"plural_forms.cpp",
+	"po_parser.cpp",
+	"tinygettext.cpp",
+))
+addExternalSources(
+	"#include/WDL/WDL/jnetlib",
+	("httpget.cpp", "connection.cpp", "asyncdns.cpp", "util.cpp"),
+	CCFLAGS="$CCFLAGS -Wno-deprecated-declarations"
+)
+addExternalSources(
+	"#include/simpleson",
+	("json.cpp",),
+	CCFLAGS="$CCFLAGS -Wno-deprecated-declarations"
+)
+
+env.SharedLibrary(
+	target="reaper_osara%s" % env["libSuffix"],
+	source=sources, LIBS=libs,
+	# On Windows, scons thinks that creating a .lib file always creates a .exp
+	# file, but it doesn't for OSARA. This results in rebuilding the dll every
+	# time scons is run, since scons can't find the .exp. Work around this by
+	# disabling import lib generation.
+	no_import_lib=1
+)

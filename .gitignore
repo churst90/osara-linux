@@ -1,0 +1,19 @@
+# Original upstream zipball — fetched by setup.sh, not part of source.
+osara-master.zip
+
+# OSARA build artifacts (scons output).
+osara/build/
+
+# Submodule trees — populated by fetch-submodules.sh; belong to other repos.
+osara/include/
+
+# atk-probe build output.
+atk-probe/probe
+atk-probe/*.o
+
+# Editor / OS artifacts.
+*.swp
+.DS_Store
+
+# REAPER / Orca debug logs that might get dropped here.
+*.log

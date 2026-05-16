@@ -1,0 +1,14 @@
+*.dll
+*.exp
+*.lib
+*.obj
+*.res
+.sconsign.dblite
+build
+*.exe
+.DS_Store
+*.dmg
+*.rc_mac_*
+__pycache__
+locale/*.pot
+*.bak

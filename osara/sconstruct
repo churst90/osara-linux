@@ -1,0 +1,76 @@
+# OSARA: Open Source Accessibility for the REAPER Application
+# SConstruct
+# Copyright 2015-2025 NV Access Limited, James Teh
+# License: GNU General Public License version 2.0
+
+import os
+from makePot import makePot
+import multiprocessing
+
+vars = Variables()
+vars.Add("version", "The version of this build", "unknown")
+vars.Add("publisher", "The publisher of this build", "unknown")
+env = DefaultEnvironment(tools=[],
+	variables=vars,
+	copyright="Copyright (C) 2014-2025 NV Access Limited, James Teh & other contributors",
+)
+
+# Make sure to run the build on multiple threads so it runs faster
+env.SetOption('num_jobs', multiprocessing.cpu_count())
+print("Building using {} jobs".format(env.GetOption('num_jobs')))
+
+if env["PLATFORM"] == "win32":
+	for arch, suffix in (
+		("x86", "32"),
+		("x86_64", "64"),
+		("arm64", "_arm64ec"),
+	):
+		archEnv = Environment(tools=["msvc", "mslink", "textfile"],
+			TARGET_ARCH=arch, HOST_ARCH=arch, libSuffix=suffix,
+			version=env["version"], copyright=env["copyright"],
+			# Hack around an odd bug where some tool after msvc states that static and shared objects are different.
+			STATIC_AND_SHARED_OBJECTS_ARE_THE_SAME=1)
+		archEnv.SConscript("src/archBuild_sconscript",
+			exports={"env": archEnv},
+			variant_dir="build/%s" % arch, duplicate=False)
+	configRc = "build/x86_64/config.rc"
+
+	installer = env.Command("installer/osara_${version}.exe", ["installer/osara.nsi", "build"],
+		[[
+            os.path.join("include", "nsis", "NSIS", "makensis.exe"),
+            "/V2",
+            "/DVERSION=$version",
+            '/DPUBLISHER="$publisher"',
+            '/DCOPYRIGHT="$copyright"',
+            "/DOUTFILE=${TARGET.abspath}",
+            "$SOURCE"
+        ]])
+
+elif env["PLATFORM"] == "darwin": # Mac
+	archEnv = Environment(tools=["clangxx", "applelink", "textfile"],
+		libSuffix="", version=env["version"], copyright=env["copyright"])
+	archEnv.SConscript("src/archBuild_sconscript",
+		exports={"env": archEnv},
+		variant_dir="build", duplicate=False)
+	installer = env.Command("installer/osara_${version}.zip", ["installer/mac/build.sh", "build"],
+		[["$SOURCE", "$version"]])
+	configRc = "build/config.rc"
+
+else: # Linux (and other POSIX). No installer target — just produce the .so.
+	# Include both "cc" (C builder for linuxa11y_atk.c) and "clangxx" (C++ builder).
+	archEnv = Environment(tools=["cc", "clangxx", "gnulink", "textfile"],
+		libSuffix="", version=env["version"], copyright=env["copyright"])
+	archEnv["CC"] = "clang"
+	archEnv.SConscript("src/archBuild_sconscript",
+		exports={"env": archEnv},
+		variant_dir="build", duplicate=False)
+	installer = archEnv.File("build/reaper_osara.so")
+	configRc = "build/config.rc"
+
+env.Alias("installer", installer)
+env.Default(installer)
+
+pot = env.Command("locale/osara_${version}.pot",
+	[env.Glob("src/*.cpp"), env.Glob("src/*.rc"), configRc],
+	makePot)
+env.Alias("pot", pot)

@@ -1,0 +1,15 @@
+[submodule "include/WDL"]
+	path = include/WDL
+	url = https://github.com/justinfrankel/WDL.git
+[submodule "include/tinygettext"]
+	path = include/tinygettext
+	url = https://github.com/jcsteh/tinygettext
+[submodule "include/fmt"]
+	path = include/fmt
+	url = https://github.com/fmtlib/fmt
+[submodule "include/simpleson"]
+	path = include/simpleson
+	url = https://github.com/gregjesl/simpleson
+[submodule "include/nsis"]
+	path = include/nsis
+	url = https://github.com/nvaccess/nsis-build

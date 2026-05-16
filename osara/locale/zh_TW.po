@@ -1,0 +1,3501 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Crowdin-Project: osara\n"
+"X-Crowdin-Project-ID: 442894\n"
+"X-Crowdin-Language: zh-TW\n"
+"X-Crowdin-File: osara.po\n"
+"X-Crowdin-File-ID: 4\n"
+"Project-Id-Version: osara\n"
+"Language-Team: Chinese Traditional\n"
+"Language: zh_TW\n"
+"PO-Revision-Date: 2026-05-15 19:57\n"
+
+msgid "enabled"
+msgstr "已啟用"
+
+#. A recording mode.
+msgid "disabled"
+msgstr "已停用"
+
+msgid "OSARA: Toggle"
+msgstr "OSARA: 切換"
+
+msgid "OSARA: Enable"
+msgstr "OSARA: 啟用"
+
+msgid "OSARA: Disable"
+msgstr "OSARA: 停用"
+
+msgctxt "optimal REAPER configuration"
+msgid "Would you like to adjust REAPER preferences for optimal compatibility with screen readers? Choosing yes will make the following changes:"
+msgstr "您想調整 REAPER 偏好設定以獲得與螢幕閱讀器的最佳相容性嗎？選擇是將進行以下更改："
+
+msgctxt "optimal REAPER configuration"
+msgid "1. Undock the Media Explorer so that it gets focus when opened."
+msgstr "1. 預設取消停靠媒體資源管理器，以便它在開啟時獲得焦點。"
+
+msgctxt "optimal REAPER configuration"
+msgid "2. Enable closing Media Explorer using the escape key."
+msgstr "2. 啟用ESC退出鍵關閉媒體總管"
+
+msgctxt "optimal REAPER configuration"
+msgid "3. Enable legacy file browse dialogs, so that REAPER specific options in the Open and Save As dialogs can be reached with the tab key."
+msgstr "3. 啟用舊檔案瀏覽對話框，以便可以使用 Tab 鍵存取「開啟」和「另存為」對話框中的 REAPER 特定選項。"
+
+msgctxt "optimal REAPER configuration"
+msgid "4. Enable the space key to be used for check boxes and buttons in various windows, wherever that's more convenient than space playing the project."
+msgstr "4. 啟用空格鍵可用於各種視窗中的複選框和按鈕，"
+
+msgctxt "optimal REAPER configuration"
+msgid "5. Show text labels to indicate parallel, offline and bypassed in the FX list."
+msgstr "5. 顯示文字以指示 FX 列表中的並行、離線和旁通。"
+
+msgctxt "optimal REAPER configuration"
+msgid "6. Use a standard, accessible edit control for the video code editor."
+msgstr "6. 為視訊編碼編輯器使用標準的，可訪問的編輯控制向。"
+
+msgctxt "optimal REAPER configuration"
+msgid "7. Hide type prefixes in the FX browser so that browsing through FX is more efficient."
+msgstr "7. 在FX瀏覽器中隱藏類型的前綴，因此通過FX瀏覽更有效。"
+
+msgctxt "optimal REAPER configuration"
+msgid "8. Disable snap to visible grid in the MIDI Editor so movement by grid is not dependent on the horizontal zoom setting."
+msgstr "8. 停用MIDI編輯器中可見網格的快照，因此網格的移動不取決於水平大小變化"
+
+msgctxt "optimal REAPER configuration"
+msgid "9. Make Control+Space play/stop when keyboard focus is in dialogs, needed with REAPER 7.41 or newer."
+msgstr "9. 當鍵盤焦點在對話框中時，進行 ctrl+space 播放/停止，需要 REAPER7.41或更高版本。"
+
+msgctxt "optimal REAPER configuration"
+msgid "10. Display the file name and then the full path in the Recent Projects menu."
+msgstr "10.在近期工程列表先顯示檔案名稱再顯示完整路徑。"
+
+msgctxt "optimal REAPER configuration"
+msgid "Note: if now isn't a good time to tweak REAPER, you can apply these adjustments later by going to the Extensions menu in the menu bar and then the OSARA submenu."
+msgstr "注意：如果現在不是調整 REAPER 的好時機，您可以稍後透過前往功能表列中的「擴充功能」選單，然後前往「OSARA」子選單來套用這些調整。"
+
+msgid "Error writing configuration changes."
+msgstr "寫入配置變更時發生錯誤。"
+
+msgid "REAPER will now exit. Please restart REAPER  to apply the changes."
+msgstr "REAPER 現在將退出。請重新啟動 REAPER 以套用變更。"
+
+msgid "Restart REAPER"
+msgstr "重啟 REAPER"
+
+msgid "volume"
+msgstr "音量"
+
+msgid "pan"
+msgstr "聲像"
+
+msgid "muted"
+msgstr "靜音"
+
+msgid "unmuted"
+msgstr "取消靜音"
+
+msgid "soloed"
+msgstr "獨奏"
+
+msgid "unsoloed"
+msgstr "取消獨奏"
+
+msgid "armed"
+msgstr "待錄"
+
+msgid "unarmed"
+msgstr "取消待錄"
+
+#. Reported when navigating to the master track.
+msgid "master"
+msgstr "主控"
+
+#. Reported when moving to a named project marker. {} will
+#. be replaced with the marker's name; e.g. "intro marker".
+#. used when reporting a named marker. {} will be
+#. replaced with the name of the marker; e.g. "v2 marker"
+msgid "{} marker"
+msgstr "{} 標記"
+
+#. Reported when moving to an unnamed project marker. {}
+#. will be replaced with the marker's name; e.g. "marker 2".
+#. used to report an unnamed marker. {} is replaced with the marker number.  
+#. used to report an unnamed marker. {} is replaced with the marker number.  
+msgid "marker {}"
+msgstr "標記 {} "
+
+#. Reported when playback reaches a named region. {} will
+#. be replaced with the region's name; e.g. "intro region".
+#. used when reporting a named region. {} will be
+#. replaced with the name of the region; e.g. "intro region"
+msgid "{} region"
+msgstr "{} 區間"
+
+#. Reported when playback reaches an unnamed region. {}
+#. will be replaced with the region's number; e.g. "region 2".
+#. used to report an unnamed region. {} is replaced with the region number.  
+#. used to report an unnamed region. {} is replaced with the region number.  
+msgid "region {}"
+msgstr "區間 {} "
+
+msgid "time selection start"
+msgstr "時間選區開始"
+
+msgid "time selection end"
+msgstr "時間選區結束"
+
+#. A MIDI CC. {control} will be replaced with the control number and name. {value} will be replaced with the value of the control; e.g. "control 70 (Sound Variation), 64"
+msgid "Control {control}, {value}"
+msgstr "控制 {control}, {value}"
+
+#. Reported when removing automation items. {} will be
+#. replaced with the number of items; e.g. "2 automation items removed".
+msgid "{} automation item removed"
+msgid_plural "{} automation items removed"
+msgstr[0] "{} 自動化對象移除"
+
+#. Reported when removing envelope points. {} will be
+#. replaced with the number of points; e.g. "2 points removed".
+msgid "{} point removed"
+msgid_plural "{} points removed"
+msgstr[0] "{} 點移除"
+
+#. A shape for an envelope point.
+msgid "linear"
+msgstr "線性"
+
+#. A shape for an envelope point.
+msgid "square"
+msgstr "正方形"
+
+#. A shape for an envelope point.
+msgid "slow start/end"
+msgstr "慢速開始/結束"
+
+#. A shape for an envelope point.
+msgid "fast start"
+msgstr "快速開始"
+
+#. A shape for an envelope point.
+msgid "fast end"
+msgstr "快速結束"
+
+#. A shape for an envelope point.
+msgid "bezier"
+msgstr "貝塞爾"
+
+#. Reported when moving to an envelope point. {point} will be
+#. replaced with the number of the point. {value} will be replaced with its
+#. value. {shape} will be replaced with its shape.
+#. For example: "point 1 value 0.00 dB linear".
+msgid "point {point} value {value} {shape}"
+msgstr "{point} 點 值 {value} {shape}"
+
+msgid "selected"
+msgstr "選取"
+
+msgid "unselected"
+msgstr "未選取"
+
+msgid "no take envelopes"
+msgstr "無片段包絡"
+
+msgid "no track envelopes"
+msgstr "無軌道包絡"
+
+msgid "no visible envelopes"
+msgstr "無可見包絡"
+
+#. Reported when selecting an envelope. {} will be replaced
+#. with the name of the envelope; e.g. "volume envelope".
+msgid "{} envelope"
+msgstr "{} 包絡"
+
+msgid "bypassed"
+msgstr "旁通"
+
+msgid "Change Automation Item Selection"
+msgstr "更改選取的自動化對象"
+
+#. Reported when moving to an automation item. {} will be
+#. replaced with the name or number of the automation item; e.g. "auto 2".
+msgid "auto {}"
+msgstr "自動 {}"
+
+#. Reported when copying automation items. {} will be replaced
+#. with the number of items; e.g. "2 automation items copied".
+msgid "{} automation item copied"
+msgid_plural "{} automation items copied"
+msgstr[0] "{} 自動化對象複製"
+
+#. Reported when copying envelope points. {} will be replaced
+#. with the number of points; e.g. "2 envelope points copied".
+msgid "{} envelope point copied"
+msgid_plural "{} envelope points copied"
+msgstr[0] "{} 包絡點複製"
+
+msgid "no envelopes toggled"
+msgstr "無包絡切換"
+
+msgid "showed track {} envelope"
+msgstr "顯示 軌道 {} 包絡"
+
+msgid "hid track {} envelope"
+msgstr "隱藏軌道 {} 包絡"
+
+msgid "showed take {} envelope"
+msgstr "顯示片段 {} 包絡"
+
+msgid "hid take {} envelope"
+msgstr "隱藏片段 {} 包絡"
+
+#. Reported when selecting envelope points. {} will be replaced
+#. with the number of points; e.g. "2 points selected".
+msgid "{} point selected"
+msgid_plural "{} points selected"
+msgstr[0] "{} 點選取"
+
+#. Reported when moving items to indicate that no movement
+#. occurred.
+msgid "no change"
+msgstr "無更改"
+
+msgid "inserted automation item"
+msgstr "插入自動化對象"
+
+#. Reported when adding automation items. {} will be
+#. replaced with the number of items; e.g. "2 automation items added".
+#. Reported when automation items are added. {} will be
+#. replaced with the number of items; e.g. "2 automation items added".
+msgid "{} automation item added"
+msgid_plural "{} automation items added"
+msgstr[0] "{} 自動化對象添加"
+
+msgid "no automation items glued"
+msgstr "無自動化對象黏合"
+
+msgid "glued automation items"
+msgstr "黏合自動化對象"
+
+msgid "active"
+msgstr "活躍"
+
+#. Reported when switching tabs in an effect such as ReaEQ.
+#. {} will be replaced with the name of the tab; e.g. "1 tab".
+msgid "{} tab"
+msgstr "{} 標籤"
+
+#. The name of a musical note.
+msgid "c"
+msgstr "C"
+
+#. The name of a musical note.
+msgid "c sharp"
+msgstr "升 C"
+
+#. The name of a musical note.
+msgid "d"
+msgstr "D"
+
+#. The name of a musical note.
+msgid "d sharp"
+msgstr "升 D"
+
+#. The name of a musical note.
+msgid "e"
+msgstr "E"
+
+#. The name of a musical note.
+msgid "f"
+msgstr "F"
+
+#. The name of a musical note.
+msgid "f sharp"
+msgstr "升 F"
+
+#. The name of a musical note.
+msgid "g"
+msgstr "G"
+
+#. The name of a musical note.
+msgid "g sharp"
+msgstr "升 G"
+
+#. The name of a musical note.
+msgid "a"
+msgstr "A"
+
+#. The name of a musical note.
+msgid "a sharp"
+msgstr "升 A"
+
+#. The name of a musical note.
+msgid "b"
+msgstr "B"
+
+msgid "{} note"
+msgid_plural "{} notes"
+msgstr[0] "{} 音符"
+
+#. used when reporting the number of muted notes in a chord.
+#. {} will be replaced by the number of muted notes. E.g. "3 muted"
+#. used when reporting the number of muted notes in a chord.
+#. {} will be replaced by the number of muted notes. E.g. "3 muted"
+msgid "{} muted"
+msgid_plural "{} muted"
+msgstr[0] "{} 靜音"
+
+msgid "noncontiguous selection"
+msgstr "不連續選擇"
+
+#. used when reporting the number of notes in a chord.
+#. {} will be replaced by the number of notes. E.g. "3 notes"
+msgid "{} notes"
+msgstr "{} 音符"
+
+msgid "velocity"
+msgstr "力度"
+
+msgid "nothing pasted"
+msgstr "無事件被貼上"
+
+#. Reported when pasting events in the MIDI editor. {} will be replaced with
+#. the number of events; e.g. "2 events added".
+msgid "{} event added"
+msgid_plural "{} events added"
+msgstr[0] "{} 事件添加"
+
+#. Used when events are deleted in the MIDI editor. {} is
+#. replaced by the number of events. E.g. "3 events removed"
+msgid "{} event removed"
+msgid_plural "{} events removed"
+msgstr[0] "{} 事件移除"
+
+#. Reported when copying events in the MIDI editor. {} will be replaced with
+#. the number of events; e.g. "2 events copied".
+msgid "{} event copied"
+msgid_plural "{} events copied"
+msgstr[0] "{} 事件複製"
+
+#. used when notes are selected in the MIDI editor.
+#. {} is replaced by the number of notes. E.g. "4 notes selected"
+#. used when notes are selected in the MIDI editor.
+#. {} is replaced by the number of notes. E.g. "4 notes selected"
+msgid "{} note selected"
+msgid_plural "{} notes selected"
+msgstr[0] "{} 音符選取"
+
+#. Reported when selecting CC events in the MIDI editor. {} will be replaced with
+#. the number of events; e.g. "2 CC events selected".
+#. Used in the MIDI editor when CC events are selected.  {}
+#. is replaced by the number of events selected.
+msgid "{} CC event selected"
+msgid_plural "{} CC events selected"
+msgstr[0] "{} CC 事件選取"
+
+#. Reported when selecting events in the MIDI editor. {} will be replaced with
+#. the number of events; e.g. "2 events selected".
+msgid "{} event selected"
+msgid_plural "{} events selected"
+msgstr[0] "{} 事件選取"
+
+#. Used in the MIDI editor when CC events are unselected.  {}
+#. is replaced by the number of events unselected.
+msgid "{} CC event unselected"
+msgid_plural "{} CC events unselected"
+msgstr[0] "{} CC 事件取消選取"
+
+msgid "Bank Select MSB"
+msgstr "音色庫選擇 MSB"
+
+msgid "Mod Wheel MSB"
+msgstr "調製輪 MSB"
+
+msgid "Breath MSB"
+msgstr "呼吸 MSB"
+
+msgid "Foot Pedal MSB"
+msgstr "腳踏板 MSB"
+
+msgid "Portamento MSB"
+msgstr "滑音 MSB"
+
+msgid "Data Entry MSB"
+msgstr "資料輸入 MSB"
+
+msgid "Volume MSB"
+msgstr "音量 MSB"
+
+msgid "Balance MSB"
+msgstr "平衡 MSB"
+
+msgid "Pan Position MSB"
+msgstr "聲像位置 MSB"
+
+msgid "Expression MSB"
+msgstr "表情 MSB"
+
+msgid "Control 1 MSB"
+msgstr "控制 1 MSB"
+
+msgid "Control 2 MSB"
+msgstr "控制 2 MSB"
+
+msgid "GP Slider 1"
+msgstr "通用滑塊 1"
+
+msgid "GP Slider 2"
+msgstr "通用滑塊 2"
+
+msgid "GP Slider 3"
+msgstr "通用滑塊 3"
+
+msgid "GP Slider 4"
+msgstr "通用滑塊 4"
+
+msgid "Bank Select LSB"
+msgstr "音色庫選擇 LSB"
+
+msgid "Mod Wheel LSB"
+msgstr "調製輪 LSB"
+
+msgid "Breath LSB"
+msgstr "呼吸 LSB"
+
+msgid "Foot Pedal LSB"
+msgstr "腳踏板 LSB"
+
+msgid "Portamento LSB"
+msgstr "滑音 LSB"
+
+msgid "Data Entry LSB"
+msgstr "資料輸入 LSB"
+
+msgid "Volume LSB"
+msgstr "音量 LSB"
+
+msgid "Balance LSB"
+msgstr "平衡 LSB"
+
+msgid "Pan Position LSB"
+msgstr "聲像位置 LSB"
+
+msgid "Expression LSB"
+msgstr "表情 LSB"
+
+msgid "Control 1 LSB"
+msgstr "控制 1 LSB"
+
+msgid "Control 2 LSB"
+msgstr "控制 2 LSB"
+
+msgid "Hold Pedal (on/off)"
+msgstr "保持音踏板 （開/ 關）"
+
+msgid "Portamento (on/off)"
+msgstr "滑音 （開/ 關）"
+
+msgid "Sostenuto (on/off)"
+msgstr "保持音 （開/ 關）"
+
+msgid "Soft Pedal (on/off)"
+msgstr "弱音踏板 （開/ 關）"
+
+msgid "Legato Pedal (on/off)"
+msgstr "連滑音踏板 （開/ 關）"
+
+msgid "Hold 2 Pedal (on/off)"
+msgstr "保持音踏板 2 （開/ 關）"
+
+msgid "Sound Variation"
+msgstr "聲音變化"
+
+msgid "Timbre/Resonance"
+msgstr "音色/ 共振"
+
+msgid "Sound Release"
+msgstr "聲音釋放"
+
+msgid "Sound Attack"
+msgstr "聲音啟動"
+
+msgid "Brightness/Cutoff Freq"
+msgstr "亮度/ 截止頻率"
+
+msgid "Sound Control 6"
+msgstr "聲音控制 6"
+
+msgid "Sound Control 7"
+msgstr "聲音控制 7"
+
+msgid "Sound Controll 8"
+msgstr "聲音控制 8"
+
+msgid "Sound Control 9"
+msgstr "聲音控制 9"
+
+msgid "Sound Control 10"
+msgstr "聲音控制 10"
+
+msgid "GP Button 1 (on/off)"
+msgstr "GP 按鈕 1 （開/ 關）"
+
+msgid "GP Button 2 (on/off)"
+msgstr "通用按鈕 2 （開/ 關）"
+
+msgid "GP Button 3 (on/off)"
+msgstr "通用按鈕 3 （開/ 關）"
+
+msgid "GP Button 4 (on/off)"
+msgstr "通用按鈕 4 （開/ 關）"
+
+msgid "Effects Level"
+msgstr "效果深度"
+
+msgid "Tremolo Level"
+msgstr "顫音深度"
+
+msgid "Chorus Level"
+msgstr "合唱深度"
+
+msgid "Celeste Level"
+msgstr "調諧深度"
+
+msgid "Phaser Level"
+msgstr "移相器深度"
+
+msgid "Data Button Inc"
+msgstr "數據按鈕增加"
+
+msgid "Data Button Dec"
+msgstr "數據按鈕減少"
+
+msgid "Non-Reg Parm LSB"
+msgstr "非注冊參數LSB"
+
+msgid "Non-Reg Parm MSB"
+msgstr "非注冊參數 MSB"
+
+msgid "Reg Parm LSB"
+msgstr "注冊參數 LSB"
+
+msgid "Reg Parm MSB"
+msgstr "注冊參數 MSB"
+
+msgid "All Sound Off"
+msgstr "全部聲音關"
+
+msgid "Reset"
+msgstr "重設"
+
+msgid "Local"
+msgstr "本地"
+
+msgid "All Notes Off"
+msgstr "全部音符關"
+
+msgid "Omni On"
+msgstr "總通道開"
+
+msgid "Omni Off"
+msgstr "總通道關"
+
+msgid "Mono On"
+msgstr "單通道開"
+
+msgid "Poly On"
+msgstr "多通道開"
+
+#. MIDI poly aftertouch. {note} will be replaced with the note
+#. name and {value} will be replaced with the aftertouch value; e.g.
+#. "Poly Aftertouch c sharp 4  96"
+msgid "Poly Aftertouch {note}  {value}"
+msgstr "多通道處後 {note}  {value}"
+
+msgid "Program {}"
+msgstr "音色 {}"
+
+#. MIDI channel pressure. {} will be replaced with the pressure value; e.g. "Channel pressure 64"
+msgid "Channel pressure {}"
+msgstr "通道壓力 {}"
+
+#. MIDI pitch bend.  {} will be replaced with the pitch bend value; e.g. "Pitch Bend 100"
+msgid "Pitch Bend {}"
+msgstr "彎音 {}"
+
+msgid "Change CC Selection"
+msgstr "更改選取的 CC"
+
+msgid "OSARA: Move to next midi item on track"
+msgstr "OSARA: 移至軌道上的下一個Midi對象"
+
+msgid "OSARA: Move to previous midi item on track"
+msgstr "OSARA: 移至軌道上的上一個Midi對象"
+
+#. Used when reporting activation of the next/previous track in
+#. the MIDI editor. {num} will be replaced with the item number. {name} will
+#. be replaced with its name. For example: "item 2 chorus".
+msgid "item {num} {name}"
+msgstr "對象 {num} {name}"
+
+msgid "no time selection"
+msgstr "無時間選區"
+
+msgid "no notes selected"
+msgstr "無音符選取"
+
+msgid "OSARA: Select all notes with the same pitch within time selection"
+msgstr "OSARA: 在時間選區內選擇全部具有相同音高的音符"
+
+#. used when splitting notes in the midi editor.
+#. {oldCount} is replaced by the number of notes that were selected
+#. before the command.  This is the number the plural form is based
+#. on. {newCount} is replaced by the number of selected notes after
+#. the command. E.g. "1 note split into 2"
+msgid "{oldCount} note split into {newCount}"
+msgid_plural "{oldCount} notes split into {newCount}"
+msgstr[0] "{} 音符拆分為 {}"
+
+#. used when joining notes in the midi editor.
+#. {oldCount} is replaced by the number of notes that were selected
+#. before the command.  This is the number the plural form is based
+#. on. {newCount} is replaced by the number of selected notes after
+#. the command. E.g. "2 notes joined into 1"
+msgid "{oldCount} note joined into {newCount}"
+msgid_plural "{oldCount} notes joined into {newCount}"
+msgstr[0] "{} 音符家務為 {}"
+
+msgid "velocity +1"
+msgstr "力度 +1"
+
+msgid "velocity +10"
+msgstr "力度 +10"
+
+msgid "velocity -1"
+msgstr "力度 -1"
+
+msgid "velocity -10"
+msgstr "力度 -10"
+
+msgid "velocity changed"
+msgstr "力度更改"
+
+#. Used when changing note length in the MIDI
+#. editor. {} is replaced by the number of notes, e.g. "3
+#. notes lengthened pixel"
+msgid "{} note lengthened pixel"
+msgid_plural "{} notes lengthened pixel"
+msgstr[0] "{} 音符加長像素"
+
+#. Used when changing note length in the MIDI
+#. editor. {} is replaced by the number of notes, e.g. "3
+#. notes shortened pixel"
+msgid "{} note shortened pixel"
+msgid_plural "{} notes shortened pixel"
+msgstr[0] "{} 音符縮短像素"
+
+#. Used when changing note length in the MIDI
+#. editor. {} is replaced by the number of notes, e.g. 
+#. "3 notes lengthened grid unit"
+msgid "{} note lengthened grid unit"
+msgid_plural "{} notes lengthened grid unit"
+msgstr[0] "{} 音符加長網格單位"
+
+#. Used when changing note length in the MIDI
+#. editor. {} is replaced by the number of notes, e.g. 
+#. "3 notes shortened grid unit"
+msgid "{} note shortened grid unit"
+msgid_plural "{} notes shortened grid unit"
+msgstr[0] "{} 音符縮短網格單位"
+
+#. Used when changing note length in the MIDI
+#. editor. {} is replaced by the number of notes, e.g. 
+#. "3 notes set length to grid size"
+msgid "{} note set length to grid size"
+msgid_plural "{} notes length set to grid size"
+msgstr[0] "音符長度設置為網格大小"
+
+#. Used when changing note length in the MIDI
+#. editor. {} is replaced by the number of notes, e.g. 
+#. "3 notes made legato"
+msgid "{} note made legato"
+msgid_plural "{} notes made legato"
+msgstr[0] "{} 音符連奏"
+
+#. Used when changing note length in the MIDI
+#. editor. {} is replaced by the number of notes, e.g. 
+#. "3 notes length changed"
+msgid "{} note length changed"
+msgid_plural "{} notes length changed"
+msgstr[0] "{} 音符長度更改"
+
+#. Used when changing note pitch in the MIDI
+#. editor. {} is replaced by the number of notes, e.g. 
+#. "3 notes semitone up"
+msgid "{} note semitone up"
+msgid_plural "{} notes semitone up"
+msgstr[0] "{} 音符向上辦音"
+
+#. Used when changing note pitch in the MIDI
+#. editor. {} is replaced by the number of notes, e.g. 
+#. "3 notes semitone down"
+msgid "{} note semitone down"
+msgid_plural "{} notes semitone down"
+msgstr[0] "{} 音符向下辦音"
+
+#. Used when changing note pitch in the MIDI
+#. editor. {} is replaced by the number of notes, e.g. 
+#. "3 notes octave up"
+msgid "{} note octave up"
+msgid_plural "{} notes octave up"
+msgstr[0] "{} 音符向上八度"
+
+#. Used when changing note pitch in the MIDI
+#. editor. {} is replaced by the number of notes, e.g. 
+#. "3 notes octave down"
+msgid "{} note octave down"
+msgid_plural "{} notes octave down"
+msgstr[0] "{} 音符向下八度"
+
+#. Used when changing note pitch in the MIDI
+#. editor. {} is replaced by the number of notes, e.g. 
+#. "3 notes semitone up ignoring scale"
+msgid "{} note semitone up ignoring scale"
+msgid_plural "{} notes semitone up ignoring scale"
+msgstr[0] "{} 忽略音階調高半音"
+
+#. Used when changing note pitch in the MIDI
+#. editor. {} is replaced by the number of notes, e.g. 
+#. "3 notes semitone down ignoring scale"
+msgid "{} note semitone down ignoring scale"
+msgid_plural "{} notes semitone down ignoring scale"
+msgstr[0] "{} 忽略音階調低半音"
+
+#. Used when changing note pitch in the MIDI
+#. editor. {} is replaced by the number of notes, e.g. 
+#. "3 notes pitch changed"
+msgid "{} note pitch changed"
+msgid_plural "{} notes pitch changed"
+msgstr[0] "{} 音符音高更改"
+
+#. Used when moving CCs in the MIDI
+#. editor. {} is replaced by the number of CCs, e.g. 
+#. "3 CC events pixel left"
+msgid "{} CC event pixel left"
+msgid_plural "{} CC events pixel left"
+msgstr[0] "CC 事件左移 {} 像素"
+
+#. Used when moving CCs in the MIDI
+#. editor. {} is replaced by the number of CCs, e.g. 
+#. "3 CC events pixel right"
+msgid "{} CC event pixel right"
+msgid_plural "{} CC events pixel right"
+msgstr[0] "CC 事件右移 {} 像素"
+
+#. Used when moving CCs in the MIDI
+#. editor. {} is replaced by the number of CCs, e.g. 
+#. "3 CC events grid unit left"
+msgid "{} CC event grid unit left"
+msgid_plural "{} CC events grid unit left"
+msgstr[0] "CC 事件左移 {} 網格"
+
+#. Used when moving CCs in the MIDI
+#. editor. {} is replaced by the number of CCs, e.g. 
+#. "3 CC events grid unit right"
+msgid "{} CC event grid unit right"
+msgid_plural "{} CC events grid unit right"
+msgstr[0] "CC 事件右移 {} 網格"
+
+#. Used when moving CCs in the MIDI
+#. editor. {} is replaced by the number of CCs, e.g. 
+#. "3 CC events moved"
+msgid "{} CC event moved"
+msgid_plural "{} CC events moved"
+msgstr[0] "{} CC 事件已移動"
+
+#. Used when moving notes in the MIDI
+#. editor. {} is replaced by the number of notes, e.g. 
+#. "3 notes pixel left"
+msgid "{} note pixel left"
+msgid_plural "{} notes pixel left"
+msgstr[0] "{} 音符依循像素往左"
+
+#. Used when moving notes in the MIDI
+#. editor. {} is replaced by the number of notes, e.g. 
+#. "3 notes pixel right"
+msgid "{} note pixel right"
+msgid_plural "{} notes pixel right"
+msgstr[0] "{} 音符依循像素往右"
+
+#. Used when moving notes in the MIDI
+#. editor. {} is replaced by the number of notes, e.g. 
+#. "3 notes grid unit left"
+msgid "{} note grid unit left"
+msgid_plural "{} notes grid unit left"
+msgstr[0] "{} 音符依循網格單位往左"
+
+#. Used when moving notes in the MIDI
+#. editor. {} is replaced by the number of notes, e.g. 
+#. "3 notes grid unit right"
+msgid "{} note grid unit right"
+msgid_plural "{} notes grid unit right"
+msgstr[0] "{} 音符依循網格單位往右"
+
+#. Used when moving notes in the MIDI
+#. editor. {} is replaced by the number of notes, e.g. 
+#. "3 notes pixel left"
+msgid "{} note start moved"
+msgid_plural "{} notes start moved"
+msgstr[0] "{} 音符開始移動"
+
+#. Used when MIDI CCs change. {} is replaced by the
+#. number of values changed. E.g. "2 values increased"
+msgid "{} value increase"
+msgid_plural "{} values increased"
+msgstr[0] "{} 音量增加"
+
+#. Used when MIDI CCs change. {} is replaced by the
+#. number of values changed. E.g. "2 values decreased"
+msgid "{} value decreased"
+msgid_plural "{} values decreased"
+msgstr[0] "{} 音量減少"
+
+#. Used when MIDI CCs change. {} is replaced by the
+#. number of values changed. E.g. "2 values changed"
+msgid "{} value changed"
+msgid_plural "{} values changed"
+msgstr[0] "{} 音量更改"
+
+msgid "Enabled MIDI inputs as step input"
+msgstr "啟用 MIDI 輸入作為步進輸入"
+
+msgid "Disabled MIDI inputs as step input"
+msgstr "停用 MIDI 輸入作為步進輸入"
+
+msgid "Enabled  f1-f12 as step input"
+msgstr "啟用 f1-f12 作為步進輸入"
+
+msgid "Disabled  f1-f12 as step input"
+msgstr "停用 f1-f12 作為步進輸入"
+
+#. used when reporting the number of muted notes.
+#. {} will be replaced by the number of muted notes. E.g. "3 notes muted"
+msgid "{} note muted"
+msgid_plural "{} notes muted"
+msgstr[0] "{} 音符靜音"
+
+#. used when reporting the number of unmuted notes.
+#. {} will be replaced by the number of notes. E.g. "3 notes unmuted"
+msgid "{} note unmuted"
+msgid_plural "{} notes unmuted"
+msgstr[0] "{} 音符取消靜音"
+
+#. used when reporting the number of muted CCs.
+#. {} will be replaced by the number of muted CCs. E.g. "3 CCs muted"
+msgid "{} CC muted"
+msgid_plural "{} CCs muted"
+msgstr[0] "{} CC 靜音"
+
+#. used when reporting the number of unmuted CCs.
+#. {} will be replaced by the number of CCs. E.g. "3 CCs unmuted"
+msgid "{} CC unmuted"
+msgid_plural "{} CCs unmuted"
+msgstr[0] "{} CC 取消靜音"
+
+#. used when reporting the number of muted events.
+#. {} will be replaced by the number of muted events. E.g. "3 events muted"
+msgid "{} event muted"
+msgid_plural "{} events muted"
+msgstr[0] "{} 事件靜音"
+
+#. used when reporting the number of unmuted events.
+#. {} will be replaced by the number of events. E.g. "3 events unmuted"
+msgid "{} event unmuted"
+msgid_plural "{} events unmuted"
+msgstr[0] "{} 事件取消靜音"
+
+msgid "enabled snap to grid"
+msgstr "啟用吸附網格"
+
+msgid "disabled snap to grid"
+msgstr "停用吸附網格"
+
+#. Reported when zooming in or out horizontally. {} will be
+#. replaced with the number of pixels per beat; e.g. 100 pixels/beat.
+msgid "{} pixels/beat"
+msgstr "{} 像素/節拍"
+
+#. Reported when zooming in or out horizontally. {} will be
+#. replaced with the number of pixels per second; e.g. 100 pixels/second.
+#. Reported when zooming in or out horizontally. {} will be
+#. replaced with the number of pixels per second; e.g. 100 pixels/second.
+msgid "{} pixels/second"
+msgstr "{} 像素/秒"
+
+#. Reported in Parameters dialogs for a toggle (such as mute)
+#. which is on.
+msgid "on"
+msgstr "開"
+
+#. Reported in Parameters dialogs for a toggle (such as mute)
+#. which is off.
+msgid "off"
+msgstr "關"
+
+msgid "Unrestrict minimum"
+msgstr "取消最小值限制"
+
+msgid "Restrict minimum to current value"
+msgstr "當前值設為最小值"
+
+msgid "Unrestrict maximum"
+msgstr "取消最大值限制"
+
+msgid "Restrict maximum to current value"
+msgstr "當前值設為最大值"
+
+msgid "low shelf"
+msgstr "低架"
+
+msgid "high shelf"
+msgstr "高架"
+
+msgid "band"
+msgstr "頻段"
+
+msgid "low pass"
+msgstr "低通"
+
+msgid "high pass"
+msgstr "高通"
+
+msgid "all pass"
+msgstr "全通"
+
+msgid "notch"
+msgstr "等級"
+
+msgid "band pass"
+msgstr "帶通"
+
+msgid "parallel band pass"
+msgstr "並行帶通"
+
+msgid "band (alt)"
+msgstr "頻段 (alt)"
+
+msgid "band (alt 2)"
+msgstr "頻段 (alt 2)"
+
+#. A parameter in the FX Parameters dialog which adjusts
+#. whether a ReaEQ band is enabled. {} will be replaced with the band
+#. number; e.g. "band 2 enable".
+msgid "Band {} enable"
+msgstr "頻段 {} 啟用"
+
+#. A parameter in the FX Parameters dialog which adjusts
+#. the type of a ReaEQ band. {} will be replaced with the band number;
+#. e.g. "band 2 type".
+msgid "Band {} type"
+msgstr "頻段 {} 型態"
+
+msgid "FX Parameters"
+msgstr "FX 參數"
+
+msgid "Go to send destination track"
+msgstr "前往發送目標軌道(&g)"
+
+msgid "Delete send"
+msgstr "刪除發送"
+
+msgid "Go to receive source track"
+msgstr "前往接收來源軌道(&g)"
+
+msgid "Delete receive"
+msgstr "刪除接收"
+
+msgid "Delete hardware output"
+msgstr "刪除硬體輸出"
+
+#. Indicates no MIDI channels for a send in the Track
+#. Parameters dialog.
+msgctxt "MIDI channel"
+msgid "none"
+msgstr "沒有"
+
+#. Indicates all MIDI channels for a send in the Track
+#. Parameters dialog.
+msgid "all"
+msgstr "全部"
+
+#. An option in the context menu for the source and
+#. destination audio channel parameters in the OSARA Track Parameters
+#. dialog.
+msgid "Add &2 new channels"
+msgstr "添加 &2 新通道"
+
+#. An option in the context menu for the source and
+#. destination audio channel parameters in the OSARA Track Parameters
+#. dialog.
+msgid "Add &4 new channels"
+msgstr "添加 &4 新通道"
+
+msgctxt "audio channel"
+msgid "none"
+msgstr "沒有"
+
+msgid "post-fader"
+msgstr "推子後"
+
+msgid "pre-fx"
+msgstr "fx 前"
+
+msgid "post-fx"
+msgstr "fx 後"
+
+msgid "mute"
+msgstr "靜音"
+
+msgid "mono"
+msgstr "單聲道"
+
+msgid "source MIDI channel"
+msgstr "MIDI 來源通道"
+
+msgid "destination MIDI channel"
+msgstr "MIDI 目標 通道"
+
+msgid "source audio channel"
+msgstr "音訊來源通道"
+
+msgid "destination audio channel"
+msgstr "音訊目標 通道"
+
+msgid "send type"
+msgstr "發送型態"
+
+#. Indicates a parameter for a track send in the Track Parameters
+#. dialog.
+msgid "send"
+msgstr "發送"
+
+#. Indicates a parameter for a track receive in the Track
+#. Parameters dialog.
+msgid "receive"
+msgstr "接收"
+
+#. Indicates a parameter for a hardware audio output in the
+#.  Track Parameters dialog.
+msgid "hardware"
+msgstr "硬體"
+
+msgid "Track Parameters"
+msgstr "軌道參數"
+
+msgid "item volume"
+msgstr "對象音量"
+
+msgid "take volume"
+msgstr "片段音量"
+
+msgid "take pan"
+msgstr "片段生像"
+
+msgid "fade in length"
+msgstr "淡入長度"
+
+msgid "Fade out length"
+msgstr "淡出長度"
+
+msgid "Item Parameters"
+msgstr "對象參數"
+
+#. In the menu of effects when opening the FX Parameters
+#. dialog, this is presented after effects which are monitoring FX.
+msgid "[monitor]"
+msgstr "[監聽]"
+
+#. In the menu of effects when opening the FX Parameters
+#. dialog, this is presented after effects which are input FX.
+msgid "[input]"
+msgstr "[輸入]"
+
+msgid "(Container Parameters)"
+msgstr "容器參數"
+
+msgid "no FX"
+msgstr "無 FX"
+
+#. A track which isn't a folder.
+msgid "track"
+msgstr "軌道"
+
+msgid "1st watcher"
+msgstr "第1峰值查看器"
+
+msgid "2nd watcher"
+msgstr "第2峰值查看器"
+
+msgid "1st chan"
+msgstr "第1通道"
+
+msgid "2nd chan"
+msgstr "第2通道"
+
+msgid "peak dB"
+msgstr "峰值 dB"
+
+msgid "integrated LUFS"
+msgstr "整體 LUFS"
+
+msgid "momentary LUFS"
+msgstr "瞬時 LUFS"
+
+msgid "short term LUFS"
+msgstr "短時 LUFS"
+
+msgid "loudness range LU"
+msgstr "響度範圍 LU"
+
+msgid "integrated RMS"
+msgstr "整體 RMS"
+
+msgid "momentary RMS"
+msgstr "瞬時 RMS"
+
+msgid "true peak dBTP"
+msgstr "真實峰值 dBTP"
+
+msgid "gain reduction dB"
+msgstr "增益降低分貝"
+
+msgid "not configured"
+msgstr "未配置"
+
+msgid "following last touched track"
+msgstr "追蹤最後觸碰的軌道"
+
+msgid "threshold"
+msgstr "閾值"
+
+#. Reported when the user tries to reset a Peak Watcher
+#. value, but that watcher is disabled.
+#. Reported when the user tries to report a Peak Watcher
+#. channel, but the Peak Watcher value is disabled.
+msgid "watcher disabled"
+msgstr "峰值查看器停用"
+
+#. Reported when the user resets a Peak Watcher value.
+msgid "reset"
+msgstr "重設"
+
+msgctxt "Peak Watcher"
+msgid "Peak Watcher"
+msgstr "峰值查看器"
+
+#. Reported when the user tries to report a Peak Watcher
+#. channel, but the Peak Watcher is paused.
+msgid "Peak Watcher paused"
+msgstr "峰值查看器暫停"
+
+msgid "Peak Watcher does not support the current focus"
+msgstr "峰值查看器不支持當前焦點"
+
+#. Used when asking which Peak Watcher value to configure.
+#. {} will be replaced with the value number; e.g. "Value &2".
+#. After this, information about the existing configuration for the value
+#. will be appended.
+msgid "paused Peak Watcher"
+msgstr "暫停峰值查看器"
+
+msgid "resumed Peak Watcher"
+msgstr "恢復峰值察看器"
+
+msgid "Peak Watcher not enabled"
+msgstr "峰值查看器未啟用"
+
+#. Used when reporting a length of time in measures.
+#. {} will be replaced with the number of measures; e.g.
+#. "2 bars".
+msgid "{} bar"
+msgid_plural "{} bars"
+msgstr[0] "{} 小節"
+
+#. Used when reporting the measure of a time position.
+#. {} will be replaced with the measure number; e.g. "bar 2".
+msgid "bar {}"
+msgstr "{} 節"
+
+#. Used when reporting a length of time in beats.
+#. {} will be replaced with the number of beats; e.g. "2 beats".
+msgid "{} beat"
+msgid_plural "{} beats"
+msgstr[0] "{} 拍"
+
+#. Used when reporting the beat of a time position.
+#. {} will be replaced with the beat number; e.g. "beat 2".
+msgid "beat {}"
+msgstr "{} 拍"
+
+#. used when reporting a time in ticks. {} will be replaced
+#. with the number of ticks; e.g. "2 ticks".
+msgid "{} tick"
+msgid_plural "{} ticks"
+msgstr[0] "{} 滴答"
+
+#. Used when reporting a time in minutes. {} will be
+#. replaced with the number of minutes; e.g. "2 min".
+msgid "{} min"
+msgstr "{} 分"
+
+#. Used when reporting a time in seconds. {:.3f} will be
+#. replaced with the number of seconds; e.g. "2 sec".
+msgid "{:#.3f} sec"
+msgstr "{:#.3f} 秒"
+
+#. Used when reporting a time in seconds. {:.3f} will be
+#. replaced with the number of seconds; e.g. "2 sec".
+msgid "{:.3f} sec"
+msgstr "{:.3f} 秒"
+
+#. Used when reporting a time in whole seconds. {} will be
+#. replaced with the number of seconds; e.g. "2 sec".
+#. Used when reporting a time in seconds. {} will be
+#. replaced with the number of seconds; e.g. "2 sec".
+msgid "{} sec"
+msgstr "{} 秒"
+
+#. Used when reporting a time in frames. {} will be
+#. replaced with the number of frames; e.g. "2 frames".
+msgid "{} frame"
+msgid_plural "{} frames"
+msgstr[0] "幀"
+
+#. used when reporting a time in hours. {} will be replaced
+#. with the number of hours; e.g. "2 hours".
+msgid "{} hour"
+msgid_plural "{} hours"
+msgstr[0] "{} 時"
+
+#. Used when reporting a time in samples. {} will be replaced
+#. with the number of samples; e.g. "2 samples".
+msgid "{} samples"
+msgstr "{} 採樣點"
+
+#. Used when reporting a time in milliseconds. {} will be
+#. replaced with the number of ms; e.g. "2 ms".
+msgid "{} ms"
+msgstr "{} ms 毫秒"
+
+#. A track which is a nested folder.
+msgid "nested folder"
+msgstr "嵌套資料夾"
+
+#. A track which is a folder.
+msgid "folder"
+msgstr "資料夾"
+
+#. A track which ends its folder.
+msgid "end of folder"
+msgstr "資料夾結束"
+
+#. An open track folder.
+msgid "open"
+msgstr "開啟"
+
+#. An open (but small visually) track folder.
+msgid "small"
+msgstr "小"
+
+#. A closed track folder.
+msgid "closed"
+msgstr "關閉"
+
+#. An automation mode.
+msgctxt "automation mode"
+msgid "none"
+msgstr "沒有"
+
+#. An automation mode.
+msgid "trim/read"
+msgstr "削減/ 讀取"
+
+#. An automation mode.
+msgid "read"
+msgstr "讀取"
+
+#. An automation mode.
+msgid "touch"
+msgstr "觸碰"
+
+#. An automation mode.
+msgid "write"
+msgstr "寫入"
+
+#. An automation mode.
+msgid "latch"
+msgstr "鎖存"
+
+#. An automation mode.
+msgid "latch preview"
+msgstr "鎖存預覽"
+
+#. An automation mode.
+msgid "bypass"
+msgstr "旁通"
+
+#. An automation mode OSARA doesn't know about.
+#. A recording mode OSARA doesn't know about.
+msgid "unknown"
+msgstr "未知"
+
+#. A recording mode.
+msgid "input"
+msgstr "輸入"
+
+#. A recording mode.
+msgid "output (stereo)"
+msgstr "輸出 （立體聲）"
+
+#. A recording mode.
+msgid "output (stereo, latency compensated)"
+msgstr "輸出（立體聲，延遲補償）"
+
+#. A recording mode.
+msgid "output (midi)"
+msgstr "輸出 (midi)"
+
+#. A recording mode.
+msgid "output (mono)"
+msgstr "輸出（單聲道）"
+
+#. A recording mode.
+msgid "output (mono, latency compensated)"
+msgstr "輸出（單聲道，延遲補償）"
+
+#. A recording mode.
+msgid "midi overdub"
+msgstr "midi 疊加"
+
+#. A recording mode.
+msgid "midi replace"
+msgstr "midi 替換"
+
+#. A recording mode.
+msgid "midi touch-replace"
+msgstr "midi 觸碰-替換"
+
+#. A recording mode.
+msgid "midi latch-replace"
+msgstr "midi 鎖存替換"
+
+msgid "volume lead"
+msgstr "音量引導"
+
+msgid "volume follow"
+msgstr "音量跟隨"
+
+msgid "VCA lead"
+msgstr "VCA 引導"
+
+msgid "VCA follow"
+msgstr "VCA 跟隨"
+
+msgid "pan lead"
+msgstr "聲像引導"
+
+msgid "pan follow"
+msgstr "聲像跟隨"
+
+msgid "width lead"
+msgstr "寬度引導"
+
+msgid "width follow"
+msgstr "寬度跟隨"
+
+msgid "mute lead"
+msgstr "靜音引導"
+
+msgid "mute follow"
+msgstr "靜音跟隨"
+
+msgid "solo lead"
+msgstr "獨奏引導"
+
+msgid "solo follow"
+msgstr "獨奏跟隨"
+
+msgid "record arm lead"
+msgstr "錄音預備引導"
+
+msgid "record arm follow"
+msgstr "錄音預備跟隨"
+
+msgid "polarity lead"
+msgstr "極性引導"
+
+msgid "polarity follow"
+msgstr "極性跟隨"
+
+msgid "automation mode lead"
+msgstr "自動化模式引導"
+
+msgid "automation mode follow"
+msgstr "自動化模式跟隨"
+
+msgid "reverse volume"
+msgstr "撤銷音量"
+
+msgid "reverse pan"
+msgstr "撤銷聲像"
+
+msgid "reverse width"
+msgstr "撤銷寬度"
+
+msgid "do not lead when following"
+msgstr "跟隨時不引導"
+
+msgid "VCA pre-FX follow"
+msgstr "VCA pre-FX 跟隨"
+
+msgid "grid whole"
+msgstr "全往格"
+
+msgid "grid half"
+msgstr "2分網格"
+
+msgid "grid quarter"
+msgstr "4分網格"
+
+msgid "grid quarter triplet"
+msgstr "4分3連音網格"
+
+msgid "grid eighth"
+msgstr "8分網格"
+
+msgid "grid eighth triplet"
+msgstr "8分3聯音網格"
+
+msgid "grid sixteenth"
+msgstr "16分網格"
+
+msgid "grid sixteenth triplet"
+msgstr "16分3連音網格"
+
+msgid "grid thirty second"
+msgstr "32分網格"
+
+msgid "grid thirty second triplet"
+msgstr "32分3聯音網格"
+
+msgid "grid sixty fourth"
+msgstr "64分網格"
+
+msgid "grid one hundred twenty eighth"
+msgstr "128分網格"
+
+msgid "grid  unknown"
+msgstr "網格未知"
+
+#. Used when referring to a folder track in a movement message.
+#. {track} will be replaced with the name, number or both of the folder track.
+#. {folderType} will be replaced with "folder" or "nested folder".
+msgid "{track} {folderType}"
+msgstr "{} {}"
+
+#. Used to report the folder containing a track after it has moved.
+#. {folder} will be replaced with the name, number or both of the folder.
+#. {folderType} will be replaced with "folder" or "nested folder".
+msgid "inside {folder} {folderType}"
+msgstr "在 {} {} 內"
+
+#. Reported when moving a track upward.
+#. {track} will be replaced with a track reference; e.g. "vocal",
+#. "3", "3 vocal", "drums folder" or "3 drums nested folder".
+msgid "above {track}"
+msgstr "在 {} 上方"
+
+#. Reported when moving a track downward.
+#. {track} will be replaced with a track reference; e.g. "vocal",
+#. "3", "3 vocal", "drums folder" or "3 drums nested folder".
+msgid "below {track}"
+msgstr "在 {} 下方"
+
+#. Reported when moving a track upward inside a folder.
+#. {folder} will be replaced with a folder reference; e.g.
+#. "drums folder" or "3 drums nested folder".
+#. {track} will be replaced with the name, number or both of the nearby track.
+#. e.g. "inside drums folder, below snare" or "inside 3 drums nested folder, below 5"
+msgid "{folder}, below {track}"
+msgstr "{}，位於 {} 下方"
+
+#. Reported when moving a track downward inside a folder.
+#. {folder} will be replaced with a folder reference; e.g.
+#. "drums folder" or "3 drums nested folder".
+#. {track} will be replaced with the name, number or both of the nearby track.
+#. e.g. "inside drums folder, above snare" or "inside 3 drums nested folder, above 5"
+msgid "{folder}, above {track}"
+msgstr "{}，位於 {} 上方"
+
+msgid "defeating solo"
+msgstr "獨奏失效"
+
+msgid "phase inverted"
+msgstr "翻轉相位"
+
+msgid "FX bypassed"
+msgstr "FX 旁通"
+
+msgid "frozen"
+msgstr "凍結"
+
+#. Reported when navigating to a track which is grouped.
+msgid "grouped"
+msgstr "分組"
+
+#. Reported when navigating to a track which has track notes.
+msgid "notes"
+msgstr "備註"
+
+#. Reported when navigating tracks to indicate how many items
+#. the track has. {} will be replaced by the number of items; e.g.
+#. "2 items".
+#. Reported when items are added. Other things might be added
+#. at the same time (e.g. tracks), so other messages may surround this.
+#. {} will be replaced with the number of items; e.g. "2 items".
+msgid "{} item"
+msgid_plural "{} items"
+msgstr[0] "{} 對象"
+
+msgid "free item positioning"
+msgstr "自由擺放對象"
+
+#. Reported when navigating tracks before listing the effects on
+#. the track.
+#. Reported when switching takes before listing the effects on
+#. the take.
+msgid "FX:"
+msgstr "FX"
+
+msgid "delta"
+msgstr "效果差異"
+
+msgid "master muted"
+msgstr "主控軌靜音"
+
+msgid "master unmuted"
+msgstr "主控軌取消靜音"
+
+msgid "no selected tracks"
+msgstr "未選取軌道"
+
+#. Reported when multiple tracks are muted. {} will be replaced
+#. with the number of tracks; e.g. "2 tracks muted".
+msgid "{} track muted"
+msgid_plural "{} tracks muted"
+msgstr[0] "{} 軌道靜音"
+
+#. Reported when multiple tracks are unmuted. {} will be
+#. replaced with the number of tracks; e.g. "2 tracks unmuted".
+msgid "{} track unmuted"
+msgid_plural "{} tracks unmuted"
+msgstr[0] "{} 軌道取消靜音"
+
+msgid "master soloed"
+msgstr "主控獨奏"
+
+msgid "master unsoloed"
+msgstr "主控取消獨奏"
+
+#. Reported when multiple tracks are soloed. {} will be replaced
+#. with the number of tracks; e.g. "2 tracks soloed".
+msgid "{} track soloed"
+msgid_plural "{} tracks soloed"
+msgstr[0] "{} 軌道獨奏"
+
+#. Reported when multiple tracks are unsoloed. {} will be
+#. replaced with the number of tracks; e.g. "2 tracks unsoloed".
+msgid "{} track unsoloed"
+msgid_plural "{} tracks unsoloed"
+msgstr[0] "{} 軌道取消獨奏"
+
+#. Reported when multiple tracks are armed. {} will be replaced
+#. with the number of tracks; e.g. "2 tracks armed".
+msgid "{} track armed"
+msgid_plural "{} tracks armed"
+msgstr[0] "{} 軌道待錄"
+
+#. Reported when multiple tracks are unarmed. {} will be
+#. replaced with the number of tracks; e.g. "2 tracks unarmed".
+msgid "{} track unarmed"
+msgid_plural "{} tracks unarmed"
+msgstr[0] "{} 軌道取消待錄"
+
+msgid "record monitor off"
+msgstr "錄音監聽關"
+
+#. Record monitor set to normal.
+msgctxt "record monitor"
+msgid "normal"
+msgstr "監聽輸入"
+
+#. Record monitor set to not when playing.
+msgid "not when playing"
+msgstr "監聽輸入(磁帶自動風格)"
+
+msgid "phase normal"
+msgstr "相位正常"
+
+#. Reported when multiple tracks have phase inverted. {} will be
+#. replaced with the number of tracks; e.g. "2 tracks phase inverted".
+msgid "{} track phase inverted"
+msgid_plural "{} tracks phase inverted"
+msgstr[0] "{} 軌道翻轉相位"
+
+#. Reported when multiple tracks have phase normal. {} will be
+#. replaced with the number of tracks; e.g. "2 tracks phase normal".
+msgid "{} track phase normal"
+msgid_plural "{} tracks phase normal"
+msgstr[0] "{} 軌道相位正常"
+
+msgid "FX active"
+msgstr "FX 活躍"
+
+msgid "all tracks FX bypassed"
+msgstr "全部軌道 FX 旁通"
+
+msgid "all tracks FX active"
+msgstr "全部軌道 FX 活躍"
+
+msgid "enabled delta solo"
+msgstr "啟用效果差異獨奏"
+
+msgid "disabled delta solo"
+msgstr "停用效果獨奏"
+
+msgid "no selected items"
+msgstr "無項目選取"
+
+#. {} will be replaced with the number of items; e.g.
+#. "2 items normalized to common gain".
+msgid "{} item normalized to common gain"
+msgid_plural "{} items normalized to common gain"
+msgstr[0] "{} 對象歸一化為共同增益"
+
+#. {} will be replaced with the number of items; e.g.
+#. "2 items un-normalized".
+msgid "{} item un-normalized"
+msgid_plural "{} items un-normalized"
+msgstr[0] "{} 對象取消標準化"
+
+#. {} will be replaced with the number of items; e.g.
+#. "2 items normalized".
+msgid "{} item normalized"
+msgid_plural "{} items normalized"
+msgstr[0] "{} 對象歸一化"
+
+msgid "not a folder"
+msgstr "非資料夾"
+
+#. Reported when moving to the start of a named region. {}
+#. will be replaced with the region's name; e.g. "intro region start".
+msgid "{} region start"
+msgstr "{} 區間開始"
+
+#. Reported when moving to the start of an unnamed region.
+#. {} will be replaced with the region's number; e.g.
+#. "region 2 start".
+msgid "region {} start"
+msgstr "區間 {} 開始"
+
+#. Reported when moving to the end of a named region. {}
+#. will be replaced with the region's name; e.g. "intro region end".
+msgid "{} region end"
+msgstr "{} 區間結束"
+
+#. Reported when moving to the end of an unnamed region.
+#. {} will be replaced with the region's number; e.g.
+#. "region 2 end".
+msgid "region {} end"
+msgstr "區間 {} 結束"
+
+#. Reported when moving by marker and the cursor lands at the
+#. start of the time selection.
+msgid "selection start"
+msgstr "選區開始"
+
+#. Reported when moving by marker and the cursor lands at the
+#. end of the time selection.
+msgid "selection end"
+msgstr "選區結束"
+
+#. Reported when moving by marker and the cursor lands at the
+#. loop start point.
+msgid "loop start"
+msgstr "循環開始"
+
+#. Reported when moving by marker and the cursor lands at the
+#. loop end point.
+msgid "loop end"
+msgstr "循環結束"
+
+msgid "Track"
+msgstr "軌道"
+
+#. An entry in OSARA's context menu for analyzing loudness statistics.
+msgid "Master"
+msgstr "主控"
+
+msgid "Item"
+msgstr "對象"
+
+msgid "Take"
+msgstr "片段"
+
+#. {} will be replaced with the number of items; e.g.
+#. "2 items faded in to cursor".
+msgid "{} item faded in to cursor"
+msgid_plural "{} items faded in to cursor"
+msgstr[0] "{} 對象淡入到游標處"
+
+#. {} will be replaced with the number of items; e.g.
+#. "2 items faded out from cursor".
+msgid "{} item faded out from cursor"
+msgid_plural "{} items faded out from cursor"
+msgstr[0] "{} 對象從游標處淡出"
+
+#. Panned to the center.
+msgid "center"
+msgstr "中間"
+
+#. Panned to the left. {:g} will be replaced with the amount;
+#. e.g. "20% left".
+msgid "{:g}% left"
+msgstr "{:g}% 左"
+
+#. Panned to the right. {:g} will be replaced with the amount;
+#. e.g. "20% right".
+msgid "{:g}% right"
+msgstr "{:g}% 右"
+
+msgid "ripple per-track"
+msgstr "波紋單一軌"
+
+msgid "ripple all tracks"
+msgstr "波紋全部軌"
+
+msgid "ripple off"
+msgstr "波紋關"
+
+#. This message will be appended when duplicating, removing or pasting items with ripple per-track  enabled; E.G.
+#. "2 items removed ripple per track is on".
+msgid "ripple per track is on"
+msgstr "波紋單一軌開啟"
+
+#. This message will be appended when duplicating, removing or pasting items with  ripple all tracks enabled; E.G.
+#. "1 item added ripple all tracks is on".
+msgid "ripple all tracks is on"
+msgstr "波紋全部軌開啟"
+
+#. Reported when auto crossfade and trim content behind media items are both enabled.
+msgid "enabled auto crossfades and trim"
+msgstr "啟用自動交叉淡入淡出和修剪"
+
+#. Reported when auto crossfade is enabled, trim behind media items is disabled.  
+msgid "crossfading, not trimming"
+msgstr "交叉淡入淡出，不修剪"
+
+#. Reported when trim content behind media items is enabled, auto crossfade is disabled.
+msgid "trimming, not crossfading"
+msgstr "修剪，不交叉淡入淡出"
+
+#. Reported when auto crosfade and trim content behind media items are both disabled.
+msgid "disabled auto crossfades and trim"
+msgstr "停用自動交叉淡入淡出和修剪"
+
+msgid "repeat on"
+msgstr "重複開"
+
+msgid "repeat off"
+msgstr "重複關"
+
+msgid "no takes"
+msgstr "無片段"
+
+msgid "empty take lane"
+msgstr "空片段航道"
+
+#. Reported when copying tracks. {} will be replaced with
+#. the number of tracks; e.g. "2 tracks copied".
+msgid "{} track copied"
+msgid_plural "{} tracks copied"
+msgstr[0] "{} 軌道複製"
+
+#. Reported when copying items. {} will be replaced with
+#. the number of items; e.g. "2 items copied".
+msgid "{} item copied"
+msgid_plural "{} items copied"
+msgstr[0] "{} 對象複製"
+
+#. Reported when copying the content of a time selection to the edit cursor.
+msgid "copied time selection to edit cursor"
+msgstr "複製時間選區到編輯游標"
+
+#. Reported when moving the content of a time selection to edit cursor.
+msgid "moved time selection to edit cursor"
+msgstr "移動時間選區到編輯游標"
+
+#. Reported when moving to a tempo change. {} will be replaced
+#. with the tempo in bpm; e.g. "tempo 100".
+msgid "tempo {}"
+msgstr "速度 {}"
+
+#. Reported when moving to a time signature change. {num} will
+#. be replaced with the time signature numerator. {denom} will be replaced
+#. with the time signature denominator. For example: "time sig 6/8".
+msgid "time sig {num}/{denom}"
+msgstr "拍號 {num}/{denom}"
+
+#. Reported when moving to a stretch marker.
+msgid "stretch marker"
+msgstr "拉伸標記"
+
+msgid "metronome on"
+msgstr "節拍器開"
+
+msgid "metronome off"
+msgstr "節拍器官"
+
+msgid "master track visible"
+msgstr "主控軌可見"
+
+msgid "master track hidden"
+msgstr "主控軌隱藏"
+
+msgid "pause"
+msgstr "暫停"
+
+msgid "record"
+msgstr "錄音"
+
+msgid "play"
+msgstr "播放"
+
+msgid "stop"
+msgstr "停止"
+
+#. Reported when items are selected. {} will be replaced with
+#. the number of items; e.g. "2 items selected".
+#. This reports selected items after healing. {} will be replaced with the
+#. number of selected items; e.g. "2 items selected".
+msgid "{} item selected"
+msgid_plural "{} items selected"
+msgstr[0] "{} 對象選取"
+
+#. {} will be replaced with the number of items; e.g.
+#. "2 items quantized".
+msgid "{} item quantized"
+msgid_plural "{} items quantized"
+msgstr[0] "{} 對象被量化"
+
+msgid "no items selected"
+msgstr "無對象選取"
+
+#. Reported when moving items up. {} will be replaced by the
+#. number of items; e.g. "2 items moved up".
+msgid "{} item moved up"
+msgid_plural "{} items moved up"
+msgstr[0] "{} 對象上移"
+
+#. Reported when moving items down. {} will be replaced by the
+#. number of items; e.g. "2 items moved".
+msgid "{} item moved down"
+msgid_plural "{} items moved down"
+msgstr[0] "{} 對象下移"
+
+#. Reported when prompting for the name of a track.
+msgid "Track name"
+msgstr "軌道名"
+
+#. Reported when multiple items are muted. {} will be replaced
+#. with the number of items; e.g. "2 items muted".
+msgid "{} item muted"
+msgid_plural "{} items muted"
+msgstr[0] "{} 對象靜音"
+
+#. Reported when multiple items are unmuted. {} will be
+#. replaced with the number of items; e.g. "2 items unmuted".
+msgid "{} item unmuted"
+msgid_plural "{} items unmuted"
+msgstr[0] "{} 對象取消靜音"
+
+#. Reported when multiple items are soloed. {} will be replaced
+#. with the number of items; e.g. "2 items soloed".
+msgid "{} item soloed"
+msgid_plural "{} items soloed"
+msgstr[0] "{} 對象獨奏"
+
+#. Reported when multiple items are unsoloed. {} will be
+#. replaced with the number of items; e.g. "2 items unsoloed".
+msgid "{} item unsoloed"
+msgid_plural "{} items unsoloed"
+msgstr[0] "{} 對象取消獨奏"
+
+#. Reported when an action is used to lock an item.
+#. Used when navigating items to indicate that an item is
+#. locked.
+msgid "locked"
+msgstr "鎖定"
+
+#. Reported when an action is used to unlock an item.
+msgid "unlocked"
+msgstr "解鎖"
+
+#. Reported when multiple items are locked. {} will be replaced
+#. with the number of items; e.g. "2 items locked".
+msgid "{} item locked"
+msgid_plural "{} items locked"
+msgstr[0] "{} 對象鎖定"
+
+#. Reported when multiple items are unlocked. {} will be
+#. replaced with the number of items; e.g. "2 items unlocked".
+msgid "{} item unlocked"
+msgid_plural "{} items unlocked"
+msgstr[0] "{} 對象解鎖"
+
+#. Reported when an action is used to enable loop source for an item.
+msgid "enabled loop source"
+msgstr "啟用循環源"
+
+#. Reported when an action is used to disable loopp source for an item.
+msgid "disabled loop source"
+msgstr "停用循環源"
+
+#. Reported when loop source is enabled for multiple items. {} will be replaced
+#. with the number of items; e.g. "2 items enabled lloop source".
+msgid "{} item enabled loop source"
+msgid_plural "{} items enabled loop source"
+msgstr[0] "{} 對象起用循環源"
+
+#. Reported when loop source is disabled for multiple items. {} will be
+#. replaced with the number of items; e.g. "2 items disabled loop source".
+msgid "{} item disabled loop source"
+msgid_plural "{} items disabled loop source"
+msgstr[0] "{} 對象停用循環源"
+
+#. This is reported when users or REAPER automatically selects from the start of project to the cursor.
+msgid "selected from start of project to cursor"
+msgstr "從工程開始選擇到游標處"
+
+msgid "set selection end"
+msgstr "設置選區結束"
+
+msgid "master mono"
+msgstr "主控單聲道"
+
+msgid "master stereo"
+msgstr "主控立體聲"
+
+msgid "crossfade on"
+msgstr "交叉淡化開"
+
+msgid "crossfade off"
+msgstr "交叉淡化關"
+
+msgid "trim behind items on"
+msgstr "修剪後面的對象開"
+
+msgid "trim behind items off"
+msgstr "修剪後面的對象\\關"
+
+msgid "locking on"
+msgstr "鎖定開"
+
+msgid "locking off"
+msgstr "鎖定關"
+
+msgid "solo in front"
+msgstr "獨奏在前"
+
+#. Solo in front was turned off.
+msgid "normal solo"
+msgstr "正常獨奏"
+
+#. Reported when the play rate is adjusted. {} will be replaced
+#. with the play rate; e.g. "1.5 play rate".
+msgid "{} play rate"
+msgstr "{} 播放率"
+
+msgid "fx active"
+msgstr "fx 活躍"
+
+#. Record mode set to normal.
+msgid "normal record"
+msgstr "標準錄音"
+
+msgid "selected item auto-punch"
+msgstr "自動穿插錄音選取的項目"
+
+msgid "time selection auto-punch"
+msgstr "自動穿插錄音時間選區"
+
+#. When changing the global automation override, reported prior
+#. to the chosen automation mode.
+msgid "override"
+msgstr "覆蓋"
+
+#. Reported when reversing takes. {} will be replaced by the
+#. number of takes; e.g. "2 takes reversed".
+msgid "{} take reversed"
+msgid_plural "{} takes reversed"
+msgstr[0] "{} 片段反轉"
+
+msgid "enabled pre roll before recording"
+msgstr "錄製前啟用預卷"
+
+msgid "disabled pre roll before recording"
+msgstr "錄製前停用預卷"
+
+msgid "enabled count in before recording"
+msgstr "錄製前啟用預示"
+
+msgid "disabled count in before recording"
+msgstr "錄製前停用預示"
+
+#. A take channel mode.
+msgctxt "take channel mode"
+msgid "normal"
+msgstr "正常"
+
+#. A take channel mode.
+msgid "mono (left)"
+msgstr "單聲道（左）"
+
+#. A take channel mode.
+msgid "mono (downmix)"
+msgstr "單聲道（縮混）"
+
+#. A take channel mode.
+msgid "mono (right)"
+msgstr "單聲道（右）"
+
+#. A take channel mode OSARA doesn't know about.
+msgid "unknown mode"
+msgstr "未知模式"
+
+#. Reported when setting the channel mode of takes.
+#. {count} will be replaced with the number of takes affected.
+#. {mode} will be replaced with the mode being set.
+#. For example: "set 2 takes to mono (left)"
+msgid "set {count} take to {mode}"
+msgid_plural "set {count} takes to {mode}"
+msgstr[0] "設置 {count} 片段到 {mode}"
+
+#. Reported when changing the tempo. {} will be replaced with
+#. the new tempo; e.g. "50 bpm".
+msgid "{} bpm"
+msgstr "{} bpm"
+
+msgid "enabled playback position follows project timebase when changing tempo"
+msgstr "改變速率時啟用播放位置依循工程時基"
+
+msgid "disabled playback position follows project timebase when changing tempo"
+msgstr "改變速率時停用播放位置依循工程時基"
+
+msgid "preserving pitch when changing play rate"
+msgstr "改變播放速率時保持音高"
+
+msgid "not preserving pitch when changing play rate"
+msgstr "改變播放速率時不保持音高"
+
+#. Reported when setting the ends of multiple items to the end
+#. of their source media. {} will be replaced with the number of items; e.g.
+#. "2 item ends set to source media end"
+msgid "{} item ends set to source media end"
+msgstr "{} 對象結尾設置為源媒體結尾"
+
+#. Reported when setting the end of a single item to its source
+#. media end. {} will be replaced with the end time; e.g.
+#. "item end set to source media end: bar 3 beat 1 25%"
+msgid "item end set to source media end: {}"
+msgstr "對象結尾設置為源媒體結尾：{}"
+
+#. Reported when trimming items to selected area. {} will be replaced by the
+#. number of items; e.g. "2 items trimmed".
+msgid "{} item trimmed"
+msgid_plural "{} items trimmed"
+msgstr[0] "{} 對象被修剪"
+
+#. Reported when moving to a take marker. {} will be
+#. replaced with the name of the marker; e.g. "fix take marker".
+msgid "{} take marker"
+msgstr "{} 片段標記"
+
+#. Reported when an action selects tracks. {} will be replaced
+#. with the number of tracks; e.g. "2 tracks selected".
+msgid "{} track selected"
+msgid_plural "{} tracks selected"
+msgstr[0] "{} 軌道選取"
+
+msgid "not defeating solo"
+msgstr "取消獨奏失效"
+
+#. report transient sensitivity. {:g} is replaced with the sensitivity percentage;
+#. E.g. "13% sensitivity"
+msgid "{:g}% sensitivity"
+msgstr "{:g}% 靈敏度"
+
+#. Reported when changing the transient detection threshold.
+#. {:g} will be replaced with the threshold; e.g. "{} dB threshold".
+msgid "{:g} dB threshold"
+msgstr "{:g} dB 閾值"
+
+msgid "enabled envelope points move with media items"
+msgstr "啟用包絡點隨媒體對象一起移動"
+
+msgid "disabled envelope points move with media items"
+msgstr "停用包絡點隨媒體對象一起移動"
+
+msgid "enabled free item positioning"
+msgstr "啟用自由擺放對象"
+
+msgid "disabled free item positioning"
+msgstr "停用自由擺放對象"
+
+#. Used when changing item rate. {} is replaced by the new rate. E.G. "1.0 item rate"
+msgid "{} item rate"
+msgstr "{} 對象速率"
+
+#. Used when changing item PITCH. {} is replaced by the new PITCH. E.G. "-1.0 SEMITONES"
+msgid "{} semitones"
+msgstr "{} 半音"
+
+msgid "enabled preserve pitch when changing item rate"
+msgstr "更改對象速率時啟用保留音高"
+
+msgid "disabled preserve pitch when changing item rate"
+msgstr "更改對象速率時停用保留音高"
+
+msgid "minimum vertical zoom"
+msgstr "最小垂直縮放"
+
+msgid "small vertical zoom"
+msgstr "小垂直縮放"
+
+msgid "medium vertical zoom"
+msgstr "中垂直縮放"
+
+msgid "large vertical zoom"
+msgstr "大垂直縮放"
+
+msgid "maximum vertical zoom"
+msgstr "最大垂直縮放"
+
+#. Used when reporting the vertical zoom level as a number.
+#. {} will be replaced with the number; e.g. "35 vertical zoom".
+msgid "{} vertical zoom"
+msgstr "{} 垂直縮放"
+
+#. Reported when using "Main action section: Momentarily set
+#. override to alt-1", etc. {} is replaced with the shortened section name;
+#. e.g. "alt-1 momentary".
+msgid "{} momentary"
+msgstr "{} 瞬時"
+
+#. Reported when users run the "Reset all MIDI devices" action.
+msgid "midi devices reset"
+msgstr "MIDI 設備重置"
+
+#. Reported when users run the "Reset all MIDI control surface devices" action.
+msgid "Control surfaces reset"
+msgstr "控制面重置"
+
+#. Reported when users run the "Send all-notes-off and all-sounds-off to all MIDI outputs/plug-ins" action.
+msgid "all notes off"
+msgstr "全部音符關"
+
+msgid "Octave up"
+msgstr "上移八度"
+
+msgid "Octave down"
+msgstr "下移八度"
+
+msgid "Increase MIDI channel"
+msgstr "增加MIDI通道"
+
+msgid "Decrease MIDI channel"
+msgstr "減少MIDI通道"
+
+msgid "set selection start"
+msgstr "設置選區開始"
+
+msgid "set loop start"
+msgstr "設置循環開始"
+
+msgid "set loop end"
+msgstr "設置循環結束"
+
+msgid "all tracks unmuted"
+msgstr "全部軌道取消靜音"
+
+msgid "all tracks unsoloed"
+msgstr "全部軌道取消獨奏"
+
+msgid "all tracks unarmed"
+msgstr "全部軌道取消待錄"
+
+msgid "all delta solos reset"
+msgstr "重設全部效果差異獨奏"
+
+msgid "inverted segment scrub offsets"
+msgstr "反轉部分偏移"
+
+msgid "grid sixty forth"
+msgstr "64分網格"
+
+msgid "grid straight"
+msgstr "網格直線"
+
+msgid "grid dotted"
+msgstr "往格付點音符"
+
+msgid "grid triplet"
+msgstr "網格3聯音"
+
+msgid "length whole"
+msgstr "全音符長"
+
+msgid "length half"
+msgstr "2分音符長"
+
+msgid "length thirty second"
+msgstr "32分音符長"
+
+msgid "length quarter"
+msgstr "4分音符長"
+
+msgid "length quarter triplet"
+msgstr "4分3聯音音符長"
+
+msgid "length sixteenth"
+msgstr "16分音符長"
+
+msgid "length sixteenth triplet"
+msgstr "16分3聯音音符長"
+
+msgid "length eighth"
+msgstr "8分音符長"
+
+msgid "length eighth triplet"
+msgstr "8分3聯音音符長"
+
+msgid "length thirty second triplet"
+msgstr "32分3聯音音符長"
+
+msgid "length sixty forth"
+msgstr "64分音符長"
+
+msgid "length one hundred twenty eighth"
+msgstr "128分音符長"
+
+msgid "length straight"
+msgstr "長度直線"
+
+msgid "length dotted"
+msgstr "長度付點音符"
+
+msgid "length triplet"
+msgstr "長度3聯音"
+
+msgid "full screen"
+msgstr "全螢幕"
+
+msgid "normal screen"
+msgstr "正常畫面"
+
+msgid "showed Media Explorer"
+msgstr "顯示媒體總管"
+
+msgid "hid Media Explorer"
+msgstr "隱藏媒體總管"
+
+msgid "absolute frames"
+msgstr "絕對幀"
+
+msgid "hours:minutes:seconds:frames"
+msgstr "時:分鐘:秒:幀"
+
+msgid "measures.beats"
+msgstr "小節.節拍"
+
+msgid "minutes:seconds"
+msgstr "分:秒"
+
+msgid "samples"
+msgstr "採樣點"
+
+msgid "seconds"
+msgstr "秒"
+
+msgid "absolute frames secondary"
+msgstr "絕對幀 次要"
+
+msgid "hours:minutes:seconds:frames secondary"
+msgstr "時:分:秒:幀 次要"
+
+msgid "minutes:seconds secondary"
+msgstr "分:秒 次要"
+
+msgid "no secondary time unit"
+msgstr "無次要時間單位"
+
+msgid "samples secondary"
+msgstr "採樣點 次要"
+
+msgid "seconds secondary"
+msgstr "秒 次要"
+
+msgid "enabled snap"
+msgstr "啟用吸附"
+
+msgid "disabled snap"
+msgstr "停用吸附"
+
+msgid "main key map"
+msgstr "主要鍵盤映射"
+
+msgid "default key map"
+msgstr "預設鍵映射"
+
+msgid "recording key map"
+msgstr "錄音鍵映射"
+
+msgid "default momentary"
+msgstr "預設瞬時"
+
+msgid "recording key map momentary"
+msgstr "錄音鍵映射瞬時"
+
+msgid "auto playing"
+msgstr "自動播放"
+
+msgid "not auto playing"
+msgstr "不自動播放"
+
+msgid "repeating previews"
+msgstr "重複預覽"
+
+msgid "not repeating previews"
+msgstr "不重複預覽"
+
+msgid "starting on bar"
+msgstr "從小節開始"
+
+msgid "not starting on bar"
+msgstr "不從小節開始"
+
+msgid "preserving pitch"
+msgstr "保持音高"
+
+msgid "not preserving pitch"
+msgstr "不保持音高"
+
+msgid "reset pitch"
+msgstr "重設音高"
+
+msgid "tempo matching"
+msgstr "速度匹配"
+
+msgid "not tempo  matching"
+msgstr "布疋配速度"
+
+msgid "half time"
+msgstr "半速"
+
+msgid "normal time"
+msgstr "正常速度"
+
+msgid "double time"
+msgstr "雙速"
+
+msgid "docked Media Explorer"
+msgstr "停靠媒體總管"
+
+msgid "removed Media Explorer from dock"
+msgstr "從停靠區中移除媒體總管"
+
+msgid "piano roll view"
+msgstr "鋼琴捲簾檢視"
+
+msgid "named notes view"
+msgstr "音符名稱檢視"
+
+msgid "event list view"
+msgstr "事件列表檢視"
+
+msgid "notation view"
+msgstr "樂譜檢視"
+
+msgid "rectangle notes (normal)"
+msgstr "音符矩形（正常）"
+
+msgid "triangle notes"
+msgstr "音符三角形"
+
+msgid "diamond notes"
+msgstr "音符菱形"
+
+msgid "showed velocity numbers on notes"
+msgstr "顯示音符力度數字"
+
+msgid "hid velocity numbers on notes"
+msgstr "隱藏音符力度數字"
+
+msgid "showed note names"
+msgstr "顯示音符名稱"
+
+msgid "hid note names"
+msgstr "隱藏音符名稱"
+
+msgid "length matching grid"
+msgstr "長度依循網格"
+
+#. Reported when there are no tracks to navigate to.
+msgid "no tracks"
+msgstr "無軌道"
+
+msgid "Change Track Selection"
+msgstr "更改選取的軌道"
+
+msgid "Change Item Selection"
+msgstr "更改選取的對象"
+
+#. Used when navigating items to indicate that an item is
+#. grouped. {} will be replaced with the group number; e.g. "group 1".
+msgid "group {}"
+msgstr "編組 {}"
+
+#. Used when navigating items to indicate the number of takes, only if there is more than 1 take.
+#. {} will be replaced with the number of takes; e.g. "2 takes".
+msgid "{} takes"
+msgstr "{} 片段"
+
+msgid "{}"
+msgstr "{} "
+
+msgid "+{}"
+msgstr "加{}"
+
+msgid "-{}"
+msgstr "減{}"
+
+msgid "{} per keypress"
+msgstr "{} 每按一次"
+
+#. Reported when undoing an action. {}
+#. will be replaced with the name of the action; e.g. "undo Remove tracks".
+msgid "undo {}"
+msgstr "撤銷 {}"
+
+#. Reported when redoing an action. {}
+#. will be replaced with the name of the action; e.g. "redo Remove tracks".
+msgid "redo {}"
+msgstr "重作 {}"
+
+#. Reported when items are added. {} will be replaced with the
+#. number of items; e.g. "2 items added".
+msgid "{} item added"
+msgid_plural "{} items added"
+msgstr[0] "{} 對象添加"
+
+#. Reported when tracks are added. Other things might be added
+#. at the same time (e.g. items), so other messages may surround this.
+#. {} will be replaced with the number of tracks; e.g. "2 tracks".
+msgid "{} track"
+msgid_plural "{} tracks"
+msgstr[0] "{} 軌道"
+
+#. Reported after the number of tracks and/or items added.
+msgid "added"
+msgstr "添加"
+
+#. Reported when envelope points are added. {} will be replaced
+#. with the number of points; e.g. "2 points added".
+msgid "{} point added"
+msgid_plural "{} points added"
+msgstr[0] "{} 點添加"
+
+#. Reported when takes are added to multiple items. {} will be replaced with the
+#. number of takes; e.g. "2 takes added to selected items".
+msgid "{} take added to selected items"
+msgid_plural "{} takes added to selected items"
+msgstr[0] "{} 片段添加到選取的對向"
+
+#. Reported when takes are added. {} will be replaced with the
+#. number of takes; e.g. "2 takes added".
+msgid "{} take added"
+msgid_plural "{} takes added"
+msgstr[0] "{} 片段添加"
+
+#. Reported when tracks are removed. {} will be replaced with the
+#. number of tracks; e.g. "2 tracks removed".
+msgid "{} track removed"
+msgid_plural "{} tracks removed"
+msgstr[0] "{} 軌道移除"
+
+#. used for  "Item: Copy selected area of items".
+#. {} is replaced by the number of items affected.
+msgid "selected area of {} item copied"
+msgid_plural "selected area of {} items copied"
+msgstr[0] "{} 對象中的選取區域已複製"
+
+#. used for  "Item: Copy loop of selected area of audio items".
+#. {} is replaced by the number of items affected.
+msgid "loop of selected area of {} item copied"
+msgid_plural "loop of selected area of {} items copied"
+msgstr[0] "複製 {} 對象選取區域的循環"
+
+#. used for  "Item: Duplicate selected area of items".
+#. {} is replaced by the number of items affected.
+msgid "selected area of {} item duplicated"
+msgid_plural "selected area of {} items duplicated"
+msgstr[0] "{} 對象中的選取區域被克隆"
+
+#. used for  "Item: Cut selected area of items" and "Item:
+#. Remove selected area of items".  {} is replaced by the number of items
+#. affected.
+msgid "selected area of {} item removed"
+msgid_plural "selected area of {} items removed"
+msgstr[0] "{} 對象中的選取區域已移除"
+
+#. Reported when items are removed. {} will be replaced with the
+#. number of items; e.g. "2 items removed".
+msgid "{} item removed"
+msgid_plural "{} items removed"
+msgstr[0] "{} 對象移除"
+
+#. Reported when cropped to active take on  multiple items. {} will be replaced with the
+#. number of items; e.g. "2 items cropped to active take".
+msgid "{} item cropped to active take"
+msgid_plural "{} items cropped to active take"
+msgstr[0] "{} 對象已剪切掉活躍外的片段"
+
+msgid "no takes removed"
+msgstr "無片段移除"
+
+#. Reported when healing was not possible.
+msgid "nothing healed"
+msgstr "無事件被癒合"
+
+#. Reported when splits in items are healed. {} will be replaced with the
+#. number of splits that have been successfully healed; e.g. "2 splits healed".
+msgid "{} split healed"
+msgid_plural "{} splits healed"
+msgstr[0] "{} 分割被癒合"
+
+msgid "contents of time selection removed"
+msgstr "時間選區的內容已移除"
+
+msgid "start"
+msgstr "開始"
+
+msgid "end"
+msgstr "結束"
+
+#. used when reporting a named marker has been moved. {} will be
+#. replaced with the name of the marker; e.g. "v2 marker moved"
+msgid "{} marker moved"
+msgstr "{} 標記被移動"
+
+#. Reports an unnamed marker has been inserted. {} is replaced with the marker number.
+#. Reported when inserting a marker. {} will be replaced with the
+#. number of the new marker; e.g. "marker 2 inserted".
+msgid "marker {} inserted"
+msgstr "標記 {} 插入"
+
+#. used to report an unnamed marker has been moved. {} is replaced with the marker number.  
+msgid "marker {} moved"
+msgstr "標記 {} 被移動"
+
+msgid "marker deleted"
+msgstr "標記刪除"
+
+msgid "region deleted"
+msgstr "區間刪除"
+
+msgid "time signature deleted"
+msgstr "拍號刪除"
+
+msgid "stretch marker deleted"
+msgstr "拉伸標記刪除"
+
+msgid "cleared time/loop selection"
+msgstr "清除時間/循環選區"
+
+msgid "unselected tracks/items/envelope points"
+msgstr "取消選取軌道/對象/包絡點"
+
+#. Reported when switching to a project tab containing an
+#. unsaved project.
+msgid "[Unsaved]"
+msgstr "[未儲存]"
+
+#. Used when reporting a range of tracks. {start} will be
+#. replaced with the first track. {end} will be replaced with the last track
+#. in the range. For example: "1 drums through 5 piano"
+msgid "{start} through {end}"
+msgstr "{} 到 {}"
+
+#. Used when reporting all tracks which are muted, soloed, etc.
+#. to indicate that no tracks are muted, soloed, etc.
+msgctxt "tracks state"
+msgid "none"
+msgstr "沒有"
+
+msgid "Muted"
+msgstr "靜音"
+
+msgid "Soloed"
+msgstr "獨奏"
+
+msgid "Armed"
+msgstr "待錄"
+
+msgid "Monitored"
+msgstr "監聽"
+
+msgid "Phase inverted"
+msgstr "翻轉相位"
+
+msgid "Frozen"
+msgstr "凍結"
+
+msgid "Time selection:"
+msgstr "時間選區"
+
+#. Used when reporting the time selection. {} will be
+#. replaced with the start time; e.g. "start bar 2 beat 1 0%".
+msgid "start {}"
+msgstr "開始 {}"
+
+#. Used when reporting the time selection. {} will be
+#. replaced with the end time; e.g. "end bar 4 beat 1 0%".
+msgid "end {}"
+msgstr "結束 {}"
+
+#. Used when reporting the time selection. {} will be
+#. replaced with the length; e.g. "length 2 bars 0 beats 0%".
+msgid "length {}"
+msgstr "長度 {}"
+
+msgctxt "time selection"
+msgid "none"
+msgstr "沒有"
+
+msgid "Selected tracks:"
+msgstr "選取軌道"
+
+msgid "Selected items:"
+msgstr "選取對象"
+
+msgctxt "item selection"
+msgid "none"
+msgstr "沒有"
+
+#. Placed before the information about the selection that has
+#. been made in the MIDI Editor when pressing OSARA's report selection
+#. action twice.
+msgid "MIDI Editor selection:"
+msgstr "MIDI 編輯器選取"
+
+msgctxt "MIDI Editor selection"
+msgid "none"
+msgstr "沒有"
+
+msgid "no MIDI selection"
+msgstr "無 MIDI 選取"
+
+msgid "no selection"
+msgstr "未選取"
+
+#. The title of the message dialog that appears when OSARA's
+#. report selection action is pressed twice.
+msgid "Selection"
+msgstr "選取"
+
+#. Reported when deleting take markers. {} will be replaced with
+#. the number of markers; e.g. "2 take markers deleted".
+msgid "take marker deleted"
+msgid_plural "{} take markers deleted"
+msgstr[0] "片段標記刪除"
+
+msgid "shortcut help off"
+msgstr "熱鍵幫助關"
+
+msgid "resumed MIDI step input"
+msgstr "恢復 MIDI 步進輸入"
+
+msgid "shortcut help on"
+msgstr "熱鍵幫助開"
+
+msgid "paused MIDI step input"
+msgstr "暫停 MIDI 步進輸入"
+
+msgid "paused"
+msgstr "已暫停"
+
+msgid "recording"
+msgstr "錄音中"
+
+msgid "playing"
+msgstr "播放中"
+
+msgid "stopped"
+msgstr "已停止"
+
+#. Reported when the cursor is before the first marker in the
+#. project. {} will be replaced with the marker's name or number; e.g.
+#. "before marker intro".
+msgid "before marker {}"
+msgstr "在標記 {} 之前 "
+
+#. Reported when the cursor is right at a marker. {} will be
+#. replaced with the marker's name or number; e.g. "at marker intro".
+msgid "at marker {}"
+msgstr "在標記 {} "
+
+#. Reported when the cursor is between two markers. {before}
+#. will be replaced with the name or number of the marker before the
+#. cursor. {after} will be replaced with the name or number of the marker
+#. after the cursor. For example: "between markers intro, verse 1".
+msgid "between markers {before}, {after}"
+msgstr "在標記{}、{}之間"
+
+#. Reported when the cursor is after the last marker in the
+#. project. {} will be replaced with the marker's name or number; e.g.
+#. "after marker outro".
+msgid "after marker {}"
+msgstr "在標記 {} 之後 "
+
+#. Reported when the cursor is inside a region. {} will be
+#. replaced with the region's name or number; e.g. "in region intro".
+msgid "in region {}"
+msgstr "在區間 {} "
+
+#. Reported when the cursor is before the first region in the
+#. project. {} will be replaced with the region's name or number; e.g.
+#. "before region intro".
+msgid "before region {}"
+msgstr "在區間 {} 之前"
+
+#. Reported when the cursor is after the last region in the
+#. project. {} will be replaced with the region's name or number; e.g.
+#. "before region intro".
+msgid "after region {}"
+msgstr "在區間{}之後"
+
+#. Reported when the cursor is between two regions. {before}
+#. will be replaced with the name or number of the region before the
+#. cursor. {after} will be replaced with the name or number of the region
+#. after the cursor. For example: "between regions intro, verse 1".
+msgid "between regions {before}, {after}"
+msgstr "在區間{}、{}之間"
+
+#. Reports the number of takes contained within the last touched item.
+#. {} will be replaced with the number; e.g. "1 take", or "2 takes".
+msgid "{} take"
+msgid_plural "{} takes"
+msgstr[0] "{} 片段"
+
+msgid "Move stretch marker"
+msgstr "移除拉伸標記"
+
+msgid "stretch marker moved"
+msgstr "拉伸標記移動"
+
+msgid "Delete all time signature markers"
+msgstr "刪除全部拍號標記"
+
+msgid "deleted all time signature markers"
+msgstr "刪除全部拍號標記"
+
+#. Used to report global automation override mode.  {} is
+#. replaced with the mode; e.g. "Global automation override latch
+#. preview"
+msgid "global automation override {}"
+msgstr "全局自動化覆蓋 {}"
+
+#. Used to report track automation override mode.  {} is
+#. replaced with the mode; e.g. "track automation override latch
+#. preview"
+msgid "track automation mode {}"
+msgstr "軌道自動化模式 {}"
+
+msgid "global automation override off"
+msgstr "全局自動化覆蓋關"
+
+msgid "global automation override latch preview"
+msgstr "全局自動化覆蓋鎖存預覽"
+
+#. Report the track automation mode. {} is replaced with the
+#. automation mode; e.g. "automation mode trim/read for selected tracks"
+msgid "{} automation mode for selected tracks"
+msgstr "{} 選定軌道的自動化模式"
+
+#. OSARA's full name presented in the About dialog.
+msgid "OSARA: Open Source Accessibility for the REAPER Application"
+msgstr "OSARA: REAPER 開源可訪問性的應用程式"
+
+#. osara version. {} is replaced with the version; e.g.
+#. "Version: 2021.1pre-588,0531135a"
+msgid "Version: {}"
+msgstr "版本: {}"
+
+msgid "About OSARA"
+msgstr "關於 OSARA"
+
+#. Reported when inserting a region. {} will be replaced with the
+#. number of the new region; e.g. "region 2 inserted".
+msgid "region {} inserted"
+msgstr "區間 {} 插入"
+
+#. Reported when adding items to a group. {count} will be
+#. replaced with the number of items. {group} will be replaced with the
+#. group number. For example: "2 items added to group 1".
+msgid "item added to group {group}"
+msgid_plural "{count} items added to group {group}"
+msgstr[0] "對象已添加到分組 {group}"
+
+#. Reported when removing items from a group. {count} will be
+#. replaced with the number of items. {group} will be replaced with the group
+#. number. For example: "2 items removed from group 1".
+msgid "item removed from group {group}"
+msgid_plural "{count} items removed from group {group}"
+msgstr[0] "對象從分組 {group} 移除"
+
+msgid "track not grouped"
+msgstr "軌道未分組"
+
+#. Reported when switching to looped segment scrub style.
+msgid "looped segment"
+msgstr "循環部分"
+
+#. Reported when switching to one-shot scrub style.
+msgid "one shot"
+msgstr "單次"
+
+#. Reported when using REAPER's default scrub style, IE when looped segment and one-shot are disabled.
+msgid "tape scrub"
+msgstr "磁帶擦帶"
+
+#. The title of the review message for the action "OSARA: Report regions, last project marker and items on selected tracks at current position".
+msgid "At Current Position"
+msgstr "在當前位置"
+
+#. This is reported when users select from cursor to the start of project.
+msgid "selected to start of project"
+msgstr "選擇到工程開始"
+
+msgid "selected to end of project"
+msgstr "選擇到工程結束"
+
+msgid "phase normal all tracks"
+msgstr "全不軌到相位正常"
+
+msgid "unmonitored all tracks"
+msgstr "取消監聽全部軌道"
+
+msgid "showed video window"
+msgstr "顯示視訊視窗"
+
+msgid "hid video window"
+msgstr "隱藏視訊視窗"
+
+msgid "master track cannot be moved"
+msgstr "主控軌無法移動"
+
+#. Reported when trying to move a track up when it is
+#. already at the top of the track list.
+msgid "top of track list"
+msgstr "軌道列表頂部"
+
+#. Reported when trying to move a track down when it is
+#. already at the bottom of the track list.
+msgid "bottom of track list"
+msgstr "軌道列表底部"
+
+#. Reported when moving a track to the top of the track list.
+#. {track} will be replaced with a track reference; e.g. "vocal",
+#. "3", "3 vocal", "drums folder" or "3 drums nested folder".
+#. For example: "top of track list, above 3 drums nested folder".
+msgid "top of track list, above {track}"
+msgstr "軌道列表頂部，{} 上方"
+
+#. Reported when moving a track to the bottom of the track list.
+#. {track} will be replaced with a track reference; e.g. "vocal",
+#. "3", "3 vocal", "drums folder" or "3 drums nested folder".
+#. For example: "bottom of track list, below 3 drums nested folder".
+msgid "bottom of track list, below {track}"
+msgstr "軌道列表底部，{} 下方"
+
+#. Used when the start offset for looped or one-shot segment is exactly 0. The audible segment starts from the edit cursor position.
+msgid "start from cursor"
+msgstr "從游標處開始"
+
+#. Used when the start offset is anything other than 0, will be a negative number measured in milliseconds.
+#. {} will be replaced with a number of milliseconds. E.g., "start offset -100 MS".
+msgid "start offset {} MS"
+msgstr "開始偏移 {} MS"
+
+#. Used when the end offset for looped or one-shot segment is exactly 0. The audible segment ends at the edit cursor position.
+msgid "end at cursor"
+msgstr "在游標處結束"
+
+#. Used when the end offset is anything other than 0, will be a positive number measured in milliseconds.
+#. {} will be replaced with a number of milliseconds. E.g., "end offset 100 MS".
+msgid "end offset {} MS"
+msgstr "結束偏移{} MS"
+
+#. An entry in OSARA's context menu for analyzing loudness statistics.
+msgid "Master mix"
+msgstr "主控混音"
+
+#. An entry in OSARA's context menu for analyzing loudness statistics.
+#. An entry in OSARA's context menu for analyzing loudness statistics.
+msgid "Time &selection"
+msgstr "時間選區(&s)"
+
+#. An entry in OSARA's context menu for analyzing loudness statistics.
+msgid "Tracks"
+msgstr "軌道"
+
+#. An entry in OSARA's context menu for analyzing loudness statistics.
+msgid "Selected &tracks"
+msgstr "選取的軌道(&t)"
+
+#. An entry in OSARA's context menu for analyzing loudness statistics.
+msgid "&Mono summed selected tracks"
+msgstr "單聲道合併選取的軌道(&m)"
+
+#. An entry in OSARA's context menu for analyzing loudness statistics.
+msgid "Mono summed time selection"
+msgstr "單聲道合併時間選區"
+
+#. An entry in OSARA's context menu for analyzing loudness statistics.
+msgid "Items"
+msgstr "對象"
+
+#. An entry in OSARA's context menu for analyzing loudness statistics.
+msgid "Selected &items"
+msgstr "選取的對象(&i)"
+
+#. An entry in OSARA's context menu for analyzing loudness statistics.
+msgid "Include track/take &FX and settings"
+msgstr "包括軌道/片段 FX 和設定(&f)"
+
+#. An entry in OSARA's context menu for analyzing loudness statistics.
+msgid "Dry run project using the most recent render settings"
+msgstr "使用最新的渲染設定試運行工程"
+
+msgid "OSARA: Move to next item (leaving other items selected)"
+msgstr "OSARA: 移到下一個對象（離開的對象保留被選取）"
+
+msgid "OSARA: Move to previous item (leaving other items selected)"
+msgstr "OSARA: 移到上一個對象（離開的對象保留被選取）"
+
+msgid "OSARA: View properties for current media item/take/automation item (depending on focus)"
+msgstr "OSARA: 查看當前媒體對象/片段/自動化對象的屬性（取決於焦點）"
+
+msgid "OSARA: View parameters for current track/item/FX (depending on focus)"
+msgstr "查看當前軌道/對象/FX的參數（取決於焦點）"
+
+msgid "OSARA: View FX parameters for current track/take (depending on focus)"
+msgstr "OSARA: 查看當前軌道或片段的FX 參數（取決於焦點）"
+
+msgid "OSARA: View FX parameters for master track"
+msgstr "OSARA: 查看主控軌的FX 參數"
+
+msgid "OSARA: Configure Peak Watcher for current track/track FX (depending on focus)"
+msgstr "OSARA: 配置當前軌道/ 軌道 FX 的峰值查看器（取決於焦點）"
+
+msgid "OSARA: Report Peak Watcher value for first watcher first channel"
+msgstr "OSARA: 報告第1峰值查看器第1通道的峰質"
+
+msgid "OSARA: Report Peak Watcher value for first watcher second channel"
+msgstr "OSARA: 報告第1峰值查看器第2通道的峰質"
+
+msgid "OSARA: Report Peak Watcher value for second watcher first channel"
+msgstr "OSARA: 報告第2峰值查看器第1通道的峰質"
+
+msgid "OSARA: Report Peak Watcher value for second watcher second channel"
+msgstr "OSARA: 報告第2峰值查看器第2通道的峰質"
+
+msgid "OSARA: Reset Peak Watcher first watcher"
+msgstr "OSARA: 重製峰值查看器第1峰值查看器"
+
+msgid "OSARA: Reset Peak Watcher second watcher"
+msgstr "OSARA: 重製峰值查看器第2峰值查看器"
+
+msgid "OSARA: Pause/resume Peak Watcher"
+msgstr "OSARA: 暫停/ 恢復峰值查看器"
+
+msgid "OSARA: Report ripple editing mode"
+msgstr "OSARA: 報告波紋編輯狀態"
+
+msgid "OSARA: Report muted tracks"
+msgstr "OSARA: 報告靜音的軌道"
+
+msgid "OSARA: Report soloed tracks"
+msgstr "OSARA: 報告獨奏的軌道"
+
+msgid "OSARA: Report record armed tracks"
+msgstr "OSARA: 報告待錄的軌道"
+
+msgid "OSARA: Report tracks with record monitor on"
+msgstr "OSARA: 報告監聽的軌道"
+
+msgid "OSARA: Report tracks with phase inverted"
+msgstr "OSARA: 報告翻轉相位的軌道"
+
+msgid "OSARA: Report frozen tracks"
+msgstr "OSARA: 報告凍結的軌道"
+
+msgid "OSARA: Report track/item/time/MIDI selection (depending on focus)"
+msgstr "OSARA: 報告軌道、對象、MIDI 選取 （取決於焦點）"
+
+msgid "OSARA: Remove items/tracks/contents of time selection/markers/envelope points (depending on focus)"
+msgstr "OSARA: 移除對象/軌道/時間選須的內容/標記/包絡點（取決於焦點）"
+
+msgid "OSARA: Toggle shortcut help"
+msgstr "OSARA: 切換熱鍵幫助"
+
+msgid "OSARA: Report edit/play cursor position, transport state and nearest markers and regions"
+msgstr "OSARA: 報告編輯/播放遊標位置、走帶狀態以及最近的標記和區間"
+
+msgid "OSARA: Report number of takes in last touched item"
+msgstr "OSARA: 報告最後觸碰對象的片段數量"
+
+msgid "OSARA: Report length of last touched item"
+msgstr "OSARA: 報告最後觸碰對象的長度"
+
+msgid "OSARA: Report project length"
+msgstr "OSARA: 報告工程長度"
+
+msgid "OSARA: Enable noncontiguous selection/toggle selection of current track/item (depending on focus)"
+msgstr "OSARA: 切換當前軌道或對象的不連續選則，（取決於焦點）"
+
+msgid "OSARA: Move last focused stretch marker to current edit cursor position"
+msgstr "OSARA: 移動最後焦點的拉伸標記到編輯游標位置"
+
+msgid "OSARA: Report level in peak dB at play cursor for channel 1 of current track (reports input level instead when track is armed)"
+msgstr "OSARA: 報告當前軌道通道 1 的播放游標處的峰值 dB 電平（而不是在軌道待錄時報告輸入電平）"
+
+msgid "OSARA: Report level in peak dB at play cursor for channel 2 of current track (reports input level instead when track is armed)"
+msgstr "OSARA: 報告當前軌道通道 2 的播放游標處的峰值 dB 電平（而不是在軌道待錄時報告輸入電平）"
+
+msgid "OSARA: Report level in peak dB at play cursor for channel 1 of master track"
+msgstr "OSARA: 報告主控軌通道 1 播放游標處的峰值 dB 電平"
+
+msgid "OSARA: Report level in peak dB at play cursor for channel 2 of master track"
+msgstr "OSARA: 報告主控軌通道 2 播放游標處的峰值 dB 電平"
+
+msgid "OSARA: Delete all time signature markers"
+msgstr "OSARA: 刪除全部拍號標記"
+
+msgid "OSARA: Select next track/take envelope (depending on focus)"
+msgstr "OSARA: 選則軌道或片段的下一個包絡（取決於交扁） "
+
+msgid "OSARA: Select previous track/take envelope (depending on focus)"
+msgstr "OSARA: 選則軌道或片段的上一個包絡（取決於交扁）"
+
+msgid "OSARA: Move to next envelope point"
+msgstr "OSARA: 移至下一個包絡點"
+
+msgid "OSARA: Move to previous envelope point"
+msgstr "OSARA: 移至上一個包絡點"
+
+msgid "OSARA: Move to next envelope point (leaving other points selected)"
+msgstr "OSARA: 移至下一個包絡點（離開點保留被選取）"
+
+msgid "OSARA: Move to previous envelope point (leaving other points selected)"
+msgstr "OSARA: 移至上一個包絡點（離開點保留被選取）"
+
+msgid "OSARA: Move to next transient"
+msgstr "OSARA: 移至下一個瞬態"
+
+msgid "OSARA: Move to previous transient"
+msgstr "OSARA: 移至上一個瞬態"
+
+msgid "OSARA: Show first context menu (depending on focus)"
+msgstr "OSARA: 顯示第一個快顯功能表（取決於焦點）"
+
+msgid "OSARA: Show second context menu (depending on focus)"
+msgstr "OSARA: 顯示第二個快顯功能表（取決於焦點）"
+
+msgid "OSARA: Show third context menu (depending on focus)"
+msgstr "OSARA: 顯示第三個快顯功能表（取決於焦點）"
+
+msgid "OSARA: Cycle through midi recording modes of selected tracks"
+msgstr "OSARA: 輪換報告選取軌道的Midi錄製模式"
+
+msgid "OSARA: Configuration"
+msgstr "OSARA: 配置設定"
+
+msgid "OSARA: Report global / Track Automation Mode"
+msgstr "OSARA: 報告全局/軌道自動化模式"
+
+msgid "OSARA: Toggle global automation override between latch preview and off"
+msgstr "OSARA: 在鎖定預覽和關閉之間切換全局自動化覆蓋"
+
+msgid "OSARA: Cycle automation mode of selected tracks"
+msgstr "OSARA: 輪換選取軌道的自動化模式"
+
+msgid "OSARA: About"
+msgstr "OSARA: 關於版本"
+
+msgid "OSARA: Report groups for current track"
+msgstr "OSARA: 報告當前軌道的編組"
+
+msgid "OSARA: Mute next message from OSARA"
+msgstr "OSARA: 將來自 OSARA 的下一條消息靜音"
+
+msgid "OSARA: Report regions, last project marker and items on selected tracks at current position"
+msgstr "OSARA: 報告當前位置的區間，工程標記和最後選取的軌道對象"
+
+msgid "OSARA: Go to first track"
+msgstr "OSARA: 轉道第一條軌道"
+
+msgid "OSARA: Go to last track"
+msgstr "OSARA: 轉道最後一條軌道"
+
+msgid "OSARA: Go to master track"
+msgstr "OSARA: 轉道主控軌"
+
+msgid "OSARA: Cycle shape of selected envelope points"
+msgstr "OSARA: 輪換選定包絡點的形狀"
+
+msgid "OSARA: Toggle track/take volume envelope visibility (depending on focus)"
+msgstr "OSARA: 切換軌道或片段音量包絡可見（取決於交扁）"
+
+msgid "OSARA: Toggle track/take pan envelope visibility (depending on focus)"
+msgstr "OSARA: 切換軌道或片段聲像包絡可見（取決於交扁）"
+
+msgid "OSARA: Toggle track/take mute envelope visibility (depending on focus)"
+msgstr "OSARA: 切換軌道或片段靜音包絡可見（取決於交扁）"
+
+msgid "OSARA: Toggle track pre-FX pan or take pitch envelope visibility (depending on focus)"
+msgstr "OSARA: 切換軌道 FX 前聲像或片段音高包絡可見（取決於交扁）"
+
+msgid "OSARA: Select from cursor to start of project"
+msgstr "OSARA: 從游標處選擇到工程開始"
+
+msgid "OSARA: Select from cursor to end of project"
+msgstr "OSARA: 從游標處選擇到工程結束"
+
+msgid "OSARA: Set phase normal for all tracks"
+msgstr "OSARA: 設定全部軌道像位正常"
+
+msgid "OSARA: Unmonitor all tracks"
+msgstr "OSARA: 取消監聽全部軌道"
+
+msgid "OSARA: Configure REAPER for optimal screen reader accessibility"
+msgstr "OSARA: 配置 REAPER 以獲得最佳螢幕閱讀器可訪問性"
+
+msgid "OSARA: Check for update"
+msgstr "OSARA:  檢查更新"
+
+msgid "OSARA: Open online documentation"
+msgstr "OSARA: 開啟線上說明檔"
+
+msgid "OSARA: Select items under edit cursor on selected tracks"
+msgstr "OSARA: 在選取軌道上選擇“編輯游標”下的對象 "
+
+msgid "OSARA: Report tempo and time signature at play cursor; press twice to add/edit tempo markers"
+msgstr "OSARA: 報告播放游標位置的速度與拍號，按兩次開啟添加/編輯速度標記"
+
+msgid "OSARA: Report scrub segment offsets; press twice to edit"
+msgstr "OSARA: 報告擦帶部分偏移；按兩次編輯"
+
+msgid "OSARA: Scrub faster, nudge and adjust item edges in larger increments, zoom out"
+msgstr "OSARA: 加快擦帶，更大範圍輕推和調整對象邊緣，視圖縮小"
+
+msgid "OSARA: Scrub slower, nudge and adjust item edges in smaller increments, zoom in"
+msgstr "OSARA: 減慢擦帶，更小範圍輕推和調整對象邊緣，視圖放大"
+
+msgid "OSARA: Analyze and show peak and loudness statistics for selected tracks/items"
+msgstr "OSARA: 分析並顯示選取的軌道/對象的峰值和響度統計資料"
+
+msgid "OSARA: Enable noncontiguous selection/toggle selection of current chord/note"
+msgstr "OSARA: 啟用當前和弦/音符的非連續選則/切換選則"
+
+msgid "OSARA: Move forward to next single note or chord"
+msgstr "OSARA: 向前轉到下一個音符或和弦"
+
+msgid "OSARA: Move backward to previous single note or chord"
+msgstr "OSARA: 向後轉到上一個音符或和弦"
+
+msgid "OSARA: Move forward to next single note or chord and add to selection"
+msgstr "OSARA: 向前轉到下一個音符或和弦並加入選區"
+
+msgid "OSARA: Move backward to previous single note or chord and add to selection"
+msgstr "OSARA: 向後轉到上一個音符或和弦並加入選區"
+
+msgid "OSARA: Move to higher note in chord"
+msgstr "OSARA: 移至和弦中更高的音符"
+
+msgid "OSARA: Move to lower note in chord"
+msgstr "OSARA: 移至和弦中更低的音符"
+
+msgid "OSARA: Move to higher note in chord and add to selection"
+msgstr "OSARA: 移至和弦中更高的音符並添加到選區"
+
+msgid "OSARA: Move to lower note in chord and add to selection"
+msgstr "OSARA: 移至和弦中更低的音符並添加到選區"
+
+msgid "OSARA: Move to next CC"
+msgstr "OSARA: 移至下一個CC"
+
+msgid "OSARA: Move to previous CC"
+msgstr "OSARA: 移至上一個CC"
+
+msgid "OSARA: Move to next CC and add to selection"
+msgstr "OSARA: 移至下一個CC並添加到選區"
+
+msgid "OSARA: Move to previous CC and add to selection"
+msgstr "OSARA: 移至上一個CC並添加到選區"
+
+msgid "OSARA: Select all notes with the same pitch starting in time selection"
+msgstr "OSARA: 從時間選區開始選擇具有相同音高的全部音符"
+
+msgid "OSARA: Focus event nearest edit cursor"
+msgstr "OSARA: 焦點到編輯游標最近的事件"
+
+msgid "Configuration..."
+msgstr "配置..."
+
+msgid "Online &documentation"
+msgstr "線上說明檔&d)"
+
+msgid "Check for &update"
+msgstr "檢查更新(&u)"
+
+msgid "Configure REAPER for &optimal screen reader accessibility"
+msgstr "配置 REAPER 以獲得最佳螢幕閱讀器的可訪問性"
+
+msgid "No OSARA update available."
+msgstr "無 OSARA 更新"
+
+msgctxt "OSARA Update"
+msgid "OSARA Update"
+msgstr "OSARA: 更新"
+
+msgid "OSARA version {} is available. Changes:"
+msgstr "OSARA 版本 {} 可用。更新："
+
+msgid "Error checking for OSARA update."
+msgstr "檢查 OSARA 更新時發生錯誤。"
+
+msgctxt "Parameters"
+msgid "Parameters"
+msgstr "參數"
+
+msgctxt "Parameters"
+msgid "&Parameter:"
+msgstr "參數(&P)"
+
+msgctxt "Parameters"
+msgid "Value:"
+msgstr "值:"
+
+msgctxt "Parameters"
+msgid "&More"
+msgstr "更多(&M)"
+
+msgctxt "Parameters"
+msgid "&Filter:"
+msgstr "過濾器：(&F)"
+
+msgctxt "Parameters"
+msgid "Include &unnamed and potentially unusable parameters"
+msgstr "包含未命名的參數和可能無法使用的參數(&u)"
+
+msgctxt "Parameters"
+msgid "&Close"
+msgstr "關閉(&C)"
+
+msgctxt "Peak Watcher"
+msgid "&Follow when last touched track changes"
+msgstr "追蹤上次觸碰的軌道更改(&F)"
+
+msgctxt "Peak Watcher"
+msgid "Level type:"
+msgstr "水平類型："
+
+msgctxt "Peak Watcher"
+msgid "Notify automatically for channels:"
+msgstr "自動通知通道:"
+
+msgctxt "Peak Watcher"
+msgid "&1"
+msgstr "1(&1)"
+
+msgctxt "Peak Watcher"
+msgid "&2"
+msgstr "2(&2)"
+
+msgctxt "Peak Watcher"
+msgid "When &level reaches:"
+msgstr "當水平達到：(&l)"
+
+msgctxt "Peak Watcher"
+msgid "Hold level:"
+msgstr "保持水平："
+
+msgctxt "Peak Watcher"
+msgid "&disabled"
+msgstr "停用(&D)"
+
+msgctxt "Peak Watcher"
+msgid "&until reset"
+msgstr "直到重設(&U)"
+
+msgctxt "Peak Watcher"
+msgid "for (&ms):"
+msgstr "對 (&ms):"
+
+msgctxt "Peak Watcher"
+msgid "&Reset"
+msgstr "重設(&R)"
+
+msgctxt "Peak Watcher"
+msgid "OK"
+msgstr "確定"
+
+msgctxt "Peak Watcher"
+msgid "Cancel"
+msgstr "取消"
+
+msgctxt "Peak Watcher"
+msgid "D&isable"
+msgstr "停用(&i)"
+
+msgctxt "Message"
+msgid "Message"
+msgstr "訊息"
+
+msgctxt "Message"
+msgid "&Close"
+msgstr "關閉)&C)"
+
+msgctxt "FX Preset"
+msgid "FX Preset"
+msgstr "FX 預設"
+
+msgctxt "FX Preset"
+msgid "&Presets:"
+msgstr "預設：(&P)"
+
+msgctxt "FX Preset"
+msgid "&Filter:"
+msgstr "過濾器：(&F)"
+
+msgctxt "FX Preset"
+msgid "&Apply"
+msgstr "套用(&A)"
+
+msgctxt "FX Preset"
+msgid "&Close"
+msgstr "關閉(&C)"
+
+msgctxt "OSARA Update"
+msgid "Go to &download page"
+msgstr "轉到下載頁面(&D)"
+
+msgctxt "OSARA Update"
+msgid "&Close"
+msgstr "關閉(&C)"
+
+msgctxt "Configure REAPER for Optimal Screen Reader Accessibility"
+msgid "Configure REAPER for Optimal Screen Reader Accessibility"
+msgstr "配置 REAPER 以獲得最佳螢幕閱讀器輔助功能"
+
+msgctxt "Configure REAPER for Optimal Screen Reader Accessibility"
+msgid "&Yes"
+msgstr "&Y是"
+
+msgctxt "Configure REAPER for Optimal Screen Reader Accessibility"
+msgid "&No"
+msgstr "&N不"
+
+msgctxt "OSARA Configuration"
+msgid "OSARA Configuration"
+msgstr "OSARA 配置設定"
+
+msgctxt "OSARA Configuration"
+msgid "Report position when &scrubbing"
+msgstr "擦帶時報告位置(&S)"
+
+msgctxt "OSARA Configuration"
+msgid "Report time movement during playback/recording"
+msgstr "報告播放/錄製期間的時間移動"
+
+msgctxt "OSARA Configuration"
+msgid "Report f&ull time for time movement commands"
+msgstr "報告時間移動命令的完整時間(&u)"
+
+msgctxt "OSARA Configuration"
+msgid "&Move relative to the play cursor for time movement commands during playback"
+msgstr "在播放期間跟著播放游標移動相關時間位置(&M)"
+
+msgctxt "OSARA Configuration"
+msgid "Report mar&kers and regions during playback"
+msgstr "在播放期間報告標記、區間(&K)"
+
+msgctxt "OSARA Configuration"
+msgid "Report time se&lection start and end while playing"
+msgstr "播放時報告時間選區開始和結束"
+
+msgctxt "OSARA Configuration"
+msgid "Report &transport play, pause and stop"
+msgstr "報告走帶播放、暫停和停止(&t)"
+
+msgctxt "OSARA Configuration"
+msgid "Report &recording state"
+msgstr "報告錄音狀態(&r)"
+
+msgctxt "OSARA Configuration"
+msgid "Report tr&ack numbers"
+msgstr "報告軌道編號(&A)"
+
+msgctxt "OSARA Configuration"
+msgid "Report &FX when moving to tracks/takes"
+msgstr "移至軌道/片段時報告FX(&F)"
+
+msgctxt "OSARA Configuration"
+msgid "Report &position when navigating events in MIDI editor"
+msgstr "在 MIDI 編輯器中導覽事件時報告位置"
+
+msgctxt "OSARA Configuration"
+msgid "Report MIDI &notes in MIDI editor"
+msgstr "在MIDI編輯器報告MIDI音符(&N)"
+
+msgctxt "OSARA Configuration"
+msgid "Report changes made via &control surfaces"
+msgstr "報告通過＆控制界面進行的更改(&C)"
+
+msgctxt "OSARA Configuration"
+msgid "Move cursor relative to adjusting &edges of items and time selection"
+msgstr "相對調整對象邊緣和時間選區位置時移動遊標(&e)"
+
+msgctxt "OSARA Configuration"
+msgid "OK"
+msgstr "確定"
+
+msgctxt "OSARA Configuration"
+msgid "Cancel"
+msgstr "取消"
+
