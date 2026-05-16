@@ -75,10 +75,61 @@ cd osara && scons           # builds osara/build/reaper_osara.so
 
 ## Debugging
 
-`./run-reaper-debug.sh` launches REAPER with `OSARA_DEBUG=1` and tees stderr to
-`/tmp/osara-debug.log`. Every focus and inner-selection change is logged with
-the class name, window text, and inner-selection id — useful for figuring out
-why a particular control isn't speaking.
+`./run-reaper-debug.sh` launches REAPER with `OSARA_DEBUG=1` and tees stderr
+to `/tmp/osara-debug.log`. Every focus and inner-selection change is logged
+with the class name, window text, and inner-selection id — useful for
+figuring out why a particular control isn't speaking.
+
+Sample line:
+
+```
+OSARA: focus hwnd=0x351425c0 class='SysTreeView32' text='' innerSel=903657168 changed=focus
+```
+
+Fields:
+- `class` — SWELL window class name. If you see something we don't handle
+  (no role announced), this tells you what to add to
+  `osara/src/linuxa11y_atk.c::role_from_class()` and (if state-bearing)
+  `osara/src/linuxa11y.cpp::snapshotControlState()`.
+- `text` — what `GetWindowText` returned. Often empty for list-like
+  widgets; the snapshot code then queries the appropriate SWELL message
+  to fill it in.
+- `innerSel` — opaque identifier of whichever child is "selected"
+  within the focused container (HTREEITEM for trees, row+1 for list
+  views). Changes drive announcements when focus stays put but arrow
+  keys move the cursor inside the widget.
+- `changed` — `focus` if the focused HWND changed; `selection` if only
+  the inner selection changed.
+
+## Troubleshooting
+
+**Two voices, speech-dispatcher first then Orca.** ATK init didn't reach
+the AT-SPI bus and we fell back to speech-dispatcher. Check
+`echo $XDG_SESSION_TYPE` (Wayland vs X11) and that `at-spi-bus-launcher`
+is running. Restart REAPER from a terminal and look for
+`OSARA: ATK init failed` in stderr.
+
+**Controls announce text but no role.** Class isn't in our role table.
+Run `OSARA_DEBUG=1`, note the `class='...'` value, and either add a row
+to `role_from_class()` or open an issue with the class name.
+
+**Tabs work in a dialog but Enter doesn't activate the focused button.**
+This was fixed in `linuxa11y.cpp::handleEnterKey`; if it regresses, check
+that the translateAccel chain in `reaper_osara.cpp` still calls
+`LinuxA11yWrapper::handleEnterKey` under the Linux `#if`.
+
+**Submenu items don't speak when arrowing.** Confirm the popup class is
+`__SWELL_MENU` (debug log). If a submenu uses a different class (some
+plugins might), `handleMenuNav` skips it.
+
+**R doesn't trigger record (it does something else, like Toggle Repeat).**
+The OSARA keymap wasn't imported. Re-run `install-reaper-and-plugin.sh`
+or import `~/.config/REAPER/KeyMaps/OSARA.ReaperKeyMap` manually via
+Preferences → Keyboard/Multitouch → Keyboard shortcuts → Import.
+
+For deeper architecture notes — how the AT-SPI bridge works, why fresh
+AtkObject per focus, the SWELL sharp edges we hit, how to add a new
+control type — see [DEVNOTES.md](DEVNOTES.md).
 
 ## Layout
 
