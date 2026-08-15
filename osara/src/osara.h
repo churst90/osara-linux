@@ -39,6 +39,14 @@
 #include <utility>
 #include <variant>
 #include <vector>
+// fmt is header-only and templated, so it has the same collision problem as
+// the STL headers above: it must be fully parsed before SWELL's bare min/max
+// macros exist. Keep it in this pre-include block, not below the platform
+// switch.
+#ifndef FMT_HEADER_ONLY
+#define FMT_HEADER_ONLY
+#endif
+#include <fmt/format.h>
 
 #ifdef _WIN32
 # include <windows.h>
@@ -280,7 +288,6 @@ static inline HWND GetAncestor(HWND hwnd, UINT flags) {
 #define REAPERAPI_WANT_TimeMap_GetTimeSigAtTime
 #define REAPERAPI_WANT_GetSetProjectGrid
 #define REAPERAPI_WANT_GetTrackMIDINoteNameEx
-
 #include <reaper/reaper_plugin.h>
 #include <reaper/reaper_plugin_functions.h>
 
@@ -298,7 +305,7 @@ typedef struct Command {
 	int section;
 	gaccel_register_t gaccel;
 	const char* id;
-	void (*execute)(Command*);
+	void (*execute)(int);
 } Command;
 extern int lastCommandRepeatCount;
 extern DWORD lastCommandTime;
@@ -395,11 +402,18 @@ std::string formatLength(double start, double end, TimeFormat format=TF_RULER,
 std::string formatNoteLength(double start, double end);
 std::string formatCursorPosition(TimeFormat format=TF_RULER,
 	FormatTimeCacheRequest cache=FT_CACHE_DEFAULT);
+std::string formatTrackNameOrNumber(MediaTrack* track);
 const char* getActionName(int command, KbdSectionInfo* section=nullptr, bool skipCategory=true);
 
 bool isTrackSelected(MediaTrack* track);
 bool isTrackArmed(MediaTrack* track);
-std::string formatDouble(double d, int precision, bool plus=false);
+
+// Format a double d to precision decimal places.
+// If plus is true, a "+" prefix will be included for a positive number.
+// If stripZeros is true, trailing zeroes will be removed.
+std::string formatDouble(double d, int precision, bool plus=false,
+	bool stripZeros=true);
+
 MediaItem* getItemWithFocus();
 
 #ifdef _WIN32
@@ -433,5 +447,30 @@ IReaperControlSurface* createSurface();
 extern bool selectedEnvelopeIsTake;
 // exports.cpp
 void registerExports(reaper_plugin_info_t* rec);
+
+template<typename... Args>
+inline void dbg(fmt::format_string<Args...> format, Args&&... args) {
+	static const bool loggingEnabled = GetExtState("osara", "logging")[0] == '1';
+	if (!loggingEnabled) {
+		return;
+	}
+	static const std::string logFilePath = [] {
+		char tempPath[1024] = {};
+#ifdef _WIN32
+		// On Windows, ofstream will interpret a narrow string as ANSI, so use
+		// GetTempPathA.
+		GetTempPathA(sizeof(tempPath), tempPath);
+#else
+		GetTempPath(sizeof(tempPath), tempPath);
+#endif
+		std::string result(tempPath);
+		if (!result.empty() && result.back() != '/' && result.back() != '\\') {
+			result += '/';
+		}
+		return result + "osara.log";
+	}();
+	std::ofstream(logFilePath, std::ios::app)
+		<< fmt::format(format, std::forward<Args>(args)...) << '\n';
+}
 
 #endif

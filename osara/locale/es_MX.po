@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: osara\n"
 "Language-Team: Spanish, Mexico\n"
 "Language: es_MX\n"
-"PO-Revision-Date: 2026-05-15 19:57\n"
+"PO-Revision-Date: 2026-08-01 19:39\n"
 
 msgid "enabled"
 msgstr "habilitando"
@@ -143,10 +143,10 @@ msgid "region {}"
 msgstr "región {}"
 
 msgid "time selection start"
-msgstr "selección de tiempo iniciada"
+msgstr "en el inicio de la selección"
 
 msgid "time selection end"
-msgstr "selección de tiempo finalizada"
+msgstr "en el fin de la selección"
 
 #. A MIDI CC. {control} will be replaced with the control number and name. {value} will be replaced with the value of the control; e.g. "control 70 (Sound Variation), 64"
 msgid "Control {control}, {value}"
@@ -664,7 +664,7 @@ msgid "no notes selected"
 msgstr "no hay notas seleccionadas"
 
 msgid "OSARA: Select all notes with the same pitch within time selection"
-msgstr "OSARA: selecciona todas las notas con el mismo tono dentro de la selección de tiempo"
+msgstr "OSARA: Selecciona todas las notas con el mismo tono dentro de la selección de tiempo"
 
 #. used when splitting notes in the midi editor.
 #. {oldCount} is replaced by the number of notes that were selected
@@ -706,16 +706,16 @@ msgstr "velócity cambiado"
 #. notes lengthened pixel"
 msgid "{} note lengthened pixel"
 msgid_plural "{} notes lengthened pixel"
-msgstr[0] "{} nota alargada en modo pixel"
-msgstr[1] "{} notas alargadas en modo pixel"
+msgstr[0] "{} nota alargada en modo píxel"
+msgstr[1] "{} notas alargadas en modo píxel"
 
 #. Used when changing note length in the MIDI
 #. editor. {} is replaced by the number of notes, e.g. "3
 #. notes shortened pixel"
 msgid "{} note shortened pixel"
 msgid_plural "{} notes shortened pixel"
-msgstr[0] "{} nota acortada en modo pixel"
-msgstr[1] "{} notas acortadas en modo pixel"
+msgstr[0] "{} nota acortada en modo píxel"
+msgstr[1] "{} notas acortadas en modo píxel"
 
 #. Used when changing note length in the MIDI
 #. editor. {} is replaced by the number of notes, e.g. 
@@ -986,6 +986,11 @@ msgstr "{} píxeles/pulso"
 msgid "{} pixels/second"
 msgstr "{} píxeles/segundo"
 
+#. Reported when zooming in or out vertically in the MIDI editor. {} will be
+#. replaced with the number of pixels per semitone; e.g. 12 pixels/semitone.
+msgid "{} pixels/semitone"
+msgstr "{} píxeles/semitono"
+
 #. Reported in Parameters dialogs for a toggle (such as mute)
 #. which is on.
 msgid "on"
@@ -1056,6 +1061,9 @@ msgstr "Tipo de la banda {}"
 msgid "FX Parameters"
 msgstr "Parámetros de FX"
 
+msgid "Show/hide &envelope"
+msgstr "Mostrar/ocultar &envolvente"
+
 msgid "Go to send destination track"
 msgstr "Ir a la pista de destino de envío"
 
@@ -1107,6 +1115,54 @@ msgstr "pre-fx"
 msgid "post-fx"
 msgstr "post-fx"
 
+#. Indicates a parameter for a track send in the Track
+#. Parameters dialog. {target} will be replaced by the track number and/or
+#. name. {param} will be replaced with the parameter name.
+#. Example: "2 reverb send volume"
+msgid "{target} send {param}"
+msgstr "Envío hacia {target}: {param}"
+
+#. Indicates a parameter for a track send in the Track
+#. Parameters dialog. {target} will be replaced by the track number and/or
+#. name. {targetNum} will be replaced with a number distinguishing this
+#. send from other sends to the same track. {param} will be replaced with
+#. the parameter name.
+#. Example: "2 reverb send 2 volume"
+msgid "{target} send {targetNum} {param}"
+msgstr "Envío {targetNum} hacia {target}: {param}"
+
+#. Indicates a parameter for a track receive in the Track
+#. Parameters dialog. {target} will be replaced by the track number and/or
+#. name. {param} will be replaced with the parameter name.
+#. Example: "1 vocal receive volume"
+msgid "{target} receive {param}"
+msgstr "Recepción desde {target}: {param}"
+
+#. Indicates a parameter for a track receive in the Track
+#. Parameters dialog. {target} will be replaced by the track number and/or
+#. name. {targetNum} will be replaced with a number distinguishing this
+#. receive from other receives from the same track. {param} will be
+#. replaced with the parameter name.
+#. Example: "1 vocal receive 2 volume"
+msgid "{target} receive {targetNum} {param}"
+msgstr "Recepción {targetNum} desde {target}: {param}"
+
+#. Indicates a parameter for a hardware audio output in the
+#. track Parameters dialog. {target} will be replaced by the name of the
+#. audio output. {param} will be replaced with the parameter name.
+#. Example: "main hardware volume"
+msgid "{target} hardware {param}"
+msgstr "Salida de hardware hacia {target}: {param}"
+
+#. Indicates a parameter for a hardware audio output in the
+#. track Parameters dialog. {target} will be replaced by the name of the
+#. audio output. {targetNum} will be replaced with a number distinguishing
+#. this send from other sends to the same output. {param} will be replaced
+#. with the parameter name.
+#. Example: "main hardware 2 volume"
+msgid "{target} hardware {targetNum} {param}"
+msgstr "Salida de hardware {targetNum} hacia {target}: {param}"
+
 msgid "mute"
 msgstr "muteo"
 
@@ -1120,28 +1176,13 @@ msgid "destination MIDI channel"
 msgstr "destino del canal midi"
 
 msgid "source audio channel"
-msgstr "destino del canal de audio"
+msgstr "origen del canal de audio"
 
 msgid "destination audio channel"
-msgstr "origen del canal de audio"
+msgstr "destino del canal de audio"
 
 msgid "send type"
 msgstr "tipo de envío"
-
-#. Indicates a parameter for a track send in the Track Parameters
-#. dialog.
-msgid "send"
-msgstr "enviando"
-
-#. Indicates a parameter for a track receive in the Track
-#. Parameters dialog.
-msgid "receive"
-msgstr "recibiendo"
-
-#. Indicates a parameter for a hardware audio output in the
-#.  Track Parameters dialog.
-msgid "hardware"
-msgstr "hardware"
 
 msgid "Track Parameters"
 msgstr "Parámetros de Pista"
@@ -1297,8 +1338,8 @@ msgstr "pulso {}"
 #. with the number of ticks; e.g. "2 ticks".
 msgid "{} tick"
 msgid_plural "{} ticks"
-msgstr[0] "momento {}"
-msgstr[1] "momento {}"
+msgstr[0] "{} tick"
+msgstr[1] "{} ticks"
 
 #. Used when reporting a time in minutes. {} will be
 #. replaced with the number of minutes; e.g. "2 min".
@@ -1619,9 +1660,6 @@ msgstr "notas"
 #. Reported when navigating tracks to indicate how many items
 #. the track has. {} will be replaced by the number of items; e.g.
 #. "2 items".
-#. Reported when items are added. Other things might be added
-#. at the same time (e.g. tracks), so other messages may surround this.
-#. {} will be replaced with the number of items; e.g. "2 items".
 msgid "{} item"
 msgid_plural "{} items"
 msgstr[0] "{} ítem"
@@ -1681,7 +1719,7 @@ msgstr[1] "solo en {} pistas activado"
 msgid "{} track unsoloed"
 msgid_plural "{} tracks unsoloed"
 msgstr[0] "solo en {} pista desactivado"
-msgstr[1] "desactivando solo en {} pistas"
+msgstr[1] "solo en {} pistas desactivado"
 
 #. Reported when multiple tracks are armed. {} will be replaced
 #. with the number of tracks; e.g. "2 tracks armed".
@@ -1740,6 +1778,24 @@ msgstr "habilitar solo en modo delta"
 
 msgid "disabled delta solo"
 msgstr "deshabilitar solo en modo delta"
+
+#. Used when the start offset for looped or one-shot segment is exactly 0. The audible segment starts from the edit cursor position.
+msgid "start from cursor"
+msgstr "iniciando desde el cursor"
+
+#. Used when the start offset is anything other than 0, could be a positive or negative number measured in milliseconds.
+#. {} will be replaced with a number of milliseconds. E.g., "start offset -100 MS".
+msgid "start offset {} MS"
+msgstr "desplazamiento de inicio {} ms"
+
+#. Used when the end offset for looped or one-shot segment is exactly 0. The audible segment ends at the edit cursor position.
+msgid "end at cursor"
+msgstr "finalizando en el cursor"
+
+#. Used when the end offset is anything other than 0, could be a positive or negative number measured in milliseconds.
+#. {} will be replaced with a number of milliseconds. E.g., "end offset 100 MS".
+msgid "end offset {} MS"
+msgstr "desplazamiento de fin {} ms"
 
 msgid "no selected items"
 msgstr "no hay ítems seleccionados"
@@ -2287,9 +2343,21 @@ msgstr "zoom vertical máximo"
 msgid "{} vertical zoom"
 msgstr "{} de zoom vertical"
 
-#. Reported when using "Main action section: Momentarily set
-#. override to alt-1", etc. {} is replaced with the shortened section name;
-#. e.g. "alt-1 momentary".
+msgid "recording key map"
+msgstr "mapa de teclas de grabación"
+
+msgid "main key map"
+msgstr "mapa de teclas principal"
+
+msgid "default momentary"
+msgstr "momentáneo por defecto"
+
+msgid "recording key map momentary"
+msgstr "mapa de teclas de grabación momentáneo"
+
+#. Reported when using "Main action section: Momentarily
+#. set override to alt-1", etc. {} is replaced with the shortened
+#. section name; e.g. "alt-1 momentary".
 msgid "{} momentary"
 msgstr "{} momentáneo"
 
@@ -2337,9 +2405,6 @@ msgstr "todas las pistas desarmadas"
 
 msgid "all delta solos reset"
 msgstr "todos los solos en delta reseteados"
-
-msgid "inverted segment scrub offsets"
-msgstr "desplazamientos del segmento de scrub invertido"
 
 msgid "grid sixty forth"
 msgstr "cuadrícula en semifusas"
@@ -2451,21 +2516,6 @@ msgstr "snap habilitado"
 
 msgid "disabled snap"
 msgstr "snap deshabilitado"
-
-msgid "main key map"
-msgstr "mapa de teclas principal"
-
-msgid "default key map"
-msgstr "mapa de teclas por defecto"
-
-msgid "recording key map"
-msgstr "mapa de teclas de grabación"
-
-msgid "default momentary"
-msgstr "momentáneo por defecto"
-
-msgid "recording key map momentary"
-msgstr "mapa de teclas de grabación momentáneo"
 
 msgid "auto playing"
 msgstr "reproducción automática"
@@ -2595,22 +2645,19 @@ msgstr "rehacer {}"
 
 #. Reported when items are added. {} will be replaced with the
 #. number of items; e.g. "2 items added".
+#. Reported when items are added. {} will be replaced with
+#. the number of items; e.g. "2 items added".
 msgid "{} item added"
 msgid_plural "{} items added"
 msgstr[0] "{} ítem agregado"
 msgstr[1] "{} ítems agregados"
 
-#. Reported when tracks are added. Other things might be added
-#. at the same time (e.g. items), so other messages may surround this.
-#. {} will be replaced with the number of tracks; e.g. "2 tracks".
-msgid "{} track"
-msgid_plural "{} tracks"
-msgstr[0] "{} pista"
-msgstr[1] "{} pistas"
-
-#. Reported after the number of tracks and/or items added.
-msgid "added"
-msgstr "desde el portapapeles"
+#. Reported when tracks are added. {} will be replaced with
+#. the number of tracks; e.g. "2 tracks added".
+msgid "{} track added"
+msgid_plural "{} tracks added"
+msgstr[0] "{} pista agregada"
+msgstr[1] "{} pistas agregadas"
 
 #. Reported when envelope points are added. {} will be replaced
 #. with the number of points; e.g. "2 points added".
@@ -2709,13 +2756,13 @@ msgstr "fin de"
 #. used when reporting a named marker has been moved. {} will be
 #. replaced with the name of the marker; e.g. "v2 marker moved"
 msgid "{} marker moved"
-msgstr "{} marcador movido"
+msgstr "marcador {} movido"
 
 #. Reports an unnamed marker has been inserted. {} is replaced with the marker number.
 #. Reported when inserting a marker. {} will be replaced with the
 #. number of the new marker; e.g. "marker 2 inserted".
 msgid "marker {} inserted"
-msgstr "{} marcador insertado"
+msgstr "marcador {} insertado"
 
 #. used to report an unnamed marker has been moved. {} is replaced with the marker number.  
 msgid "marker {} moved"
@@ -2738,6 +2785,9 @@ msgstr "selección de tiempo/loop eliminado"
 
 msgid "unselected tracks/items/envelope points"
 msgstr "deseleccionar pistas/ítems/puntos de envolvente"
+
+msgid "OSARA: Select items under edit cursor on selected tracks"
+msgstr "OSARA: Selecciona ítems en el cursor de edición en pistas seleccionadas"
 
 #. Reported when switching to a project tab containing an
 #. unsaved project.
@@ -2780,12 +2830,12 @@ msgstr "Selección de tiempo:"
 #. Used when reporting the time selection. {} will be
 #. replaced with the start time; e.g. "start bar 2 beat 1 0%".
 msgid "start {}"
-msgstr "iniciar {}"
+msgstr "iniciando en {}"
 
 #. Used when reporting the time selection. {} will be
 #. replaced with the end time; e.g. "end bar 4 beat 1 0%".
 msgid "end {}"
-msgstr "finalizar {}"
+msgstr "finalizando en {}"
 
 #. Used when reporting the time selection. {} will be
 #. replaced with the length; e.g. "length 2 bars 0 beats 0%".
@@ -3011,7 +3061,14 @@ msgid "phase normal all tracks"
 msgstr "todas las pistas a fase normal"
 
 msgid "unmonitored all tracks"
-msgstr "desmonitoreando todas las pistas"
+msgstr "todas las pistas desmonitoreadas"
+
+#. {} will be replaced with the number of items; e.g.
+#. "2 items fit to time selection".
+msgid "{} item fit to time selection"
+msgid_plural "{} items fit to time selection"
+msgstr[0] "{} ítem ajustado a la selección de tiempo"
+msgstr[1] "{} ítems ajustados a la selección de tiempo"
 
 msgid "showed video window"
 msgstr "mostrando ventana de video"
@@ -3045,24 +3102,6 @@ msgstr "principio de la lista de pistas, arriba de {track}"
 #. For example: "bottom of track list, below 3 drums nested folder".
 msgid "bottom of track list, below {track}"
 msgstr "final de la lista de pistas, debajo de {track}"
-
-#. Used when the start offset for looped or one-shot segment is exactly 0. The audible segment starts from the edit cursor position.
-msgid "start from cursor"
-msgstr "iniciando desde el cursor"
-
-#. Used when the start offset is anything other than 0, will be a negative number measured in milliseconds.
-#. {} will be replaced with a number of milliseconds. E.g., "start offset -100 MS".
-msgid "start offset {} MS"
-msgstr "desplazamiento de inicio {} ms"
-
-#. Used when the end offset for looped or one-shot segment is exactly 0. The audible segment ends at the edit cursor position.
-msgid "end at cursor"
-msgstr "finalizando en el cursor"
-
-#. Used when the end offset is anything other than 0, will be a positive number measured in milliseconds.
-#. {} will be replaced with a number of milliseconds. E.g., "end offset 100 MS".
-msgid "end offset {} MS"
-msgstr "desplazamiento de fin {} ms"
 
 #. An entry in OSARA's context menu for analyzing loudness statistics.
 msgid "Master mix"
@@ -3106,10 +3145,10 @@ msgid "Dry run project using the most recent render settings"
 msgstr "Renderizado de prueba del proyecto usando las configuraciones de renderizado más recientes"
 
 msgid "OSARA: Move to next item (leaving other items selected)"
-msgstr "OSARA: se Mueve al siguiente ítem (dejando otros ítems seleccionados)"
+msgstr "OSARA: Se mueve al siguiente ítem (dejando otros ítems seleccionados)"
 
 msgid "OSARA: Move to previous item (leaving other items selected)"
-msgstr "OSARA: se Mueve al ítem anterior (dejando otros ítems seleccionados)"
+msgstr "OSARA: Se mueve al ítem anterior (dejando otros ítems seleccionados)"
 
 msgid "OSARA: View properties for current media item/take/automation item (depending on focus)"
 msgstr "OSARA: Ve las propiedades para el ítem de audio actual / toma / ítem de automatización (según el foco)"
@@ -3127,16 +3166,16 @@ msgid "OSARA: Configure Peak Watcher for current track/track FX (depending on fo
 msgstr "OSARA: Configura el Medidor de Picos para la pista actual/pista de FX (según el foco)"
 
 msgid "OSARA: Report Peak Watcher value for first watcher first channel"
-msgstr "OSARA: anuncia el valor del Primer Medidor de Picos para el canal 1"
+msgstr "OSARA: Anuncia el valor del primer Medidor de Picos para el canal 1"
 
 msgid "OSARA: Report Peak Watcher value for first watcher second channel"
-msgstr "OSARA: anuncia el valor del Primer Medidor de Picos para el canal 2"
+msgstr "OSARA: Anuncia el valor del primer Medidor de Picos para el canal 2"
 
 msgid "OSARA: Report Peak Watcher value for second watcher first channel"
-msgstr "OSARA: anuncia el valor del Segundo Medidor de Picos para el canal 1"
+msgstr "OSARA: Anuncia el valor del segundo Medidor de Picos para el canal 1"
 
 msgid "OSARA: Report Peak Watcher value for second watcher second channel"
-msgstr "OSARA: anuncia el valor del Segundo Medidor de Picos para el canal 2"
+msgstr "OSARA: Anuncia el valor del segundo Medidor de Picos para el canal 2"
 
 msgid "OSARA: Reset Peak Watcher first watcher"
 msgstr "OSARA: Reinicia el primer Medidor de Picos"
@@ -3315,9 +3354,6 @@ msgstr "OSARA: Busca la última actualización"
 msgid "OSARA: Open online documentation"
 msgstr "OSARA: Abre la documentación en línea"
 
-msgid "OSARA: Select items under edit cursor on selected tracks"
-msgstr "OSARA: Selecciona ítems en el cursor de edición en pistas seleccionadas"
-
 msgid "OSARA: Report tempo and time signature at play cursor; press twice to add/edit tempo markers"
 msgstr "OSARA: Anuncia el tempo y el compás en el cursor de reproducción; presione dos veces para agregar/editar marcadores de tempo"
 
@@ -3361,19 +3397,19 @@ msgid "OSARA: Move to lower note in chord and add to selection"
 msgstr "OSARA: Se mueve a la nota más grave del acorde y se agrega a la selección"
 
 msgid "OSARA: Move to next CC"
-msgstr "OSARA: se Mueve al siguiente CC"
+msgstr "OSARA: Se mueve al siguiente CC"
 
 msgid "OSARA: Move to previous CC"
-msgstr "OSARA: se Mueve al CC anterior"
+msgstr "OSARA: Se mueve al CC anterior"
 
 msgid "OSARA: Move to next CC and add to selection"
-msgstr "OSARA: se Mueve al siguiente CC y lo agrega a la selección"
+msgstr "OSARA: Se mueve al siguiente CC y lo agrega a la selección"
 
 msgid "OSARA: Move to previous CC and add to selection"
-msgstr "OSARA: se Mueve al CC anterior y lo agrega a la selección"
+msgstr "OSARA: Se mueve al CC anterior y lo agrega a la selección"
 
 msgid "OSARA: Select all notes with the same pitch starting in time selection"
-msgstr "OSARA: selecciona todas las notas del mismo tono en la selección de tiempo"
+msgstr "OSARA: Selecciona todas las notas del mismo tono en la selección de tiempo"
 
 msgid "OSARA: Focus event nearest edit cursor"
 msgstr "Osara: Enfoca el evento más cercano al cursor de edición"
@@ -3426,6 +3462,10 @@ msgstr "&Filtro:"
 msgctxt "Parameters"
 msgid "Include &unnamed and potentially unusable parameters"
 msgstr "Incluir parámetros sin &nombre y potencialmente no utilizables"
+
+msgctxt "Parameters"
+msgid "&Try setting value to detect steps"
+msgstr ""
 
 msgctxt "Parameters"
 msgid "&Close"

@@ -1,0 +1,34 @@
+# Upstream sync record
+#
+# osara/ is a vendored copy of upstream OSARA with the Linux port applied on
+# top. This file records which upstream commit the vendored tree is based on,
+# so the next sync is a rebase rather than an archaeology exercise.
+#
+# To re-sync onto a newer upstream:
+#
+#   ./sync-upstream.sh            # rebases the Linux patch onto upstream master
+#
+# See DEVNOTES.md, "Syncing with upstream", for what to do about conflicts.
+
+repo=https://github.com/jcsteh/osara.git
+base=4c4ce0930d7ee7ed32bb6606fe475f45c2ecfb4a
+base_date=2026-08-14
+base_subject=Track Parameters dialog: If Report track numbers is disabled, don't include track numbers for named sends and receives in the tree. (#1308, #1429)
+
+# Files the Linux port modifies in the upstream tree. Everything else in
+# osara/ should be byte-identical to `base` — if it isn't, something has
+# drifted and the next rebase will be messier than it needs to be.
+#
+#   sconstruct                  Linux branch of the platform dispatch
+#   src/archBuild_sconscript    Linux compiler/linker flags, pkg-config, sources
+#   src/osara.h                 STL+fmt pre-includes, swell.h, GetAncestor shim
+#   src/reaper_osara.cpp        Linux _outputMessage + init/destroy + accel hooks
+#   src/updateCheck.cpp         httpGet.h -> httpget.h (case-sensitive FS)
+#
+# Files the Linux port adds (no upstream counterpart, never conflict):
+#
+#   src/linuxa11y.cpp           focus poller, SWELL state snapshot, key handling
+#   src/linuxa11y_atk.c         ATK/AT-SPI bridge (plain C, GObject)
+#   src/linuxa11y_atk.h         C ABI between the two
+#   src/linuxa11y_wrapper.h     C++ interface used by reaper_osara.cpp
+#   config/linux/reaper-kb.ini  Linux keymap

@@ -17,3 +17,6 @@ atk-probe/*.o
 
 # REAPER / Orca debug logs that might get dropped here.
 *.log
+
+# Scratch clone created by sync-upstream.sh.
+.upstream-sync/

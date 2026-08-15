@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: osara\n"
 "Language-Team: Chinese Traditional\n"
 "Language: zh_TW\n"
-"PO-Revision-Date: 2026-05-15 19:57\n"
+"PO-Revision-Date: 2026-08-01 19:39\n"
 
 msgid "enabled"
 msgstr "已啟用"
@@ -936,6 +936,11 @@ msgstr "{} 像素/節拍"
 msgid "{} pixels/second"
 msgstr "{} 像素/秒"
 
+#. Reported when zooming in or out vertically in the MIDI editor. {} will be
+#. replaced with the number of pixels per semitone; e.g. 12 pixels/semitone.
+msgid "{} pixels/semitone"
+msgstr "{} 像素/半音"
+
 #. Reported in Parameters dialogs for a toggle (such as mute)
 #. which is on.
 msgid "on"
@@ -1006,6 +1011,9 @@ msgstr "頻段 {} 型態"
 msgid "FX Parameters"
 msgstr "FX 參數"
 
+msgid "Show/hide &envelope"
+msgstr "顯示/隱藏包絡(&E)"
+
 msgid "Go to send destination track"
 msgstr "前往發送目標軌道(&g)"
 
@@ -1057,6 +1065,54 @@ msgstr "fx 前"
 msgid "post-fx"
 msgstr "fx 後"
 
+#. Indicates a parameter for a track send in the Track
+#. Parameters dialog. {target} will be replaced by the track number and/or
+#. name. {param} will be replaced with the parameter name.
+#. Example: "2 reverb send volume"
+msgid "{target} send {param}"
+msgstr "{} 發送 {}"
+
+#. Indicates a parameter for a track send in the Track
+#. Parameters dialog. {target} will be replaced by the track number and/or
+#. name. {targetNum} will be replaced with a number distinguishing this
+#. send from other sends to the same track. {param} will be replaced with
+#. the parameter name.
+#. Example: "2 reverb send 2 volume"
+msgid "{target} send {targetNum} {param}"
+msgstr "{} 發送 {} {}"
+
+#. Indicates a parameter for a track receive in the Track
+#. Parameters dialog. {target} will be replaced by the track number and/or
+#. name. {param} will be replaced with the parameter name.
+#. Example: "1 vocal receive volume"
+msgid "{target} receive {param}"
+msgstr "{} 接收 {}"
+
+#. Indicates a parameter for a track receive in the Track
+#. Parameters dialog. {target} will be replaced by the track number and/or
+#. name. {targetNum} will be replaced with a number distinguishing this
+#. receive from other receives from the same track. {param} will be
+#. replaced with the parameter name.
+#. Example: "1 vocal receive 2 volume"
+msgid "{target} receive {targetNum} {param}"
+msgstr "{} 接收 {} {}"
+
+#. Indicates a parameter for a hardware audio output in the
+#. track Parameters dialog. {target} will be replaced by the name of the
+#. audio output. {param} will be replaced with the parameter name.
+#. Example: "main hardware volume"
+msgid "{target} hardware {param}"
+msgstr "{} 硬體 {}"
+
+#. Indicates a parameter for a hardware audio output in the
+#. track Parameters dialog. {target} will be replaced by the name of the
+#. audio output. {targetNum} will be replaced with a number distinguishing
+#. this send from other sends to the same output. {param} will be replaced
+#. with the parameter name.
+#. Example: "main hardware 2 volume"
+msgid "{target} hardware {targetNum} {param}"
+msgstr "{} 硬體 {} {}"
+
 msgid "mute"
 msgstr "靜音"
 
@@ -1077,21 +1133,6 @@ msgstr "音訊目標 通道"
 
 msgid "send type"
 msgstr "發送型態"
-
-#. Indicates a parameter for a track send in the Track Parameters
-#. dialog.
-msgid "send"
-msgstr "發送"
-
-#. Indicates a parameter for a track receive in the Track
-#. Parameters dialog.
-msgid "receive"
-msgstr "接收"
-
-#. Indicates a parameter for a hardware audio output in the
-#.  Track Parameters dialog.
-msgid "hardware"
-msgstr "硬體"
 
 msgid "Track Parameters"
 msgstr "軌道參數"
@@ -1564,9 +1605,6 @@ msgstr "備註"
 #. Reported when navigating tracks to indicate how many items
 #. the track has. {} will be replaced by the number of items; e.g.
 #. "2 items".
-#. Reported when items are added. Other things might be added
-#. at the same time (e.g. tracks), so other messages may surround this.
-#. {} will be replaced with the number of items; e.g. "2 items".
 msgid "{} item"
 msgid_plural "{} items"
 msgstr[0] "{} 對象"
@@ -1676,6 +1714,24 @@ msgstr "啟用效果差異獨奏"
 
 msgid "disabled delta solo"
 msgstr "停用效果獨奏"
+
+#. Used when the start offset for looped or one-shot segment is exactly 0. The audible segment starts from the edit cursor position.
+msgid "start from cursor"
+msgstr "從游標處開始"
+
+#. Used when the start offset is anything other than 0, could be a positive or negative number measured in milliseconds.
+#. {} will be replaced with a number of milliseconds. E.g., "start offset -100 MS".
+msgid "start offset {} MS"
+msgstr "開始偏移 {} MS"
+
+#. Used when the end offset for looped or one-shot segment is exactly 0. The audible segment ends at the edit cursor position.
+msgid "end at cursor"
+msgstr "在游標處結束"
+
+#. Used when the end offset is anything other than 0, could be a positive or negative number measured in milliseconds.
+#. {} will be replaced with a number of milliseconds. E.g., "end offset 100 MS".
+msgid "end offset {} MS"
+msgstr "結束偏移{} MS"
 
 msgid "no selected items"
 msgstr "無項目選取"
@@ -2200,9 +2256,21 @@ msgstr "最大垂直縮放"
 msgid "{} vertical zoom"
 msgstr "{} 垂直縮放"
 
-#. Reported when using "Main action section: Momentarily set
-#. override to alt-1", etc. {} is replaced with the shortened section name;
-#. e.g. "alt-1 momentary".
+msgid "recording key map"
+msgstr "錄音鍵映射"
+
+msgid "main key map"
+msgstr "主要鍵盤映射"
+
+msgid "default momentary"
+msgstr "預設瞬時"
+
+msgid "recording key map momentary"
+msgstr "錄音鍵映射瞬時"
+
+#. Reported when using "Main action section: Momentarily
+#. set override to alt-1", etc. {} is replaced with the shortened
+#. section name; e.g. "alt-1 momentary".
 msgid "{} momentary"
 msgstr "{} 瞬時"
 
@@ -2250,9 +2318,6 @@ msgstr "全部軌道取消待錄"
 
 msgid "all delta solos reset"
 msgstr "重設全部效果差異獨奏"
-
-msgid "inverted segment scrub offsets"
-msgstr "反轉部分偏移"
 
 msgid "grid sixty forth"
 msgstr "64分網格"
@@ -2364,21 +2429,6 @@ msgstr "啟用吸附"
 
 msgid "disabled snap"
 msgstr "停用吸附"
-
-msgid "main key map"
-msgstr "主要鍵盤映射"
-
-msgid "default key map"
-msgstr "預設鍵映射"
-
-msgid "recording key map"
-msgstr "錄音鍵映射"
-
-msgid "default momentary"
-msgstr "預設瞬時"
-
-msgid "recording key map momentary"
-msgstr "錄音鍵映射瞬時"
 
 msgid "auto playing"
 msgstr "自動播放"
@@ -2508,20 +2558,17 @@ msgstr "重作 {}"
 
 #. Reported when items are added. {} will be replaced with the
 #. number of items; e.g. "2 items added".
+#. Reported when items are added. {} will be replaced with
+#. the number of items; e.g. "2 items added".
 msgid "{} item added"
 msgid_plural "{} items added"
 msgstr[0] "{} 對象添加"
 
-#. Reported when tracks are added. Other things might be added
-#. at the same time (e.g. items), so other messages may surround this.
-#. {} will be replaced with the number of tracks; e.g. "2 tracks".
-msgid "{} track"
-msgid_plural "{} tracks"
-msgstr[0] "{} 軌道"
-
-#. Reported after the number of tracks and/or items added.
-msgid "added"
-msgstr "添加"
+#. Reported when tracks are added. {} will be replaced with
+#. the number of tracks; e.g. "2 tracks added".
+msgid "{} track added"
+msgid_plural "{} tracks added"
+msgstr[0] "{} 軌道添加"
 
 #. Reported when envelope points are added. {} will be replaced
 #. with the number of points; e.g. "2 points added".
@@ -2638,6 +2685,9 @@ msgstr "清除時間/循環選區"
 
 msgid "unselected tracks/items/envelope points"
 msgstr "取消選取軌道/對象/包絡點"
+
+msgid "OSARA: Select items under edit cursor on selected tracks"
+msgstr "OSARA: 在選取軌道上選擇“編輯游標”下的對象 "
 
 #. Reported when switching to a project tab containing an
 #. unsaved project.
@@ -2909,6 +2959,12 @@ msgstr "全不軌到相位正常"
 msgid "unmonitored all tracks"
 msgstr "取消監聽全部軌道"
 
+#. {} will be replaced with the number of items; e.g.
+#. "2 items fit to time selection".
+msgid "{} item fit to time selection"
+msgid_plural "{} items fit to time selection"
+msgstr[0] "{} 對象適配時間選區"
+
 msgid "showed video window"
 msgstr "顯示視訊視窗"
 
@@ -2941,24 +2997,6 @@ msgstr "軌道列表頂部，{} 上方"
 #. For example: "bottom of track list, below 3 drums nested folder".
 msgid "bottom of track list, below {track}"
 msgstr "軌道列表底部，{} 下方"
-
-#. Used when the start offset for looped or one-shot segment is exactly 0. The audible segment starts from the edit cursor position.
-msgid "start from cursor"
-msgstr "從游標處開始"
-
-#. Used when the start offset is anything other than 0, will be a negative number measured in milliseconds.
-#. {} will be replaced with a number of milliseconds. E.g., "start offset -100 MS".
-msgid "start offset {} MS"
-msgstr "開始偏移 {} MS"
-
-#. Used when the end offset for looped or one-shot segment is exactly 0. The audible segment ends at the edit cursor position.
-msgid "end at cursor"
-msgstr "在游標處結束"
-
-#. Used when the end offset is anything other than 0, will be a positive number measured in milliseconds.
-#. {} will be replaced with a number of milliseconds. E.g., "end offset 100 MS".
-msgid "end offset {} MS"
-msgstr "結束偏移{} MS"
 
 #. An entry in OSARA's context menu for analyzing loudness statistics.
 msgid "Master mix"
@@ -3211,9 +3249,6 @@ msgstr "OSARA:  檢查更新"
 msgid "OSARA: Open online documentation"
 msgstr "OSARA: 開啟線上說明檔"
 
-msgid "OSARA: Select items under edit cursor on selected tracks"
-msgstr "OSARA: 在選取軌道上選擇“編輯游標”下的對象 "
-
 msgid "OSARA: Report tempo and time signature at play cursor; press twice to add/edit tempo markers"
 msgstr "OSARA: 報告播放游標位置的速度與拍號，按兩次開啟添加/編輯速度標記"
 
@@ -3322,6 +3357,10 @@ msgstr "過濾器：(&F)"
 msgctxt "Parameters"
 msgid "Include &unnamed and potentially unusable parameters"
 msgstr "包含未命名的參數和可能無法使用的參數(&u)"
+
+msgctxt "Parameters"
+msgid "&Try setting value to detect steps"
+msgstr ""
 
 msgctxt "Parameters"
 msgid "&Close"

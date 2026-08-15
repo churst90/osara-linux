@@ -1,7 +1,7 @@
 # OSARA: Open Source Accessibility for the REAPER Application
 
 - Author: James Teh &lt;jamie@jantrid.net&gt; & other contributors
-- Copyright: 2014-2024 NV Access Limited, James Teh & other contributors
+- Copyright: 2014-2026 NV Access Limited, James Teh & other contributors
 - License: GNU General Public License version 2.0
 
 OSARA is a [REAPER](http://www.reaper.fm/) extension which aims to make REAPER accessible to screen reader users.
@@ -119,10 +119,10 @@ Most of these are actions built into REAPER, but a few are useful actions from t
 - Transport: Go to end of project: Control+End
 - Move edit cursor to start of next measure: Alt+End
 - Move edit cursor to start of current measure: Alt+Home
-- Go forward one measure: PageDown
-- Go back one measure: PageUp
-- Go forward one beat: Control+PageDown
-- Go back one beat: Control+PageUp
+- Move edit cursor forward one measure: PageDown
+- Move edit cursor back one measure: PageUp
+- Move edit cursor forward one beat: Control+PageDown
+- Move edit cursor back one beat: Control+PageUp
 - View: Move cursor right to grid division: Alt+Shift+RightArrow
 - View: Move cursor left to grid division: Alt+Shift+LeftArrow
 
@@ -149,8 +149,8 @@ Most of these are actions built into REAPER, but a few are useful actions from t
 - Item edit: Shrink left edge of items: Control+. or Control+NumPad6
 - Item edit: Shrink right edge of items: Alt+, or Alt+NumPad4
 - Item edit: Grow right edge of items: Alt+. or Alt+NumPad6
-- Item edit: Move right edge of item to edit cursor: Control+Alt+Shift+.
-- Item edit: Move position of item to edit cursor: Control+Alt+Shift+,
+- Item edit: Move left edge of item to edit cursor: Control+Alt+Shift+,
+- Item edit: Move right edge of item to edit cursor (preserving item length): Control+Alt+Shift+.
 - Item edit: Trim left edge of item to edit cursor: Win+Shift+,
 - Item edit: Trim right edge of item to edit cursor: Win+Shift+.
 - Item: go to next stretch marker: Control+'
@@ -165,6 +165,7 @@ Most of these are actions built into REAPER, but a few are useful actions from t
 - Custom: Select items on selected tracks in current time selection (clears prior item selection): Alt+Shift+A
 - Item properties: Toggle mute: Control+F5
 - Item properties: Toggle solo exclusive: Control+F6
+- Item properties: Toggle solo
 - Item properties: Toggle lock
 - Item properties: Loop item source
 - Item properties: Normalize items: Control+Shift+N
@@ -186,6 +187,7 @@ Most of these are actions built into REAPER, but a few are useful actions from t
 - Move edit cursor to next zero crossing in items: Z
 - Move edit cursor to previous zero crossing in items: Shift+Z
 - SWS/FNG: Quantize item positions and MIDI note positions to grid: Control+Shift+Q
+- Item: Move and stretch items to fit time selection: Control+Alt+F
 
 #### Takes
 - Take: Switch items to next take: T
@@ -268,13 +270,6 @@ SWS/FNG: Time stretch selected items (fine): Control+Alt+=
 - Envelope: Delete all points in time selection: Alt+Shift+Delete
 - Envelope: Insert new point at current position (remove nearby points): Shift+E
 - Envelope: Insert automation item: Control+Shift+I
-- Envelope: Delete automation items
-- Envelope: Delete automation items, preserve points
-- Envelope: Split automation items
-- Envelope: Duplicate automation items
-- Envelope: Duplicate and pool automation items
-- Envelope: Convert all project automation to automation items
-- Envelope: Glue automation items
 
 #### Zoom
 - View: Zoom out horizontal: NumPad-
@@ -510,6 +505,8 @@ SWS/FNG: Time stretch selected items (fine): Control+Alt+=
 - View: Toggle snap to grid: Alt+S
 - View: Zoom in horizontally: NumPad+, Shift+=
 - View: Zoom out horizontally: NumPad-, Shift+-
+- View: Zoom in vertically: Control+Shift+UpArrow
+- View: Zoom out vertically: Control+Shift+DownArrow
 
 #### Media Explorer
 - Preview: increase volume by 1 dB: Alt+Shift+UpArrow
@@ -572,20 +569,20 @@ Note that some effects expose easily readable values, while others expose only p
  When effects do expose easily readable values, these will be reported when focus is on the slider. The editable text is an internal number and probably won't correspond to the readable value on the slider.
 
 #### Using Parameter Lists
-Once you have opened a parameter list dialog, you can select a parameter from the Parameter combo box and check or adjust its value using the Value slider.
+Once you have opened a parameter list dialog, you can select a parameter from the Parameter tree and check or adjust its value using the Value slider.
 For parameters which support it, there is also an editable text field which allows you to edit the value textually.
 
 For a few parameters, there is a context menu with additional options related to the parameter.
 You access this using the More button after the value slider, which will only be available if the parameter provides a context menu.
-Alternatively, on Windows, you can press the Applications key or Shift+F10 while on the Parameter combo box or Value slider.
+Alternatively, on Windows, you can press the Applications key or Shift+F10 while on the Parameter tree or Value slider.
 
 The Filter field allows you to narrow the list to only contain parameters which include the entered text.
 For example, if the full list contained "Volume" and "Pan" parameters and you type "vol" in the Filter field, the list will be narrowed to only show "Volume".
 Clearing the text in the Filter field shows the entire list.
 
-As an alternative to using the Parameter combo box, you can press control+tab or control+shift+tab anywhere in the dialog to move to the next or previous parameter, respectively.
+As an alternative to using the Parameter tree, you can press control+tab or control+shift+tab anywhere in the dialog to move to the next or previous parameter, respectively.
 
-Space can be used to play/stop the project when focused on sliders or the Parameters combo box.
+Space can be used to play/stop the project when focused on the slider.
 Control+Space can be used to pause, thus moving the edit cursor if you want to cue up a different part of the project.
 
 Some effects expose a lot of unnamed and potentially unusable parameters, which can make finding the useful ones challenging.
@@ -609,13 +606,13 @@ You do this using the following actions:
 Peak Watcher allows you to be notified automatically when a level exceeds a specified value.
 It can also hold the level until it is manually reset or for a specified time, allowing you to catch peaks that might otherwise be missed when manually checking the current peak.
 Two "watchers" are provided, enabling you to watch two different levels and configure settings independently.
-Beyond simple peak levels, various types of levels are supported for tracks and track effects, including LUFS, RMS and gain reduction.
+Beyond simple peak levels, various types of levels are supported for tracks and effects, including LUFS, RMS and gain reduction.
 
 To use Peak Watcher:
 
-1. Navigate to the track or track effect you want to watch.
- To watch a track effect, open the FX chain for the track and select the desired effect.
-2. Press Alt+w (OSARA: Configure Peak Watcher for current track/track FX (depending on focus)).
+1. Navigate to the track or effect you want to watch.
+ To watch a effect, open the FX chain for the track or take and select the desired effect.
+2. Press Alt+w (OSARA: Configure Peak Watcher for current track/FX (depending on focus)).
 3. From the context menu, choose which of the two watchers you want to configure.
  If a watcher is already configured, information about the configuration will be included in the menu.
  Choosing a watcher which is already configured will reconfigure the watcher for the track or effect you focused in step 1.
@@ -624,7 +621,7 @@ To use Peak Watcher:
  - The LUFS, RMS and true peak options use the JS: Loudness Meter Peak/RMS/LUFS (Cockos) effect, which is included with REAPER.
   OSARA will add the effect to tracks automatically and remove it when it is no longer required.
   These levels are measured pre-fader due to the reliance on the JS effect.
- - Gain reduction is only supported for track effects which expose this information.
+ - Gain reduction is only supported for effects which expose this information.
 5. If you are watching a track, you can check the Follow when last touch track changes option to watch whatever track you move to in your project.
 6. If you want to be notified when the level of channels exceeds a certain level, in the "Notify automatically for channels:" grouping, check the options for the desired channels and enter the desired level.
 7. The Hold level grouping allows you to specify whether the highest level (or lowest level for some level types) remains as the reported level and for how long.
@@ -897,6 +894,17 @@ This list is worth referencing when making your own key map additions, assigning
 - Envelope: Insert new point at current position (do not remove nearby points)
 - Envelope: Select all points
 - Envelope: Invert selected points
+- Envelope: Delete automation items
+- Envelope: Delete automation items, preserve points
+- Envelope: Split automation items
+- Envelope: Duplicate automation items
+- Envelope: Duplicate and pool automation items
+- Envelope: Convert all project automation to automation items
+- Envelope: Glue automation items
+- Envelopes: Move selected points left by grid
+- Envelopes: Move selected points right by grid
+- Envelopes: Move selected points left to grid
+- Envelopes: Move selected points left to grid
 - Global automation override: All automation in latch mode
 - Global automation override: All automation in latch preview mode
 - Global automation override: All automation in read mode
@@ -911,9 +919,15 @@ This list is worth referencing when making your own key map additions, assigning
 - Item: Invert selection
 - Xenakios/SWS: Invert item selection
 - Xenakios/SWS: Play selected items once
-- Item edit: Move left edge of item to edit cursor
-- Item: Select all items on selected tracks in current time selection
+- Item edit: Move items/envelope points left to grid
+- Item edit: Move items/envelope points right to grid
 - Item: Split items at timeline grid
+- Item: Select all items on selected tracks in current time selection
+- Item: Move, stretch, and loop items to fit time selection
+- Item: Move items to time selection, trim/loop to fit
+- Item: Fit items to time selection, padding with silence if needed
+- Item: Fit items to time selection, looping if needed
+
 - Edit: Cut items
 - Item: Remove items
 - Item properties: Pitch item down one octave
@@ -984,6 +998,8 @@ This list is worth referencing when making your own key map additions, assigning
 - View: Move cursor right by grid division
 - View: Move cursor left 8 pixels
 - View: Move cursor right 8 pixels
+- Xenakios/SWS: Move cursor right configured seconds
+- Xenakios/SWS: Move cursor left configured seconds
 - View: Set horizontal zoom to default project setting
 - View: Zoom out vertical
 - View: Zoom in vertical
@@ -1024,6 +1040,12 @@ Xenakios/SWS: Move cursor right configured pixels, creating time selection
 - Options: F1-F12 as step input mode
 - Select all CC events
 - Unselect all CC events
+- Edit: Lengthen notes to grid
+- Edit: Shorten notes to grid
+- Edit: Move notes left to grid
+- Edit: Move notes right to grid
+- Edit: Move CC events left to grid
+- Edit: Move CC events right to grid
 
 #### Unmapped OSARA actions
 - OSARA: Toggle Move relative to the play cursor for time movement commands during playback
@@ -1099,7 +1121,7 @@ To build OSARA, you will need:
 	See the note about submodules in the previous section.
 
 #### Windows
-- [Build Tools for Visual Studio 2026](https://visualstudio.microsoft.com/downloads/#build-tools-for-visual-studio-2026)
+- [Build Tools for Visual Studio 2026](https://visualstudio.microsoft.com/downloads/#build-tools-for-visual-studio-2026), version 18.7.0 or newer.
 
 	Visual Studio 2026 Community/Professional/Enterprise is also supported.
 	However, Preview versions of Visual Studio will not be detected and cannot be used.
@@ -1112,7 +1134,7 @@ To build OSARA, you will need:
 			- MSVC Build Tools for x64/x86 (Latest)
 			- C++ ATL for x64/x86 (Latest MSVC)
 			- C++ Clang tools for Windows
-			- Windows 11 SDK (10.0.26100.xxx)
+			- Windows 11 SDK (10.0.28000.xxxx)
 	* on the Individual components tab:
 		- In the Compilers, build tools, and runtimes grouping:
 			- MSVC Build Tools for ARM64/ARM64EC (Latest)
