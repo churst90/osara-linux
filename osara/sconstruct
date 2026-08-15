@@ -60,6 +60,14 @@ else: # Linux (and other POSIX). No installer target — just produce the .so.
 	# Include both "cc" (C builder for linuxa11y_atk.c) and "clangxx" (C++ builder).
 	archEnv = Environment(tools=["cc", "clangxx", "gnulink", "textfile"],
 		libSuffix="", version=env["version"], copyright=env["copyright"])
+	# SCons builds commands with its own sanitised PATH, which is fine on
+	# distros that put clang in /usr/bin but not on ones that version-slot it.
+	# Gentoo, for instance, installs it as /usr/lib/llvm/<ver>/bin/clang and
+	# only puts that on the user's PATH, so an unpatched SCons build fails with
+	# "clang++: command not found" even though clang++ is plainly runnable.
+	# Inherit the caller's PATH so we find whatever they've selected.
+	if "PATH" in os.environ:
+		archEnv["ENV"]["PATH"] = os.environ["PATH"]
 	archEnv["CC"] = "clang"
 	archEnv.SConscript("src/archBuild_sconscript",
 		exports={"env": archEnv},
