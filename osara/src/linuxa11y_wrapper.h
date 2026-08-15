@@ -27,12 +27,14 @@ namespace LinuxA11yWrapper {
 	void startFocusHook(HWND mainHwnd);
 	void stopFocusHook();
 
-	// translateAccel handler for VK_RETURN. SWELL on Linux does not turn
-	// Enter into a click on the focused button the way Win32's dialog
-	// manager does, so we synthesize WM_COMMAND/BN_CLICKED when focus is on
-	// a push button. The argument is a SWELL MSG*, taken as void* so this
-	// header doesn't have to drag in swell-types.h. Returns -1 if the key
-	// was consumed (caller should stop further handling), 0 otherwise.
+	// translateAccel handler for VK_RETURN. SWELL's dialog wndproc maps Enter
+	// onto the dialog's default button; Win32's dialog manager activates the
+	// *focused* button when there is one. We synthesize WM_COMMAND/BN_CLICKED
+	// for the focused push button and consume the key so SWELL doesn't then
+	// fire the default button too. The argument is a SWELL MSG*, taken as
+	// void* so this header doesn't have to drag in swell-types.h. Returns -1
+	// if the key was consumed (caller should stop further handling), 0
+	// otherwise.
 	int handleEnterKey(void* msg);
 
 	// translateAccel observer for SWELL menu popups. When the user presses

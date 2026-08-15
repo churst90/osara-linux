@@ -64,9 +64,14 @@ void linuxa11y_atk_set_focus(const char *classHint, const char *name,
 	const OsaraControlInfo *info);
 
 /* Fire a notification-style announcement for content not tied to a focus
- * change ("play started", "track muted"). Routed via ATK announcement so
- * Orca speaks it with its own voice/rate. */
-void linuxa11y_atk_announce(const char *text);
+ * change ("play started", "track muted"). This is OSARA's main output path
+ * on Linux — everything _outputMessage says arrives here.
+ *
+ * Emitted as an AT-SPI Announcement event, which Orca speaks with its own
+ * voice and rate. interrupt selects the politeness Orca reads out of the
+ * event: nonzero -> ASSERTIVE (cut off whatever is being spoken), zero ->
+ * POLITE (queue behind it). Works whether or not a control is focused. */
+void linuxa11y_atk_announce(const char *text, int interrupt);
 
 #ifdef __cplusplus
 }

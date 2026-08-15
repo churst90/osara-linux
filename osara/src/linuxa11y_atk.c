@@ -2,8 +2,9 @@
  * OSARA: Open Source Accessibility for the REAPER Application
  * Linux ATK / AT-SPI bridge — implementation.
  *
- * Validated standalone via /home/cody/osara-port-research/atk-probe/. Key
- * design choices that survived that experiment:
+ * Validated standalone via the atk-probe/ directory at the root of this repo,
+ * which is kept around as the minimal "publish ATK objects from a non-GTK
+ * process" reference. Key design choices that survived that experiment:
  *
  *   - We patch AtkUtilClass->get_root directly via g_type_class_ref instead
  *     of subclassing AtkUtil. Subclassing only takes effect if something
@@ -204,6 +205,8 @@ static void osara_control_init(OsaraControl *self) {
 	self->value_max = 0.0;
 	self->value_cur = 0.0;
 	self->text = NULL;
+	self->has_check = FALSE;
+	self->check_state = 0;
 }
 
 /* ---- AtkText interface ---- */
@@ -374,6 +377,33 @@ static void install_atk_util_overrides(void) {
 	au->get_toolkit_version = osara_util_get_toolkit_version;
 }
 
+/* ---- announcement signals ---- */
+
+/* The "speak this now" path. atk-bridge subscribes to two AtkObject signals
+ * and turns both into the org.a11y.atspi.Event.Object.Announcement D-Bus
+ * signal that Orca listens for:
+ *
+ *   notification(text, AtkLive)  -> Announcement carrying a politeness value
+ *   announcement(text)           -> Announcement with politeness NONE
+ *
+ * We prefer "notification": Orca reads the politeness out of event.detail1 to
+ * decide whether a message interrupts current speech (ASSERTIVE) or queues
+ * behind it (POLITE), which is exactly what OSARA's `interrupt` flag means.
+ *
+ * Neither signal is declared in atk's public headers — they're registered at
+ * class-init time and only reachable by name — so we look them up once and
+ * degrade gracefully if a future ATK renames or drops them. */
+static guint g_notificationSignal = 0;
+static guint g_announcementSignal = 0;
+
+static void lookup_announcement_signals(void) {
+	/* The signals live on AtkObject, so referencing the class is enough to
+	 * get them registered before we look them up. */
+	g_type_class_ref(ATK_TYPE_OBJECT);
+	g_notificationSignal = g_signal_lookup("notification", ATK_TYPE_OBJECT);
+	g_announcementSignal = g_signal_lookup("announcement", ATK_TYPE_OBJECT);
+}
+
 /* ---- public API ---- */
 
 static gboolean g_atk_initialized = FALSE;
@@ -393,6 +423,13 @@ int linuxa11y_atk_init(const char *appName) {
 			"OSARA: atk_bridge_adaptor_init returned %d (AT-SPI bus down?)\n",
 			rc);
 		return rc;
+	}
+
+	lookup_announcement_signals();
+	if (!g_notificationSignal && !g_announcementSignal) {
+		fprintf(stderr,
+			"OSARA: ATK has neither the notification nor the announcement "
+			"signal; falling back to focus-event announcements\n");
 	}
 
 	g_atk_initialized = TRUE;
@@ -464,15 +501,54 @@ void linuxa11y_atk_set_focus(const char *classHint, const char *name,
 	g_signal_emit_by_name(fc, "focus-event", TRUE);
 }
 
-void linuxa11y_atk_announce(const char *text) {
-	if (!g_atk_initialized || !text || !*text) return;
-	if (!g_osara_root || !g_osara_root->focusedChild) return;
-	/* Cheapest "announce" mechanism that Orca consistently honours: rename
-	 * the focused-control object and re-fire focus-event. Orca treats a
-	 * name change on the focused object as something to speak. Not perfect
-	 * — dedicated announcement APIs exist in newer ATK/AT-SPI — but it's
-	 * the most compatible path today. */
-	OsaraControl *fc = OSARA_CONTROL(g_osara_root->focusedChild);
-	atk_object_set_name(ATK_OBJECT(fc), text);
+/* Legacy announcement path, used only when ATK exposes neither announcement
+ * signal: rename the focused-control object and re-fire focus-event, which
+ * Orca treats as something to speak.
+ *
+ * Two known costs, which is why it is the fallback and not the default:
+ *   - It overwrites the control's real name, so a subsequent "where am I"
+ *     reports the last announcement instead of the control.
+ *   - It needs a focused child to exist at all.
+ * The second one used to silently drop every announcement made while focus
+ * sat on REAPER's main window (i.e. all of track/item/cursor navigation, the
+ * bulk of what OSARA says), so we now materialise a placeholder child rather
+ * than returning early. */
+static void announce_via_focus_event(const char *text) {
+	if (!g_osara_root->focusedChild) {
+		OsaraControl *fc = g_object_new(OSARA_TYPE_CONTROL, NULL);
+		fc->parent_obj = ATK_OBJECT(g_osara_root);
+		fc->role = ATK_ROLE_NOTIFICATION;
+		fc->focused = TRUE;
+		atk_object_set_role(ATK_OBJECT(fc), fc->role);
+		g_osara_root->focusedChild = ATK_OBJECT(fc);
+		g_signal_emit_by_name(g_osara_root, "children-changed::add", 0, fc);
+		atk_object_notify_state_change(ATK_OBJECT(fc), ATK_STATE_FOCUSED, TRUE);
+	}
+	AtkObject *fc = g_osara_root->focusedChild;
+	atk_object_set_name(fc, text);
 	g_signal_emit_by_name(fc, "focus-event", TRUE);
+}
+
+void linuxa11y_atk_announce(const char *text, int interrupt) {
+	if (!g_atk_initialized || !text || !*text) return;
+	if (!g_osara_root) return;
+
+	/* Emit from the focused control when there is one so the event is
+	 * attributed to the active window; otherwise the application root, which
+	 * is always present. Either way the announcement no longer depends on a
+	 * control having been focused first. */
+	AtkObject *src = g_osara_root->focusedChild
+		? g_osara_root->focusedChild
+		: ATK_OBJECT(g_osara_root);
+
+	if (g_notificationSignal) {
+		g_signal_emit(src, g_notificationSignal, 0, text,
+			interrupt ? ATK_LIVE_ASSERTIVE : ATK_LIVE_POLITE);
+		return;
+	}
+	if (g_announcementSignal) {
+		g_signal_emit(src, g_announcementSignal, 0, text);
+		return;
+	}
+	announce_via_focus_event(text);
 }
