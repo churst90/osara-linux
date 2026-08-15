@@ -61,20 +61,64 @@ Design choices worth knowing:
   accelerator markers ("&File"). They're stripped before announcing so
   Orca doesn't say "and-file". A literal `&&` collapses to one `&`.
 
+## Announcements (`src/linuxa11y_atk.c::linuxa11y_atk_announce`)
+
+This is OSARA's main output path on Linux. Everything `_outputMessage`
+produces — every track name, item, cursor position, toggle report — arrives
+here. It matters more than the focus tracking does.
+
+atk-bridge subscribes to two `AtkObject` signals and turns both into the
+`org.a11y.atspi.Event.Object.Announcement` D-Bus signal that Orca listens
+for:
+
+| ATK signal | Params | Becomes |
+|---|---|---|
+| `notification` | `(text, AtkLive)` | Announcement with a politeness value |
+| `announcement` | `(text)` | Announcement, politeness `NONE` |
+
+We prefer `notification`, because Orca reads the politeness out of
+`event.detail1` (see `event_manager.py`) to decide whether a message
+interrupts current speech (`ASSERTIVE`) or queues behind it (`POLITE`) —
+which is exactly what OSARA's `interrupt` flag means. Neither signal is
+declared in atk's public headers; they're registered at class-init time and
+only reachable via `g_signal_lookup`, which is what we do at init.
+
+**This replaced a rename-the-focused-object hack**, and the reason matters.
+The old path set the focused control's accessible name to the message and
+re-fired `focus-event`. That had two problems:
+
+- It needed a focused child to exist. The poller never creates one while
+  focus is on REAPER's main window, so every announcement made during
+  ordinary track/item/cursor navigation — the bulk of what OSARA says — was
+  dropped on the floor.
+- It overwrote the control's real name, so Orca's "where am I" reported the
+  last announcement instead of the control.
+
+The rename path is still there as `announce_via_focus_event()` for ATK
+builds that expose neither signal, but it now materialises a placeholder
+child rather than returning early.
+
 ## The focus poller (`src/linuxa11y.cpp::focusPollProc`)
 
 Runs every 100 ms on REAPER's main thread:
 
 1. Read `GetFocus()`. Compare against `lastFocus`.
-2. If the focused HWND is a list or tree, also query the "inner selection"
-   (focused row / `TreeView_GetSelection`) so arrowing through items
-   without focus leaving the container triggers a new announcement.
-3. If anything changed, call `snapshotControlState()` to refine the class
-   name (Button → Button-Check / Button-Radio / …) and read role-specific
-   state (slider position, edit text, check-state, tree-item label).
-4. Hand the snapshot to `linuxa11y_atk_set_focus()` for focus changes, or
+2. Query the "inner selection" for containers whose arrow keys move a cursor
+   without moving focus — list view, tree view, list box, combo box, tab
+   control — so arrowing inside them still announces. Combo boxes matter
+   most here: they're everywhere in REAPER's dialogs, and changing a closed
+   combo's value never moves focus.
+3. On a focus change, if the top-level ancestor window changed, announce its
+   title first. A dialog opening puts focus on its first control, and
+   without this you'd hear the control with no idea what dialog it belongs
+   to. Win32 and Cocoa both announce window titles on activation; SWELL
+   doesn't.
+4. Call `snapshotControlState()` to refine the class name (Button →
+   Button-Check / Button-Radio / …) and read role-specific state (slider
+   position, edit text, check-state, tree-item label, tab position).
+5. Hand the snapshot to `linuxa11y_atk_set_focus()` for focus changes, or
    `linuxa11y_atk_announce()` for inner-selection changes (announcing
-   doesn't churn the AT-SPI tree — just renames the focused object).
+   doesn't churn the AT-SPI tree).
 
 If `linuxa11y_atk_init` failed (no AT-SPI bus, e.g. headless test session),
 the poller falls back to speech-dispatcher directly. Both paths are mutually
@@ -92,25 +136,53 @@ We replay SWELL's selection logic in parallel using `GetMenuItemInfo`:
 - On VK_DOWN / VK_UP / VK_HOME / VK_END to a `__SWELL_MENU`, walk forward
   or backward skipping `MFT_SEPARATOR` and `MF_GRAYED` items, exactly
   matching SWELL's `swell-menu-generic.cpp:WM_KEYDOWN` handler.
-- Announce the new item's label.
+- On a plain alphanumeric key, mirror SWELL's type-to-jump: search forward
+  from `sel_vis+1`, wrapping, first over mnemonic characters (the letter
+  after a lone `&`), then over the first character of each label. **This is
+  not optional** — without it the mirror desynchronises the moment the user
+  types a letter in a menu, and every subsequent arrow key announces the
+  wrong item.
+- Announce the item, including state Orca can't infer: `MF_CHECKED` becomes
+  "checked" ("selected" for `MFT_RADIOCHECK`), and a non-null `hSubMenu`
+  becomes "submenu". Because we push a plain string through the
+  announcement channel rather than exposing each item as an AtkObject with
+  its own role and state, anything the screen reader would normally derive
+  from the accessible has to be spelled out.
 - Return 0 (don't consume) so SWELL still does the actual nav.
+
+Entries for closed popups are pruned (via `IsWindow`) when the next popup
+opens; each popup gets a fresh HWND, so nothing else would ever remove them.
 
 Hook chain: `reaper_osara.cpp::translateAccel` → `handleEnterKey` (Linux
 only) → `handleMenuNav` (Linux only) → `midiStepTranslateAccel`.
 
 ## Enter-key activation (`src/linuxa11y.cpp::handleEnterKey`)
 
-Win32's dialog manager translates Enter into a click on the default
-button. SWELL on Linux doesn't, which is why pre-port REAPER dialogs
-could be tabbed through but not "OK"ed. Our handler:
+Careful: SWELL *does* handle Enter in dialogs. Near the end of its dialog
+wndproc (`swell-wnd-generic.cpp`) it walks the children for a
+`BS_DEFPUSHBUTTON` and sends `WM_COMMAND` for it, and it handles Escape as
+`IDCANCEL` the same way.
+
+What it doesn't do is Win32's rule that a *focused* button wins over the
+default one. So without our handler, Enter on a focused Cancel fires OK.
+That — not "Enter does nothing" — is the bug this fixes. Our handler:
 
 1. Only acts on plain Enter (no Ctrl / Alt / Shift modifier — those are
    reserved for keymap actions).
-2. Only when the focused HWND is class `Button` — we don't intrude on
-   list views / tree views / multi-line edits, which have their own
-   Enter semantics.
+2. Only when the focused HWND is class `Button` **and** its style's low
+   nibble is 0, i.e. a plain push button. `Button` also covers check boxes,
+   radio buttons and group boxes; on Win32 a focused check box ignores Enter
+   and lets the default button fire, with Space doing the toggling. SWELL's
+   own button wndproc uses the same `!(m_style & 0xf)` test.
 3. Sends `WM_COMMAND(MAKEWPARAM(id, 0), focus)` to the parent dialog —
    this is what SWELL synthesizes when a button is mouse-clicked.
+4. Returns -1 to consume the key, so SWELL doesn't then also fire the
+   default button.
+
+Everything that isn't a focused push button falls through to SWELL, which
+already does the right thing. We deliberately do **not** intercept Escape:
+SWELL already maps it to `IDCANCEL` for top-level dialogs, and grabbing it
+in `translateAccel` would override REAPER's own Escape bindings globally.
 
 Linux-only via `#if !defined(_WIN32) && !defined(__APPLE__)`.
 
@@ -136,9 +208,33 @@ you find here.
   AtkValue but skip the range — when min == max the ATK side returns
   NULL from `get_range` so Orca doesn't announce an undefined percentage.
 
+- **Tab controls have no label getter.** SWELL stores tab labels in
+  `tabControlState::m_tabs` inside the window's private data;
+  `TabCtrl_InsertItem` writes them in and *nothing reads them back out*.
+  There are no `TCM_*` messages either — the public surface is only
+  `TabCtrl_GetCurSel` / `TabCtrl_GetItemCount` / `TabCtrl_SetCurSel` /
+  `TabCtrl_InsertItem` / `TabCtrl_DeleteItem` / `TabCtrl_AdjustRect`.
+  Digging into the struct isn't safe either: REAPER supplies `libSwell.so`
+  at runtime (`SWELL_PROVIDED_BY_APP`), so its layout is whatever REAPER
+  was built with, not what's in our WDL checkout. We therefore announce
+  tab *position* ("2 of 5") rather than tab name.
+
+- **`PBM_GETPOS` doesn't exist.** SWELL's progress bar implements
+  `PBM_SETRANGE` / `PBM_SETPOS` / `PBM_DELTAPOS` only, so a progress bar's
+  value cannot be read back. `msctls_progress32` gets a role and nothing
+  else.
+
+- **`CB_GETLBTEXT` / `LB_GETTEXT` take no buffer length.** Win32 semantics:
+  the caller is expected to size the buffer from `CB_GETLBTEXTLEN` /
+  `LB_GETTEXTLEN` first. A fixed stack buffer here is an overflow waiting
+  for a long item, so always query the length.
+
 - **SWELL uses `GWL_USERDATA`, not `GWLP_USERDATA`**, and
   `GetWindowLong`, not `GetWindowLongPtr` — the long is already wide
-  enough to hold a pointer.
+  enough to hold a pointer. Only the `GWL_` names are defined.
+  Note also that `GWL_STYLE` works for *every* window, despite the
+  "only supported for BS_ for now I think" comment beside its `#define`:
+  `GetWindowLong` returns `hwnd->m_style` for anything.
 
 - **`BS_GROUPBOX` is at bit 0x20000000**, not in the low nibble like the
   other BS_ constants. The standard Win32 value for `BS_GROUPBOX` is 7
@@ -150,7 +246,10 @@ you find here.
 - **SWELL's `swell-types.h` defines bare `min(x,y)` / `max(x,y)`
   macros** that collide with STL. `src/osara.h` pre-includes the full
   STL set before swell.h to avoid the collision; new STL headers used
-  by OSARA may require expanding that list.
+  by OSARA may require expanding that list. This applies to header-only
+  template libraries too, not just `<...>` STL headers — upstream's
+  `fmt/format.h` has to sit in that same pre-include block. Symptom is a
+  pile of errors inside the library's own headers about `min`/`max`.
 
 - **WDL master is ahead of OSARA's pinned commit.** OSARA expects
   `GetAncestor` / `GA_*` from the pinned WDL revision; current master
@@ -162,6 +261,39 @@ you find here.
   because `archBuild_sconscript` routes object files into `build/`
   rather than next to source. To fix: `sudo chown -R $USER:$USER
   osara/include/`.
+
+## Syncing with upstream
+
+`osara/` is a vendored copy of upstream OSARA, not a fork with history, so
+"update to latest upstream" is a rebase. The port is deliberately small and
+well-contained to keep it that way: **five modified files, four new ones, and
+`config/linux/`**. `UPSTREAM` records the base commit and the file list; keep
+both accurate, because the sync script derives the patch from them.
+
+```
+./sync-upstream.sh              # rebase the Linux patch onto upstream master
+./sync-upstream.sh --continue   # after resolving conflicts by hand
+```
+
+It clones upstream into `.upstream-sync/`, reconstructs the Linux patch as a
+commit on the recorded base, rebases that onto master, copies the result back
+into `osara/`, and rewrites the `base=` lines in `UPSTREAM`.
+
+Keeping the patch small is the whole strategy. Resist putting Linux logic in
+shared files: prefer a new `linuxa11y_*` file plus a three-line hook in
+`reaper_osara.cpp` over a block of `#ifdef`s spread across the tree. The
+August 2026 sync crossed ~4400 lines of upstream change, including a refactor
+of every command hook, and only `src/osara.h` conflicted.
+
+Things that reliably conflict, and why:
+
+- **`src/osara.h`** — everyone edits the include block. Ours has to stay
+  above the platform switch (STL and `fmt` before SWELL's `min`/`max`).
+- **`src/archBuild_sconscript`** — upstream adds sources to the shared list.
+- **`src/updateCheck.cpp`** — we change `httpGet.h` to `httpget.h`. WDL names
+  the file lowercase; Windows and macOS don't care because their filesystems
+  are case-insensitive, but Linux does. Upstream has no reason to take this,
+  so expect to re-apply it every time the file changes.
 
 ## Build system
 

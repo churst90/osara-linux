@@ -25,41 +25,62 @@ technical.
 
 What works today:
 - Orca speaks REAPER through the AT-SPI bridge — no speech-dispatcher duplicate.
+- OSARA's own output (track names, item info, cursor position, toggle reports)
+  is delivered as AT-SPI announcements, with OSARA's `interrupt` flag mapped
+  onto AT-SPI politeness so urgent messages cut in and the rest queue.
 - Controls announce with proper roles: push button, check box ("checked" / "not
-  checked"), radio button, edit, combo box, slider, list, tree.
-- Preferences category tree announces each row as you arrow through it.
+  checked"), radio button, edit, combo box, slider, list, list box, tree, tabs.
+- Arrowing *inside* a container announces the new item — list views, trees,
+  list boxes, combo boxes and tab controls, none of which move focus when
+  their selection changes.
+- Opening a dialog announces its title before the first control.
 - Menus (File / Edit / View / submenus) announce highlighted items on
-  Up / Down / Home / End.
-- Plain Enter activates the focused dialog button (SWELL doesn't do this
-  itself on Linux).
-- OSARA's keymap is shipped in `osara/config/linux/` and is installed via the
-  setup script — R = Record, Ctrl+R = Toggle repeat, arrow keys read tracks.
+  Up / Down / Home / End and on type-to-jump, including "checked" /
+  "selected" state and whether an item opens a submenu.
+- Plain Enter activates the focused dialog button rather than the dialog's
+  default button (SWELL gets this backwards relative to Win32).
+- OSARA's keymap is shipped in `osara/config/linux/` and installed by
+  `install-reaper-and-plugin.sh` — though it still has to be imported inside
+  REAPER, see above.
 
 What does not work yet:
 - REAPER's native track view, FX chain list, MIDI editor — these are
   custom-drawn widgets that AT-SPI can't see, and upstream OSARA scrapes
   them on Windows via MSAA. Porting those scrapers to Linux is Phase 4.
+- Tab controls announce position ("2 of 5") but not the tab's name: SWELL
+  stores tab labels in private data and exposes no getter for them. See
+  DEVNOTES, "SWELL sharp edges".
+- Progress bars announce their role but not their value — SWELL implements
+  no `PBM_GETPOS`.
+- Menu item state strings ("checked", "submenu") are English-only; they don't
+  go through OSARA's translation layer yet.
 - Modal dialogs with bad WM transient hints (e.g., the audio-device-failed
   popup) can be invisible to the window manager. That's a SWELL bug, not an
   OSARA one.
 
 ## Building
 
-You need clang/clang++, scons, and the Linux a11y + audio dev libraries:
-
 ```
-sudo apt install build-essential clang scons \
-    libspeechd-dev libatk1.0-dev libatk-bridge2.0-dev \
-    libglib2.0-dev libdbus-1-dev php-cli
-```
-
-Then, from this directory:
-
-```
-./setup.sh                  # downloads the upstream OSARA zipball if missing
-./fetch-submodules.sh       # clones WDL, tinygettext, fmt, simpleson into osara/include
+./setup.sh                  # install build deps + fetch WDL, tinygettext, fmt, simpleson
 cd osara && scons           # builds osara/build/reaper_osara.so
 ```
+
+`setup.sh` detects the package manager (portage, apt, dnf, pacman, zypper) and
+installs the right package names for it. To see what it would install without
+running it:
+
+```
+./setup.sh --print-deps
+```
+
+Other flags: `--deps-only`, `--no-deps` (fetch sources only), and it verifies
+the toolchain at the end rather than assuming.
+
+What's needed, in distro-neutral terms: clang/clang++, scons, php (cli), and
+development headers for atk, atk-bridge-2.0, glib-2.0 and speech-dispatcher.
+php is build-time only — SWELL's `swell_resgen.php` turns OSARA's `.rc` files
+into the `.rc_mac_dlg` / `.rc_mac_menu` headers that `reaper_osara.cpp`
+includes.
 
 ## Installing
 
@@ -67,11 +88,34 @@ cd osara && scons           # builds osara/build/reaper_osara.so
 ./install-reaper-and-plugin.sh
 ```
 
-- Downloads REAPER (if not already installed at `~/opt/REAPER`).
+- Downloads and installs REAPER to `~/opt/REAPER` if it isn't there already.
+- Downloads the **SWS/S&M extension** into REAPER's UserPlugins directory.
+  OSARA supports a number of SWS actions and upstream calls it "highly
+  recommended".
 - Copies `reaper_osara.so` to `~/.config/REAPER/UserPlugins/`.
-- Copies the OSARA keymap to `~/.config/REAPER/KeyMaps/OSARA.ReaperKeyMap` —
-  import via REAPER's Preferences → Keyboard/Multitouch → Keyboard shortcuts →
-  Import.
+- Copies the OSARA keymap to `~/.config/REAPER/KeyMaps/OSARA.ReaperKeyMap`.
+
+Flags: `--no-reaper`, `--no-sws`, `--plugin-only` (just refresh the plugin,
+which is the usual edit-build-test loop). Architecture is detected, so the
+x86_64 / aarch64 / armv7l / i686 builds of both REAPER and SWS are handled.
+
+**The keymap is not applied automatically.** REAPER only reads it on import:
+Options → Preferences → Keyboard/Multitouch → Keyboard shortcuts → Import,
+then pick `OSARA.ReaperKeyMap`. Until you do that, R won't start recording.
+
+## Keeping up with upstream
+
+`osara/` is a vendored copy of upstream OSARA with the Linux port applied on
+top, and `UPSTREAM` records which upstream commit it's based on. To move to a
+newer upstream:
+
+```
+./sync-upstream.sh
+```
+
+This rebases the Linux patch (five modified files, four new ones) onto current
+upstream master and updates `UPSTREAM`. If it hits conflicts it stops and tells
+you where to resolve them, then `./sync-upstream.sh --continue`.
 
 ## Debugging
 
