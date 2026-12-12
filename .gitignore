@@ -5,7 +5,10 @@ osara-master.zip
 osara/build/
 
 # Submodule trees — populated by fetch-submodules.sh; belong to other repos.
-osara/include/
+# include/reaper/ is NOT one of them: upstream commits the REAPER SDK headers
+# there, so they are vendored along with the rest of osara/.
+osara/include/*
+!osara/include/reaper/
 
 # atk-probe build output.
 atk-probe/probe
