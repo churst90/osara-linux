@@ -34,7 +34,7 @@ map<string, string> REAPER_LANG_TO_CODE = {
 
 tinygettext::Dictionary translationDict;
 
-#ifndef _WIN32
+#ifdef __APPLE__
 static istringstream filterPoAmpersands(istream& input) {
 	string filtered;
 	input.seekg(0, ios::end);
@@ -118,11 +118,18 @@ void initTranslation() {
 	// interpret correctly.
 	ifstream input(widen(path));
 	tinygettext::POParser::parse(path, input, translationDict);
-#else
+#elif defined(__APPLE__)
 	// SWELL doesn't support mnemonics, so strip ampersands inside PO strings on macOS.
 	ifstream input(path);
 	istringstream filteredInput = filterPoAmpersands(input);
 	tinygettext::POParser::parse(path, filteredInput, translationDict);
+#else
+	// SWELL on Linux keeps '&' in a control's text, as Windows does, so the
+	// translations keep it too: translateWindow looks a control's text up as
+	// it is, and with the ampersands stripped, any label with an access key
+	// stayed untranslated. Menus use them to jump to an item.
+	ifstream input(path);
+	tinygettext::POParser::parse(path, input, translationDict);
 #endif
 }
 
