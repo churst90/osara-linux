@@ -259,8 +259,41 @@ from the popup's keys, seen through the popup's subclass (`menuWndProc`):
 
 The subclass removes its entries when the popup is destroyed.
 
-Hook chain on Linux: `translateAccel` → `vkbTranslateAccel` →
-`restoreDialogKeysTranslateAccel` → `handleEnterKey` →
+## Keys from OSARA's Windows keyboard hook (`reaper_osara.cpp::linuxKeysTranslateAccel`)
+
+On Windows, OSARA's low-level keyboard hook (`keyboardHookProc`) adds keys
+REAPER lacks. Linux has no such hook; REAPER's accelerator hook
+(`translateAccel`) sees the keys of the main window and of modeless windows
+(the FX chain, the MIDI editor), and `linuxKeysTranslateAccel` handles the
+same keys there first:
+
+- Menu key or Shift+F10 (Control, Alt variants) in the track view:
+  `showReaperContextMenu`. SWELL has no virtual key for the Menu key and
+  passes GDK's key value (0xff67).
+- Menu key or Shift+F10 in a list view: a posted `WM_CONTEXTMENU` at
+  (-1, -1), Win32's keyboard form, which REAPER's lists answer at their
+  selection. SWELL sends no `WM_CONTEXTMENU` for keys.
+- Control+Enter in a list view: a posted double click on the focused item,
+  with the pointer moved there as the Windows hook does. The click goes
+  beside the item's image: SWELL's list view treats the first row height of
+  a list with images as the image, which in the FX chain toggles bypass.
+- F6, Control+B, Control+Tab, Alt+Down: the FX chain helpers in
+  `fxChain.cpp`, enabled on Linux. SWELL dialogs have the class name
+  "unknown" rather than "#32770", so a dialog is recognised by its dialog
+  procedure (`DWL_DLGPROC`); `GetForegroundWindow` is `GetFocus` in SWELL,
+  so the FX window is found by climbing to the top-level. SWELL's
+  `TabCtrl_SetCurSel` sends no notification, so `TCN_SELCHANGE` is sent as
+  a click sends it, and the tab is reported by position ("tab 2 of 5"):
+  SWELL keeps tab labels private.
+- Control+Up / Control+Down / Control+Space in multi-selection list views,
+  Shift+Space in the MIDI editor's event list, and Control alone to stop a
+  MIDI preview, with the Windows hook's exclusions.
+
+`isClassName` compares case-insensitively on Linux, as Win32 does: SWELL's
+combo box class is "combobox".
+
+Hook chain on Linux: `translateAccel` → `linuxKeysTranslateAccel` →
+`vkbTranslateAccel` → `restoreDialogKeysTranslateAccel` → `handleEnterKey` →
 `midiStepTranslateAccel`.
 
 ## Enter-key activation (`src/linuxa11y.cpp::handleEnterKey`)

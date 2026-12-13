@@ -57,6 +57,8 @@ void cmdMidiNoteSplitOrJoin(int command);
 void cmdFocusNearestMidiEvent(int command);
 void cmdMidiFilterWindow(int command);
 void maybeHandleEventListItemFocus(HWND hwnd, long childId);
+#endif
+#ifndef __APPLE__
 void toggleListViewItemSelection(HWND list);
 #endif
 

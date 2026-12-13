@@ -21,6 +21,9 @@ base_subject=Track Parameters dialog: If Report track numbers is disabled, don't
 #
 #   sconstruct                  Linux branch of the platform dispatch
 #   src/archBuild_sconscript    Linux compiler/linker flags, pkg-config, sources
+#   src/fxChain.cpp             FX chain keys on Linux: dialog lookup, tab switching
+#   src/midiEditorCommands.cpp  toggleListViewItemSelection built on Linux too
+#   src/midiEditorCommands.h    (declaration of the above)
 #   src/osara.h                 STL+fmt pre-includes, swell.h, GetAncestor shim
 #   src/paramsUi.cpp            slider value text, Control key, no query at range ends
 #   src/reaper_osara.cpp        Linux _outputMessage + init/destroy + accel hooks
