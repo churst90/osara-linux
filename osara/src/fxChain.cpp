@@ -19,6 +19,7 @@
 #include <memory>
 #include <regex>
 #include <WDL/win32_utf8.h>
+#include <WDL/wdltypes.h>
 #include "fxChain.h"
 #include "resource.h"
 #include "translation.h"
@@ -98,7 +99,57 @@ void shortenFxName(const char* name, ostringstream& s) {
 	}
 }
 
+#ifndef __APPLE__
+// Windows, and Linux through REAPER's accelerator hook (reaper_osara.cpp).
+
+#ifndef _WIN32
+// windowsx.h's combo box macros, which SWELL lacks.
+#define ComboBox_GetCurSel(hwnd) ((int)SendMessage((hwnd), CB_GETCURSEL, 0, 0))
+#define ComboBox_SetCurSel(hwnd, index) ((int)SendMessage((hwnd), CB_SETCURSEL, (WPARAM)(index), 0))
+#endif
+
+static bool isDialog(HWND hwnd) {
 #ifdef _WIN32
+	return isClassName(hwnd, WCS_DIALOG);
+#else
+	// SWELL gives dialogs no class name of their own ("unknown"); a dialog is
+	// a window with a dialog procedure.
+	return hwnd && GetWindowLong(hwnd, DWL_DLGPROC) != 0;
+#endif
+}
+
+static HWND findChildDialog(HWND parent) {
+#ifdef _WIN32
+	return FindWindowExA(parent, nullptr, WCS_DIALOG, nullptr);
+#else
+	for (HWND child = GetWindow(parent, GW_CHILD); child;
+			child = GetWindow(child, GW_HWNDNEXT)) {
+		if (isDialog(child)) {
+			return child;
+		}
+	}
+	return nullptr;
+#endif
+}
+
+// The window the FX chain's controls are in, for finding its tab control.
+static HWND fxWindowForTabs() {
+#ifdef _WIN32
+	return GetForegroundWindow();
+#else
+	// SWELL's GetForegroundWindow is GetFocus, a control; climb to its
+	// top-level window. GetParent of a top-level window is its owner, so stop
+	// there.
+	HWND hwnd = GetFocus();
+	while (HWND parent = GetParent(hwnd)) {
+		if (parent == GetWindow(hwnd, GW_OWNER)) {
+			break;
+		}
+		hwnd = parent;
+	}
+	return hwnd;
+#endif
+}
 
 bool maybeSwitchToFxPluginWindow() {
 	MediaTrack* track;
@@ -113,7 +164,7 @@ bool maybeSwitchToFxPluginWindow() {
 	HWND window = GetFocus();
 	do {
 		window = GetParent(window);
-		if (isClassName(window, WCS_DIALOG)) {
+		if (isDialog(window)) {
 			break;
 		}
 	} while (window);
@@ -121,7 +172,7 @@ bool maybeSwitchToFxPluginWindow() {
 		return false;
 	}
 	// Descend. Observed as the first or as the last.
-	if (!(window = FindWindowExA(window, nullptr, WCS_DIALOG, nullptr))) {
+	if (!(window = findChildDialog(window))) {
 		return false;
 	}
 	// Check whether this is an FX container.
@@ -388,7 +439,7 @@ bool maybeSwitchFxTab(bool previous) {
 		}
 		return TRUE; // Continue enumeration.
 	};
-	EnumChildWindows(GetForegroundWindow(), findTabCtrl, (LPARAM)&tabCtrl);
+	EnumChildWindows(fxWindowForTabs(), findTabCtrl, (LPARAM)&tabCtrl);
 	if (!tabCtrl) {
 		return false;
 	}
@@ -403,6 +454,7 @@ bool maybeSwitchFxTab(bool previous) {
 	} else {
 		selected = selected < count - 1 ? selected + 1 : 0;
 	}
+#ifdef _WIN32
 	// We use SetCurFocus instead of SetCurSel because SetCurFocus sends
 	// notifications, but SetCurSel doesn't.
 	TabCtrl_SetCurFocus(tabCtrl, selected);
@@ -424,7 +476,19 @@ bool maybeSwitchFxTab(bool previous) {
 		NotifyWinEvent(EVENT_OBJECT_VALUECHANGE, GetFocus(), OBJID_CLIENT,
 			CHILDID_SELF);
 	}, 30);
+#else
+	// SWELL's TabCtrl_SetCurSel sends no notification, so send the one a click
+	// on the tab sends (swell-wnd-generic.cpp, the tab control's WM_KEYDOWN).
+	TabCtrl_SetCurSel(tabCtrl, selected);
+	NMHDR notify = {tabCtrl, (UINT_PTR)GetWindowLong(tabCtrl, GWL_ID), TCN_SELCHANGE};
+	SendMessage(GetParent(tabCtrl), WM_NOTIFY, notify.idFrom, (LPARAM)&notify);
+	// SWELL keeps tab labels private, so say where the tab is instead.
+	// Translators: Reported when switching tabs in an effect such as ReaEQ on
+	// Linux, where the tab's name is not available. {} is replaced with the
+	// tab's position, then the number of tabs; e.g. "tab 2 of 4".
+	outputMessage(format(translate("tab {} of {}"), selected + 1, count));
+#endif
 	return true;
 }
 
-#endif // _WIN32
+#endif // __APPLE__

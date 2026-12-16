@@ -1822,6 +1822,9 @@ void maybeHandleEventListItemFocus(HWND hwnd, long childId) {
 	previewNotes(take, {note});
 }
 
+#endif // _WIN32
+
+#ifndef __APPLE__
 void toggleListViewItemSelection(HWND list) {
 	const int item = ListView_GetNextItem(list, -1, LVNI_FOCUSED);
 	if (item == -1) {
@@ -1831,8 +1834,7 @@ void toggleListViewItemSelection(HWND list) {
 	ListView_SetItemState(list, item,
 		prevState == LVIS_SELECTED? 0 : LVIS_SELECTED, LVIS_SELECTED);
 }
-
-#endif // _WIN32
+#endif
 
 void postMidiChangeVelocity(int command) {
 	if (!settings::reportNotes) {

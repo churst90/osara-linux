@@ -3536,7 +3536,13 @@ bool isClassName(HWND hwnd, string className) {
 	if (GetClassName(hwnd, buffer, sizeof(buffer)) == 0) {
 		return false;
 	}
+#if defined(_WIN32) || defined(__APPLE__)
 	return className.compare(buffer) == 0;
+#else
+	// Win32 class names are case-insensitive, and SWELL on Linux names some
+	// classes in another case (a combo box is "combobox").
+	return strcasecmp(className.c_str(), buffer) == 0;
+#endif
 }
 
 #ifdef _WIN32
@@ -6859,9 +6865,188 @@ HWINEVENTHOOK winEventHook = nullptr;
 
 #endif // _WIN32
 
+#if !defined(_WIN32) && !defined(__APPLE__)
+
+bool isTrackViewWindow(HWND hwnd) {
+	return isClassName(hwnd, "REAPERTrackListWindow") ||
+		isClassName(hwnd, "REAPERtrackvu") || isClassName(hwnd, "REAPERTCPDisplay");
+}
+
+bool isListView(HWND hwnd) {
+	return isClassName(hwnd, "SysListView32");
+}
+
+bool isMidiEditorEventListView(HWND hwnd) {
+	return isListView(hwnd) && isClassName(GetParent(hwnd), "REAPERmidieditorwnd");
+}
+
+// SWELL has no virtual key for the Menu (applications) key and passes on its
+// GDK key value instead (swell-generic-gdk.cpp, the key handler's fallback for
+// keys above 255).
+constexpr WPARAM GDK_KEY_MENU = 0xff67;
+
+// Show a list view's context menu, or double click its focused item: the
+// equivalents of a right click and a double click, which REAPER offers no key
+// for in several lists. A context menu is asked for with WM_CONTEXTMENU at
+// (-1, -1), Win32's form for one opened from the keyboard, which REAPER's
+// lists answer at their selection; SWELL sends no WM_CONTEXTMENU for keys.
+// The double click is sent as SWELL's list view takes mouse messages, in
+// client coordinates, sending NM_CLICK and NM_DBLCLK from them. Both are
+// posted, as the Windows hook's synthesized mouse input is queued: this runs
+// inside SWELL's handling of the key, where a menu's own loop would get no
+// keys.
+static void contextMenuOrDoubleClick(HWND list, int item, bool contextMenu) {
+	if (contextMenu) {
+		PostMessage(list, WM_CONTEXTMENU, (WPARAM)list, (LPARAM)-1);
+		return;
+	}
+	ListView_EnsureVisible(list, item, FALSE);
+	RECT rect;
+	if (!ListView_GetItemRect(list, item, &rect, LVIR_BOUNDS)) {
+		return;
+	}
+	POINT point;
+	if (GetWindowLong(list, GWL_ID) == 1071) {
+		// In the Project Render Metadata list, we need to click in the centre of
+		// the item.
+		point = {rect.left + (rect.right - rect.left) / 2,
+			rect.top + (rect.bottom - rect.top) / 2};
+	} else {
+		// #478: Clicking in the centre of the Media Explorer list misbehaves for
+		// some users, so use the top left for most lists.
+		point = {rect.left + 1, rect.top + 1};
+		// SWELL's list view treats a click in the first row height of a list with
+		// images as a click on the image, which in the FX chain toggles bypass.
+		// Click the label beside it instead.
+		LVHITTESTINFO hit{};
+		hit.pt = point;
+		if (ListView_HitTest(list, &hit) >= 0 && hit.flags == LVHT_ONITEMSTATEICON) {
+			point.x = rect.left + (rect.bottom - rect.top) + 1;
+		}
+	}
+	const LPARAM pos = MAKELPARAM(point.x, point.y);
+	// As on Windows, the pointer moves to the item too: REAPER may hit test the
+	// pointer position when it handles the double click.
+	POINT screen = point;
+	ClientToScreen(list, &screen);
+	SetCursorPos(screen.x, screen.y);
+	PostMessage(list, WM_LBUTTONDOWN, MK_LBUTTON, pos);
+	PostMessage(list, WM_LBUTTONUP, 0, pos);
+	PostMessage(list, WM_LBUTTONDBLCLK, MK_LBUTTON, pos);
+	PostMessage(list, WM_LBUTTONUP, 0, pos);
+}
+
+// Control+Up and Control+Down move a multi-selection list view's focus without
+// changing the selection, as on Windows; SWELL's list view has no such keys.
+static void moveListViewFocus(HWND list, int delta) {
+	const int focused = ListView_GetNextItem(list, -1, LVNI_FOCUSED);
+	const int next = focused + delta;
+	if (next < 0 || next >= ListView_GetItemCount(list)) {
+		return;
+	}
+	ListView_SetItemState(list, next, LVIS_FOCUSED, LVIS_FOCUSED);
+	ListView_EnsureVisible(list, next, FALSE);
+}
+
+// The keys OSARA's Windows keyboard hook (keyboardHookProc) handles, for
+// Linux, which has no such hook. REAPER's accelerator hook sees the keys of
+// its main window and modeless windows, the FX chain and the MIDI editor
+// among them, but not of modal dialogs. SWELL puts the modifiers in lParam.
+static int linuxKeysTranslateAccel(MSG* msg) {
+	if (msg->message != WM_KEYDOWN && msg->message != WM_SYSKEYDOWN) {
+		return 0;
+	}
+	HWND focus = GetFocus();
+	if (!focus) {
+		return 0;
+	}
+	const WPARAM key = msg->wParam;
+	const bool shift = msg->lParam & FSHIFT;
+	const bool alt = msg->lParam & FALT;
+	const bool control = msg->lParam & FCONTROL;
+	const bool isContextMenu = key == GDK_KEY_MENU ||
+		// Alt+shift+f10 should not display a context menu, as that would override
+		// a command in the key map. Control+alt+shift+f10 should, though.
+		(key == VK_F10 && shift && (!alt || control));
+	if (isContextMenu && isTrackViewWindow(focus)) {
+		if (alt && (key != VK_F10 || control)) {
+			// Alt+applications or control+alt+shift+f10.
+			showReaperContextMenu(2);
+		} else if (control) {
+			// Control+applications or control+shift+f10.
+			showReaperContextMenu(1);
+		} else {
+			// Applications or shift+f10.
+			showReaperContextMenu(0);
+		}
+		return 1;
+	}
+	if (key == VK_CONTROL && msg->message == WM_SYSKEYDOWN) {
+		if (cancelPendingMidiPreviewNotesOff()) {
+			previewNotesOff(true);
+			return 1;
+		}
+	}
+	if ((isContextMenu || (key == VK_RETURN && control)) && isListView(focus)) {
+		// REAPER doesn't allow you to do the equivalent of double click or right
+		// click in several ListViews.
+		const int item = ListView_GetNextItem(focus, -1, LVNI_FOCUSED);
+		if (item != -1) {
+			contextMenuOrDoubleClick(focus, item, isContextMenu);
+			return 1;
+		}
+	} else if (key == VK_F6) {
+		if (maybeSwitchToFxPluginWindow()) {
+			return 1;
+		}
+	} else if (key == 'B' && control) {
+		maybeReportFxChainBypass(false, true);
+	} else if (key == VK_TAB && !alt) {
+		if (control && maybeSwitchFxTab(shift)) {
+			return 1;
+		}
+	} else if (key == VK_DOWN && alt && !shift && !control) {
+		// Alt+downArrow.
+		if (maybeOpenFxPresetDialog()) {
+			return 1;
+		}
+	} else if (control && !shift && !alt &&
+		(key == VK_DOWN || key == VK_UP || key == VK_SPACE)
+		&& isListView(focus)
+		&& !(GetWindowLong(focus, GWL_STYLE) & LVS_SINGLESEL)
+		// exclude the second list in the Edit custom action dialog because Ctrl+up/down reorder items.
+		&& GetWindowLong(focus, GWL_ID) != 1322
+		// Exclude control+space in the MIDI Editor Event List because play/pause is
+		// super useful there.
+		&& !(isMidiEditorEventListView(focus) && key == VK_SPACE)
+	) {
+		// Non-contiguous selection in multi-selection lists.
+		if (key == VK_SPACE) {
+			toggleListViewItemSelection(focus);
+		} else {
+			moveListViewFocus(focus, key == VK_DOWN ? 1 : -1);
+		}
+		return 1;
+	}
+	if (shift && !control && !alt && key == VK_SPACE &&
+			isMidiEditorEventListView(focus)) {
+		// In the MIDI Editor Event List, make shift+space toggle selection.
+		toggleListViewItemSelection(focus);
+		return 1;
+	}
+	return 0;
+}
+
+#endif
+
 // This accelerator hook is registered at startup and remains registered until
 // REAPER exits.
 int translateAccel(MSG* msg, accelerator_register_t* accelReg) {
+#if !defined(_WIN32) && !defined(__APPLE__)
+	if (linuxKeysTranslateAccel(msg)) {
+		return 1;
+	}
+#endif
 	int res = vkbTranslateAccel(msg, accelReg);
 	if (res != 0) {
 		return res;
