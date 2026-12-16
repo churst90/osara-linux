@@ -505,13 +505,21 @@ Going through it:
   found by title, as SWELL dialogs aren't class "#32770").
 - Not needed: UI Automation (`uia.cpp`, `resetUia`), Win32-only cosmetic
   fixes (`removeHasSetSelSubclassProc`, `EM_SETLIMITTEXT`).
-- Still to port: `handleWinEvent`, which Windows runs on every focus change.
-  It plays the note under the event list's focused item, reports FX
-  bypass while arrowing the chain, adds the Preferences help text as the
-  focused control's description, and refocuses the previous window when a
-  dialog closes onto the main window (Windows issue #747). Linux needs a
-  focus-change callback from the poller (`focusPollProc`) into
-  `reaper_osara.cpp` for these.
+- Ported: `handleWinEvent`'s focus-change work, in `handleFocusChange`.
+  The poller (`focusPollProc`) calls it through
+  `LinuxA11yWrapper::setFocusCallback` whenever Win32 would send a focus
+  event: when focus moves, and when a list view's focused item moves
+  (Control+Space selecting the same item doesn't count). The child id is
+  MSAA's: 0 for the control, the focused item's index + 1 in a list view.
+  It previews the event list's focused note, reports FX bypass, adds the
+  Preferences help text as the control's description
+  (`LinuxA11yWrapper::setDescription`) and refocuses the previous window
+  when a dialog closes (Windows issue #747). Windows compares foreground
+  windows; Linux compares the root window of each focus, and when SWELL
+  doesn't restore the window's last focused control, sets it.
+- `GetAncestor(GA_ROOT)` (the shim in `osara.h`) stops at an owned window,
+  as Win32 does. SWELL's `GetParent` returns a top-level window's owner, so
+  walking parents alone climbs from any dialog to the main window.
 - Still to port: the send-controls menu (`getSendContainer`, `sendMenu`),
   which walks the track's send controls through MSAA. On Linux it would
   walk the SWELL child windows instead.

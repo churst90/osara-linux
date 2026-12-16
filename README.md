@@ -23,7 +23,7 @@ technical.
 | 3d | SWELL tree-view + list-view inner-selection tracking; menu-popup navigation; Linux keymap; Enter→default-button | done |
 | 3e | whole-window AT-SPI tree: AtkWindow per top-level, every control with its label, list/tree/menu items with position, AtkText edits, ATK on its own thread | done |
 | 3f | the keys of OSARA's Windows keyboard hook (context menus, FX chain, list selection) | done |
-| 4 | the rest of Windows OSARA: F10 to the menu bar and the MIDI event list (done); what Windows does on each focus change; send controls | in progress |
+| 4 | the rest of Windows OSARA: F10 to the menu bar, the MIDI event list, what Windows does on each focus change (done); send controls | in progress |
 
 What works today:
 - Orca speaks REAPER through the AT-SPI bridge — no speech-dispatcher duplicate.
@@ -53,7 +53,15 @@ What works today:
 - The track view, items, the MIDI editor's notes and chords, and the MIDI
   event list: OSARA reads these through its own commands, the same on Linux as
   on Windows. The event list's "Focus event nearest edit cursor" command and
-  the keys that move to the filter window work too.
+  the keys that move to the filter window work too. Arrowing to a note plays
+  it when note preview is on.
+- When a dialog such as Add FX closes, focus goes back to the window you
+  opened it from (the FX chain), not to the track view, as on Windows.
+- In Preferences, the help text for the focused setting is its description,
+  which Orca reads with Where Am I or when it reads descriptions on focus.
+  As on Windows, OSARA moves the mouse pointer to the setting to get it.
+- On REAPER older than 7.06, arrowing through the FX chain reports
+  "bypassed" for bypassed effects. Newer REAPER does this itself.
 - Translations load fully: labels with an access key (`&`) are translated too.
 - Arrowing *inside* a container announces the new item — list views, trees,
   list boxes, combo boxes and tab controls, none of which move focus when
@@ -69,11 +77,8 @@ What works today:
   REAPER, see above.
 
 What does not work yet:
-- Things Windows OSARA does each time focus moves (Phase 4): playing the
-  note you arrow to in the MIDI event list when note preview is on, saying
-  "bypassed" while arrowing the FX chain, reading the Preferences help text
-  for the focused setting, and returning focus to the right window when a
-  dialog such as Add FX closes.
+- After OSARA changes a value in the MIDI event list, the screen reader
+  doesn't re-read the item; Windows OSARA sends a name change for that.
 - Tab controls announce position ("2 of 5") but not the tab's name: SWELL
   stores tab labels in private data and exposes no getter for them. See
   DEVNOTES, "SWELL sharp edges".

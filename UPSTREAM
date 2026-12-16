@@ -24,9 +24,10 @@ base_subject=Track Parameters dialog: If Report track numbers is disabled, don't
 #   src/fxChain.cpp             FX chain keys on Linux: dialog lookup, tab switching
 #   src/midiEditorCommands.cpp  event list commands built on Linux; filter window found by title
 #   src/midiEditorCommands.h    (declarations of the above)
-#   src/osara.h                 STL+fmt pre-includes, swell.h, GetAncestor shim
+#   src/osara.h                 STL+fmt pre-includes, swell.h, GetAncestor shim (GA_ROOT stops at owned windows)
 #   src/paramsUi.cpp            slider value text, Control key, no query at range ends
-#   src/reaper_osara.cpp        Linux _outputMessage + init/destroy + accel hooks, F10, event list commands
+#   src/reaper_osara.cpp        Linux _outputMessage + init/destroy + accel hooks, F10, event list commands,
+#                               handleFocusChange (Linux handleWinEvent)
 #   src/translation.cpp         keep '&' in translations on Linux, as control text does
 #   src/updateCheck.cpp         httpGet.h -> httpget.h (case-sensitive FS)
 #
