@@ -6876,6 +6876,58 @@ bool isMidiEditorEventListView(HWND hwnd) {
 	return isListView(hwnd) && isClassName(GetParent(hwnd), "REAPERmidieditorwnd");
 }
 
+HWND getPreferenceDescHwnd(HWND pref) {
+	// A preference control is always in a property page inside a dialog.
+	// There may be nested property pages.
+	// So, we test for at least two ancestor HWNDs.
+	HWND parent = GetParent(pref);
+	if (!parent) {
+		return nullptr;
+	}
+	HWND dialog = GetAncestor(parent, GA_ROOT);
+	if (dialog == parent || dialog == mainHwnd) {
+		return nullptr;
+	}
+	// Group boxes aren't preference controls.
+	if (isClassName(pref, "Button")
+			&& (GetWindowLong(pref, GWL_STYLE) & BS_GROUPBOX) == BS_GROUPBOX) {
+		return nullptr;
+	}
+	// if the control id for the description isn't in this root window, it's not
+	// the Preferences dialog.
+	return GetDlgItem(dialog, 1259);
+}
+
+bool maybeAnnotatePreferenceDescription() {
+	static CallLater later;
+	// Cancel previous annotation if focus moved before it could complete.
+	later.cancel();
+	HWND focus = GetFocus();
+	HWND desc = getPreferenceDescHwnd(focus);
+	if (!desc) {
+		// Not a preference.
+		return false;
+	}
+	// REAPER fills the description box from the pointer's hover, as on
+	// Windows, so move the pointer to the control to trigger it.
+	RECT rect;
+	if (GetWindowRect(focus, &rect)) {
+		SetCursorPos(rect.left, rect.top);
+	}
+	// The description takes some time to appear, so we must delay it.
+	later = CallLater([focus, desc] {
+		if (!IsWindow(focus) || !IsWindow(desc) || GetFocus() != focus) {
+			return;
+		}
+		char text[1000];
+		if (GetWindowText(desc, text, sizeof(text)) == 0) {
+			return;
+		}
+		LinuxA11yWrapper::setDescription(focus, text);
+	}, 300);
+	return true;
+}
+
 static HWND prevFocusRoot = nullptr;
 static HWND prevPrevFocusRoot = nullptr;
 static HWND prevFocusRootControl = nullptr;
@@ -6933,6 +6985,8 @@ static void handleFocusChange(HWND focus, long childId) {
 	}
 	if (childId > 0) {
 		maybeReportFxChainBypass(true);
+	} else {
+		maybeAnnotatePreferenceDescription();
 	}
 }
 

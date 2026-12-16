@@ -59,6 +59,9 @@ static uintptr_t lastMenuSignature = 0;
 // Value texts set by OSARA for controls whose window text says nothing (the
 // Parameters dialog's slider), by control; see setValueText.
 static std::map<HWND, std::string> g_valueTexts;
+// Descriptions set by OSARA for controls, such as a Preferences control's
+// help text, by control; see setDescription.
+static std::map<HWND, std::string> g_descriptions;
 
 static bool debugLogEnabled() {
 	static int cached = -1;
@@ -229,6 +232,10 @@ static void describeControl(HWND hwnd, const char* cls, ControlRecord& rec) {
 	rec.hwnd = hwnd;
 	rec.cls = cls ? cls : "";
 	rec.enabled = IsWindowEnabled(hwnd);
+	auto description = g_descriptions.find(hwnd);
+	if (description != g_descriptions.end()) {
+		rec.description = description->second;
+	}
 	OsaraControlInfo& info = rec.info;
 	std::memset(&info, 0, sizeof(info));
 	char textBuf[1024];
@@ -391,6 +398,10 @@ static bool describeCurrentItem(HWND list, const char* cls, ControlRecord& item)
 	item.parentKey = (uintptr_t)list;
 	item.enabled = IsWindowEnabled(list);
 	std::memset(&item.info, 0, sizeof(item.info));
+	auto description = g_descriptions.find(list);
+	if (description != g_descriptions.end()) {
+		item.description = description->second;
+	}
 	if (strcasecmp(cls, "SysListView32") == 0) {
 		int index = ListView_GetNextItem(list, -1, LVNI_FOCUSED);
 		if (index < 0) index = ListView_GetNextItem(list, -1, LVNI_SELECTED);
@@ -1136,6 +1147,19 @@ void setValueText(HWND control, const std::string& text, bool report) {
 	g_valueTexts[control] = text;
 	if (GetFocus() == control && lastFocus == control && linuxa11y_atk_is_ready()) {
 		linuxa11y_atk_set_value_text(text.c_str(), report ? 1 : 0);
+	}
+}
+
+void setDescription(HWND control, const std::string& text) {
+	if (!control) return;
+	for (auto it = g_descriptions.begin(); it != g_descriptions.end(); ) {
+		it = IsWindow(it->first) ? std::next(it) : g_descriptions.erase(it);
+	}
+	g_descriptions[control] = text;
+	if (GetFocus() == control && lastFocus == control && linuxa11y_atk_is_ready()) {
+		// A sync applies the new description and reports its change.
+		HWND root = rootWindow(control);
+		if (root) syncWindow(root, control);
 	}
 }
 

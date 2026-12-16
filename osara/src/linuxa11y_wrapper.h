@@ -49,6 +49,11 @@ namespace LinuxA11yWrapper {
 	// true, the change is reported as a value change, which screen readers
 	// speak; the text is also used whenever the control gets focus later.
 	void setValueText(HWND control, const std::string& text, bool report);
+
+	// The accessible description of a control, such as a Preferences control's
+	// help text. It is applied on the next sync, and reported immediately when
+	// the control has focus.
+	void setDescription(HWND control, const std::string& text);
 }
 
 #endif
