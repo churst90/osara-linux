@@ -6929,15 +6929,42 @@ bool maybeAnnotatePreferenceDescription() {
 }
 
 static HWND prevFocusRoot = nullptr;
+static HWND prevFocusRootOwner = nullptr;
 static HWND prevPrevFocusRoot = nullptr;
 static HWND prevFocusRootControl = nullptr;
 static HWND prevPrevFocusRootControl = nullptr;
 static DWORD prevFocusRootTime = 0;
 
+// Bring back a window and focus a control in it: lastControl if it is still
+// there, else the first control that takes focus, as Win32 does for a dialog.
+// SWELL leaves focus on the window itself when none of its controls has had
+// focus yet.
+static void refocusWindow(HWND window, HWND lastControl) {
+	SetForegroundWindow(window);
+	HWND focused = GetFocus();
+	if (focused && focused != window && GetAncestor(focused, GA_ROOT) == window) {
+		return;
+	}
+	if (lastControl && IsWindow(lastControl) && IsChild(window, lastControl)) {
+		SetFocus(lastControl);
+		return;
+	}
+	for (HWND child = GetWindow(window, GW_CHILD); child;
+			child = GetWindow(child, GW_HWNDNEXT)) {
+		if (IsWindowVisible(child) && IsWindowEnabled(child) &&
+				(GetWindowLong(child, GWL_STYLE) & WS_TABSTOP)) {
+			SetFocus(child);
+			return;
+		}
+	}
+}
+
 // #747: when a window closes and REAPER gives focus back to an earlier
-// window, redirect focus to the window before the one that closed. Windows
-// tracks the foreground window in handleWinEvent; the poller gives us the
-// focused control, so track the root window each focus belongs to instead.
+// window, redirect focus to a more useful one. Windows refocuses the
+// foreground window before the one that closed. The poller only samples
+// focus, and REAPER opens the FX chain and its Add FX dialog together, so
+// focus is never seen in the FX chain. So refocus the closed window's owner
+// (the FX chain owns Add FX) and fall back to the window before it.
 static void maybeRedirectFocusAfterDialogClose(HWND focus) {
 	HWND root = GetAncestor(focus, GA_ROOT);
 	if (!root) {
@@ -6948,30 +6975,32 @@ static void maybeRedirectFocusAfterDialogClose(HWND focus) {
 		return;
 	}
 	const DWORD now = GetTickCount();
-	const bool prevClosed = !prevFocusRoot || !IsWindow(prevFocusRoot) ||
-		!IsWindowVisible(prevFocusRoot);
-	if (now - prevFocusRootTime > 50 && prevClosed &&
-			prevPrevFocusRoot && IsWindow(prevPrevFocusRoot) &&
-			IsWindowVisible(prevPrevFocusRoot)) {
-		SetForegroundWindow(prevPrevFocusRoot);
-		HWND focused = GetFocus();
-		const bool focusInPrev = focused &&
-			GetAncestor(focused, GA_ROOT) == prevPrevFocusRoot;
-		if (!focusInPrev || focused == prevPrevFocusRoot) {
-			// SetForegroundWindow may leave focus on the window itself or fail;
-			// SWELL doesn't always restore its last focused child.
-			HWND child = prevPrevFocusRootControl;
-			if (child && IsWindow(child) &&
-					(child == prevPrevFocusRoot || IsChild(prevPrevFocusRoot, child))) {
-				SetFocus(child);
-			} else if (!focusInPrev) {
-				SetFocus(prevPrevFocusRoot);
-			}
+	static const bool debugLog = std::getenv("OSARA_DEBUG");
+	if (debugLog) {
+		char title[100] = "";
+		GetWindowText(root, title, sizeof(title));
+		fprintf(stderr, "OSARA: focus root %p '%s' owner %p; previous %p owner %p\n",
+			(void*)root, title, (void*)GetWindow(root, GW_OWNER), (void*)prevFocusRoot,
+			(void*)prevFocusRootOwner);
+	}
+	const bool prevClosed = prevFocusRoot &&
+		(!IsWindow(prevFocusRoot) || !IsWindowVisible(prevFocusRoot));
+	// When REAPER opens the Render to file name dialog, it very briefly opens
+	// and closes the full Render to File dialog first; the timeout ignores that.
+	if (prevClosed && now - prevFocusRootTime > 50) {
+		if (prevFocusRootOwner && prevFocusRootOwner != root &&
+				IsWindow(prevFocusRootOwner) && IsWindowVisible(prevFocusRootOwner)) {
+			refocusWindow(prevFocusRootOwner,
+				prevFocusRootOwner == prevPrevFocusRoot ? prevPrevFocusRootControl : nullptr);
+		} else if (prevPrevFocusRoot && prevPrevFocusRoot != root &&
+				IsWindow(prevPrevFocusRoot) && IsWindowVisible(prevPrevFocusRoot)) {
+			refocusWindow(prevPrevFocusRoot, prevPrevFocusRootControl);
 		}
 	}
 	prevPrevFocusRoot = prevFocusRoot;
 	prevPrevFocusRootControl = prevFocusRootControl;
 	prevFocusRoot = root;
+	prevFocusRootOwner = GetWindow(root, GW_OWNER);
 	prevFocusRootControl = focus;
 	prevFocusRootTime = now;
 }
