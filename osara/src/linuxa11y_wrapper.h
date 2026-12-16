@@ -37,11 +37,13 @@ namespace LinuxA11yWrapper {
 	// otherwise.
 	int handleEnterKey(void* msg);
 
-	// translateAccel observer for SWELL menu popups. When the user presses
-	// VK_UP/VK_DOWN/VK_HOME/VK_END inside a __SWELL_MENU popup, mirror
-	// SWELL's private sel_vis walk and announce the newly highlighted item.
-	// Always returns 0 — we just listen, SWELL still does the actual nav.
-	int handleMenuNav(void* msg);
+
+	// The accessible value of a control whose window text says nothing, such
+	// as a slider standing for a parameter: text is what screen readers
+	// should read as its value. When the control has focus and report is
+	// true, the change is reported as a value change, which screen readers
+	// speak; the text is also used whenever the control gets focus later.
+	void setValueText(HWND control, const std::string& text, bool report);
 }
 
 #endif

@@ -29,7 +29,16 @@ control type.
                        OsaraRoot (ATK_ROLE_APPLICATION)
                               │  has 1 child:
                               ▼
-                       OsaraControl  ←─ replaced on every focus change
+                       OsaraWindow   ←─ replaced when focus enters another top-level
+                       ├── role: FRAME (REAPER's main window) / DIALOG
+                       ├── name: window title
+                       ├── AtkWindow: activate / deactivate signals
+                       └── state:    ACTIVE while REAPER has the keyboard
+                              │  has one child per control the window shows:
+                              ▼
+                       OsaraControl  ←─ kept by HWND from one sync to the next
+                       ├── name: own text, or the static label before it
+                       ├── labelled-by relation to that label
                        ├── role: PUSH_BUTTON / CHECK_BOX / SLIDER / …
                        ├── name: spoken label
                        ├── AtkText:  text content (for edits)
@@ -46,11 +55,94 @@ Design choices worth knowing:
   This was validated in `atk-probe/` before being added to the plugin —
   keep that probe around as the minimal reference.
 
-- **Fresh `OsaraControl` per focus change** rather than mutating one
-  long-lived instance. Orca caches role and interfaces per AT-SPI object
-  path; when we mutated one instance, Orca stuck with whatever role it saw
-  first and refused to re-announce "button" / "combo box" / etc. A new
-  object path forces a re-read every time.
+- **One `OsaraControl` per control, kept by HWND.** The poller walks the
+  window that holds the focus (`collectControls`: visible children in SWELL's
+  order, descending into child dialogs such as Preferences pages) and hands
+  the whole list to `linuxa11y_atk_sync_window`, which keeps each control's
+  object while its HWND and role stay the same, adds and removes the rest
+  with children-changed events, and reports name, enabled and checked
+  changes. A screen reader can therefore read a whole dialog, and finds each
+  control's label. Earlier versions made a fresh object per focus change
+  because Orca cached the role per object path; a kept object's role never
+  changes, since its HWND's class does not.
+- **Labels, as Win32 gives them.** A control without text of its own (edit,
+  combo box, slider, list, tree) is named after the static label just before
+  it among its siblings (`labelBefore`), with a labelled-by relation. Edits
+  give their contents through AtkText, not the name; combo boxes give their
+  choice in the `valuetext` attribute, as GTK 4 does.
+- **List, tree and list box items.** Each list-like control has one child,
+  its current row or node (`describeCurrentItem`), with `posinset`,
+  `setsize` and (trees) `level` attributes, selected and expanded or
+  collapsed states, and a list view row's other columns as its description.
+  Focus in a list is reported on that item, as GTK and Qt do, so a screen
+  reader says "Paths 2 of 3 level 2"; arrowing moves the focus to the new
+  item. Only the current item is materialised: lists can hold thousands of
+  rows, and the AT-SPI side cannot ask SWELL for others from its thread.
+- **Popup menus and combo box lists.** SWELL's popups are top-level
+  windows of class `__SWELL_MENU`, newest first in its window list, found
+  with `FindWindowEx(NULL, …)` on every poll (`openMenus`). Each is
+  subclassed when first seen (`menuWndProc`): the subclass sees the
+  popup's keys in modal dialogs too, where REAPER's accelerator hook is not
+  called, and updates the highlight mirror (`mirrorMenuKey`; SWELL keeps
+  the highlight private). Open menus are exposed inside the active window
+  as menu objects with their items (menu item, check or radio menu item,
+  submenu; shortcut after the tab as description; position in the menu),
+  and the highlighted item gets the focus. A combo box's list opens on its
+  current item, so that item is spoken as it opens; closing a menu returns
+  the focus, and a focus event, to its owner.
+- **Edit fields.** AtkText gives characters, words, sentences and lines
+  (`get_string_at_offset`), the selection, and read-only and multi-line
+  states; typing and deleting are reported as text-insert and text-remove
+  from a diff of the old and new text. SWELL keeps an edit's caret private
+  (`EM_GETSEL` reports only a selection, and -1 with none), so the caret is
+  reported as the end of the selection, or the start of the text; screen
+  readers cannot follow it through the text.
+
+- **A window level above the control.** Screen readers built like NVDA
+  (Linda) accept a focus event only from the application that owns the
+  active window, and they find that window by a top-level carrying
+  `ATK_STATE_ACTIVE` and by `window:activate` events. With the control as
+  the application's only child, such a reader dropped every focus event and
+  heard only announcements. Each `OsaraWindow` implements AtkWindow, so
+  atk-bridge sends its `activate` / `deactivate` signals as AT-SPI window
+  events; `g_type_ensure(OSARA_TYPE_WINDOW)` runs before
+  `atk_bridge_adaptor_init`, which subscribes to them by type name and
+  fails if no AtkWindow type is registered yet. A window entered by the
+  poller is installed and activated only together with its first focus, so
+  a reader handling `window:activate` finds the focused control inside it.
+
+- **The bridge runs on a thread of its own.** REAPER's main thread runs
+  GLib's default context only between frames of its UI loop, so with
+  atk-bridge on that context every AT-SPI call a screen reader made waited
+  for the next frame: about 17 ms a call, against 0.1 ms for a GTK
+  application, measured in an isolated session. A reader makes several calls
+  per focus change, and with Linda that came to 150 to 250 ms from Tab to
+  speech, against about 6 ms in a GTK window. `linuxa11y_atk_init` starts the
+  `osara-a11y` thread, which initializes atk-bridge and then moves it onto
+  the thread's context with `atk_bridge_set_event_context()` (at-spi2-core
+  `atk-adaptor/event.c`); REAPER's thread waits for that, so nothing runs on
+  the default context in between. Every public function copies its
+  arguments and posts them to the thread with `g_main_context_invoke_full()`
+  at one priority, so they run in order; only that thread touches an ATK
+  object. Measured with Linda afterwards: 5 to 17 ms, median 11 ms. One
+  caveat: atk-bridge hooks AtkObject signals globally, so if GTK were ever
+  initialized in REAPER (SWELL does so only on request) and emitted ATK
+  signals on the main thread, the hooks would run there too.
+
+- **Value text and labels for sliders.** A SWELL trackbar has no text and
+  no known range. On Windows, OSARA's Parameters dialog gives its slider a
+  UIA value provider whose value is the parameter's text ("C", "-6.0 dB"),
+  and Windows names the slider after the "Value:" label before it. The port
+  does the same: `LinuxA11yWrapper::setValueText` (called from
+  `paramsUi.cpp`'s Linux branch) keeps the text per control and, while the
+  slider has focus, sets it as the AtkValue text and notifies
+  `accessible-value`, which screen readers speak as a value change; a
+  trackbar is named after the static label just before it among its
+  siblings (`labelBefore`). Before this the text was announced on every
+  change, also while arrowing the parameter list, whose items already end
+  with the value, so the value was heard twice. `OsaraControl` has no
+  `get_range`: atk-bridge's value adaptor calls `atk_range_get_*_limit` on
+  whatever it returns, so a NULL "unknown range" logged assertions.
 
 - **Snapshot-based interface data.** `OsaraControlInfo` is a plain struct
   filled on the C++ side (which can talk to SWELL) and handed to the ATK
@@ -100,7 +192,17 @@ child rather than returning early.
 
 ## The focus poller (`src/linuxa11y.cpp::focusPollProc`)
 
-Runs every 100 ms on REAPER's main thread:
+Runs on REAPER's main thread, from two triggers: a GLib source on the
+default main context (`focusSource`), which SWELL iterates for every GDK event
+in REAPER's main loop and in modal dialog loops, and which is ready whenever
+`GetFocus()` differs from the last focus seen, so a focus change is reported
+in the same pass of the event loop that made it; and a 100 ms timer, which
+also catches selection changes inside a focused container. With the timer
+alone, speech after Tab lagged by about 60 ms on average and up to 110 ms;
+with the source, about 20 ms (measured in an isolated session from the
+synthesized key press to the AT-SPI focus event). REAPER's accelerator hook
+is no substitute: it is not called while a modal dialog runs.
+
 
 1. Read `GetFocus()`. Compare against `lastFocus`.
 2. Query the "inner selection" for containers whose arrow keys move a cursor
@@ -108,53 +210,58 @@ Runs every 100 ms on REAPER's main thread:
    control — so arrowing inside them still announces. Combo boxes matter
    most here: they're everywhere in REAPER's dialogs, and changing a closed
    combo's value never moves focus.
-3. On a focus change, if the top-level ancestor window changed, announce its
-   title first. A dialog opening puts focus on its first control, and
-   without this you'd hear the control with no idea what dialog it belongs
-   to. Win32 and Cocoa both announce window titles on activation; SWELL
-   doesn't.
-4. Call `snapshotControlState()` to refine the class name (Button →
-   Button-Check / Button-Radio / …) and read role-specific state (slider
-   position, edit text, check-state, tree-item label, tab position).
-5. Hand the snapshot to `linuxa11y_atk_set_focus()` for focus changes, or
-   `linuxa11y_atk_announce()` for inner-selection changes (announcing
-   doesn't churn the AT-SPI tree).
+3. On a focus change, if the top-level ancestor window changed, publish it
+   as the active window with `linuxa11y_atk_enter_window()`; screen readers
+   speak its title as it activates, before the control. A dialog opening
+   puts focus on its first control, and without this you'd hear the control
+   with no idea what dialog it belongs to. Win32 and Cocoa both announce
+   window titles on activation; SWELL doesn't. The top-level is found by
+   following `GetParent()` only while it returns a real parent: like Win32,
+   SWELL's `GetParent()` of a top-level returns its owner, and following
+   owners took every owned dialog to REAPER's main window. When `GetFocus()`
+   returns NULL, which SWELL does while another application has the
+   keyboard, the window is deactivated (`linuxa11y_atk_leave_app()`), and
+   the next focus enters it afresh. Without AT-SPI, the speech-dispatcher
+   fallback speaks a dialog's title instead.
+4. On a focus, open-menu or inner-selection change, `syncWindow()` walks the
+   window (`collectControls()`, `describeControl()`, `collectMenus()`) and
+   hands every control to `linuxa11y_atk_sync_window()` with the key of the
+   one that has the focus: a list's or tree's current item, an open menu's
+   highlighted item, or the open menu itself when it highlights nothing.
+   The ATK side reconciles that snapshot with the objects it has and emits
+   only the changes. A combo box or tab control whose value changes without
+   a focus change is also announced (`linuxa11y_atk_announce()`).
 
 If `linuxa11y_atk_init` failed (no AT-SPI bus, e.g. headless test session),
 the poller falls back to speech-dispatcher directly. Both paths are mutually
 exclusive — Orca never hears two voices.
 
-## Menu navigation (`src/linuxa11y.cpp::handleMenuNav`)
+## Menu highlight mirror (`src/linuxa11y.cpp::mirrorMenuKey`)
 
 SWELL menu popups are real HWNDs with class `__SWELL_MENU`. Their HMENU
 lives in `GWL_USERDATA`. SWELL's internal `HMENU__::sel_vis` (the
-highlighted item index) is a private field we can't read.
+highlighted item index) is a private field we can't read, so it is mirrored
+from the popup's keys, seen through the popup's subclass (`menuWndProc`):
 
-We replay SWELL's selection logic in parallel using `GetMenuItemInfo`:
-
-- Map keyed by popup HWND (`g_menuSel`) holds our mirror of `sel_vis`.
-- On VK_DOWN / VK_UP / VK_HOME / VK_END to a `__SWELL_MENU`, walk forward
-  or backward skipping `MFT_SEPARATOR` and `MF_GRAYED` items, exactly
-  matching SWELL's `swell-menu-generic.cpp:WM_KEYDOWN` handler.
-- On a plain alphanumeric key, mirror SWELL's type-to-jump: search forward
+- `g_menuSel`, keyed by popup HWND, holds the mirror of `sel_vis`. A combo
+  box's list starts at the combo's current selection (`initialMenuSel`);
+  other menus start with nothing highlighted, as SWELL opens them.
+- Down / Up / Home / End / Page Up / Page Down walk forward or backward
+  skipping `MFT_SEPARATOR` and `MF_GRAYED` items, matching SWELL's
+  `swell-menu-generic.cpp:WM_KEYDOWN` handler.
+- A plain alphanumeric key mirrors SWELL's type-to-jump: search forward
   from `sel_vis+1`, wrapping, first over mnemonic characters (the letter
   after a lone `&`), then over the first character of each label. **This is
   not optional** — without it the mirror desynchronises the moment the user
-  types a letter in a menu, and every subsequent arrow key announces the
+  types a letter in a menu, and every following arrow key reports the
   wrong item.
-- Announce the item, including state Orca can't infer: `MF_CHECKED` becomes
-  "checked" ("selected" for `MFT_RADIOCHECK`), and a non-null `hSubMenu`
-  becomes "submenu". Because we push a plain string through the
-  announcement channel rather than exposing each item as an AtkObject with
-  its own role and state, anything the screen reader would normally derive
-  from the accessible has to be spelled out.
-- Return 0 (don't consume) so SWELL still does the actual nav.
+- The subclass passes every key on, so SWELL still does the navigation.
 
-Entries for closed popups are pruned (via `IsWindow`) when the next popup
-opens; each popup gets a fresh HWND, so nothing else would ever remove them.
+The subclass removes its entries when the popup is destroyed.
 
-Hook chain: `reaper_osara.cpp::translateAccel` → `handleEnterKey` (Linux
-only) → `handleMenuNav` (Linux only) → `midiStepTranslateAccel`.
+Hook chain on Linux: `translateAccel` → `vkbTranslateAccel` →
+`restoreDialogKeysTranslateAccel` → `handleEnterKey` →
+`midiStepTranslateAccel`.
 
 ## Enter-key activation (`src/linuxa11y.cpp::handleEnterKey`)
 
@@ -328,7 +435,7 @@ unhelpful role), the workflow is:
 
 1. Look up the SWELL widget for that class in `include/WDL/WDL/swell/`.
    Find the messages or helper functions that report its state.
-2. Add a case to `snapshotControlState()` in `src/linuxa11y.cpp` to read
+2. Add a case to `describeControl()` in `src/linuxa11y.cpp` to read
    the relevant state via SWELL messages, populate `OsaraControlInfo`
    (or override the spoken text).
 3. If the role needs to be more specific, add a mapping to

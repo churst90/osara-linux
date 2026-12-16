@@ -6878,9 +6878,6 @@ int translateAccel(MSG* msg, accelerator_register_t* accelReg) {
 	if (res != 0) {
 		return res;
 	}
-	// Watch SWELL menu-popup navigation keys so Orca announces highlighted
-	// items. Returns 0 so the key still reaches SWELL's menu logic.
-	LinuxA11yWrapper::handleMenuNav(msg);
 #endif
 	return midiStepTranslateAccel(msg, accelReg);
 }

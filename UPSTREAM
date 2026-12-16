@@ -22,6 +22,7 @@ base_subject=Track Parameters dialog: If Report track numbers is disabled, don't
 #   sconstruct                  Linux branch of the platform dispatch
 #   src/archBuild_sconscript    Linux compiler/linker flags, pkg-config, sources
 #   src/osara.h                 STL+fmt pre-includes, swell.h, GetAncestor shim
+#   src/paramsUi.cpp            slider value text, Control key, no query at range ends
 #   src/reaper_osara.cpp        Linux _outputMessage + init/destroy + accel hooks
 #   src/translation.cpp         keep '&' in translations on Linux, as control text does
 #   src/updateCheck.cpp         httpGet.h -> httpget.h (case-sensitive FS)

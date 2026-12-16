@@ -32,6 +32,9 @@
 #include "fxChain.h"
 #include "resource.h"
 #include "translation.h"
+#if !defined(_WIN32) && !defined(__APPLE__)
+#include "linuxa11y_wrapper.h"
+#endif
 
 using namespace std;
 using namespace fmt::literals;
@@ -387,11 +390,18 @@ class ParamsDialog {
 		if (!this->suppressValueChangeReport) {
 			this->sliderUiaProvider->fireValueChange();
 		}
-#else // _WIN32
+#elif defined(__APPLE__)
 		// We can't set the slider's accessible value on Mac.
 		if (!this->suppressValueChangeReport) {
 			outputMessage(this->valText);
 		}
+#else // Linux
+		// As on Windows, the text is the slider's accessible value, reported
+		// as a value change, which screen readers speak while the slider has
+		// focus. Announcing it instead also spoke it on top of the parameter
+		// list's item, which already includes the value.
+		LinuxA11yWrapper::setValueText(this->slider, this->valText,
+			!this->suppressValueChangeReport);
 #endif // _WIN32
 		SetWindowText(this->valueLabel, this->valText.c_str());
 		this->updateSelectedParamTreeItemText();
@@ -462,6 +472,15 @@ class ParamsDialog {
 			newVal = this->param->min;
 		} else if (step > 0 && newVal > this->param->max) {
 			newVal = this->param->max;
+		}
+		if (newVal == this->val) {
+			// Already at the end this key moves toward, so nothing can change.
+			// Querying anyway asked the parameter for its text and value about
+			// ten times at once and twenty more over the next 300 ms (see
+			// checkForValChange); for a plugin each of those is a call into the
+			// plugin, which is slow for some, such as a Windows plugin bridged
+			// into Wine, and held up the next key.
+			return;
 		}
 
 		const string origText = this->param->getValueText(this->val);
@@ -732,11 +751,12 @@ class ParamsDialog {
 				return 1; // Eat the keystroke.
 			}
 		}
-#ifdef _WIN32
-		const bool control = GetAsyncKeyState(VK_CONTROL) & 0x8000;
-#else
+#ifdef __APPLE__
 		// On Mac, SWELL maps the control key to VK_LWIN.
 		const bool control = GetAsyncKeyState(VK_LWIN) & 0x8000;
+#else
+		// Windows, and SWELL on Linux, report the control key as VK_CONTROL.
+		const bool control = GetAsyncKeyState(VK_CONTROL) & 0x8000;
 #endif
 		const bool shift = GetAsyncKeyState(VK_SHIFT) & 0x8000;
 		if (msg->wParam == VK_TAB && control) {
