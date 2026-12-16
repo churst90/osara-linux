@@ -73,11 +73,15 @@
 static inline HWND GetAncestor(HWND hwnd, UINT flags) {
 	if (!hwnd) return nullptr;
 	if (flags == GA_PARENT) return GetParent(hwnd);
-	// GA_ROOT / GA_ROOTOWNER: walk up to the topmost ancestor. SWELL doesn't
-	// distinguish owner vs parent chains, so both flags collapse to the same
-	// walk via GetParent.
+	// GA_ROOTOWNER walks the whole chain, as before. GA_ROOT stops when the
+	// next parent is only the window's owner: SWELL's GetParent returns an
+	// owned top-level window's owner, while Win32's GA_ROOT stops at that
+	// window itself.
 	HWND cur = hwnd;
 	while (HWND p = GetParent(cur)) {
+		if (flags != GA_ROOTOWNER && p == GetWindow(cur, GW_OWNER)) {
+			break;
+		}
 		cur = p;
 	}
 	return cur;

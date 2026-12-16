@@ -6876,9 +6876,58 @@ bool isMidiEditorEventListView(HWND hwnd) {
 	return isListView(hwnd) && isClassName(GetParent(hwnd), "REAPERmidieditorwnd");
 }
 
+static HWND prevFocusRoot = nullptr;
+static HWND prevPrevFocusRoot = nullptr;
+static HWND prevFocusRootControl = nullptr;
+static HWND prevPrevFocusRootControl = nullptr;
+static DWORD prevFocusRootTime = 0;
+
+// #747: when a window closes and REAPER gives focus back to an earlier
+// window, redirect focus to the window before the one that closed. Windows
+// tracks the foreground window in handleWinEvent; the poller gives us the
+// focused control, so track the root window each focus belongs to instead.
+static void maybeRedirectFocusAfterDialogClose(HWND focus) {
+	HWND root = GetAncestor(focus, GA_ROOT);
+	if (!root) {
+		return;
+	}
+	if (root == prevFocusRoot) {
+		prevFocusRootControl = focus;
+		return;
+	}
+	const DWORD now = GetTickCount();
+	const bool prevClosed = !prevFocusRoot || !IsWindow(prevFocusRoot) ||
+		!IsWindowVisible(prevFocusRoot);
+	if (now - prevFocusRootTime > 50 && prevClosed &&
+			prevPrevFocusRoot && IsWindow(prevPrevFocusRoot) &&
+			IsWindowVisible(prevPrevFocusRoot)) {
+		SetForegroundWindow(prevPrevFocusRoot);
+		HWND focused = GetFocus();
+		const bool focusInPrev = focused &&
+			GetAncestor(focused, GA_ROOT) == prevPrevFocusRoot;
+		if (!focusInPrev || focused == prevPrevFocusRoot) {
+			// SetForegroundWindow may leave focus on the window itself or fail;
+			// SWELL doesn't always restore its last focused child.
+			HWND child = prevPrevFocusRootControl;
+			if (child && IsWindow(child) &&
+					(child == prevPrevFocusRoot || IsChild(prevPrevFocusRoot, child))) {
+				SetFocus(child);
+			} else if (!focusInPrev) {
+				SetFocus(prevPrevFocusRoot);
+			}
+		}
+	}
+	prevPrevFocusRoot = prevFocusRoot;
+	prevPrevFocusRootControl = prevFocusRootControl;
+	prevFocusRoot = root;
+	prevFocusRootControl = focus;
+	prevFocusRootTime = now;
+}
+
 // The parts of Windows' handleWinEvent that don't come with the platform:
 // the poller calls this when focus moves, with the MSAA child id.
 static void handleFocusChange(HWND focus, long childId) {
+	maybeRedirectFocusAfterDialogClose(focus);
 	if (isMidiEditorEventListView(focus)) {
 		maybeHandleEventListItemFocus(focus, childId);
 	}
