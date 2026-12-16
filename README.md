@@ -57,6 +57,8 @@ What works today:
   it when note preview is on.
 - When a dialog such as Add FX closes, focus goes back to the window you
   opened it from (the FX chain), not to the track view, as on Windows.
+  One difference: on a track with no effects, F opens only Add FX on Linux,
+  with no FX chain window behind it, so Escape returns to the track view.
 - In Preferences, the help text for the focused setting is its description,
   which Orca reads with Where Am I or when it reads descriptions on focus.
   As on Windows, OSARA moves the mouse pointer to the setting to get it.

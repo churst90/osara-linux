@@ -515,8 +515,14 @@ Going through it:
   Preferences help text as the control's description
   (`LinuxA11yWrapper::setDescription`) and refocuses the previous window
   when a dialog closes (Windows issue #747). Windows compares foreground
-  windows; Linux compares the root window of each focus, and when SWELL
-  doesn't restore the window's last focused control, sets it.
+  windows; Linux compares the root window of each focus. The poller only
+  samples focus, so it can miss a window entirely (the FX chain, when REAPER
+  opens it together with Add FX). So Linux refocuses the closed window's
+  owner first and only then the root before it, and when SWELL leaves focus
+  on the window itself, focuses its last focused control or its first tab
+  stop. `OSARA_DEBUG` logs each new focus root with its owner. On a track
+  with no FX, REAPER on Linux shows Add FX alone (owned by the main window),
+  so the track view is the right place to land.
 - `GetAncestor(GA_ROOT)` (the shim in `osara.h`) stops at an owned window,
   as Win32 does. SWELL's `GetParent` returns a top-level window's owner, so
   walking parents alone climbs from any dialog to the main window.
