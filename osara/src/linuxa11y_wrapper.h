@@ -27,6 +27,11 @@ namespace LinuxA11yWrapper {
 	void startFocusHook(HWND mainHwnd);
 	void stopFocusHook();
 
+	// Register a callback to run when the focus or the focused item inside a
+	// list changes. childId is 0 for the control itself and item index + 1
+	// for a list view's focused item, as MSAA reports it.
+	void setFocusCallback(void (*callback)(HWND focus, long childId));
+
 	// translateAccel handler for VK_RETURN. SWELL's dialog wndproc maps Enter
 	// onto the dialog's default button; Win32's dialog manager activates the
 	// *focused* button when there is one. We synthesize WM_COMMAND/BN_CLICKED

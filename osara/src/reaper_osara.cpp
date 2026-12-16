@@ -6876,6 +6876,17 @@ bool isMidiEditorEventListView(HWND hwnd) {
 	return isListView(hwnd) && isClassName(GetParent(hwnd), "REAPERmidieditorwnd");
 }
 
+// The parts of Windows' handleWinEvent that don't come with the platform:
+// the poller calls this when focus moves, with the MSAA child id.
+static void handleFocusChange(HWND focus, long childId) {
+	if (isMidiEditorEventListView(focus)) {
+		maybeHandleEventListItemFocus(focus, childId);
+	}
+	if (childId > 0) {
+		maybeReportFxChainBypass(true);
+	}
+}
+
 // SWELL has no virtual key for the Menu (applications) key and passes on its
 // GDK key value instead (swell-generic-gdk.cpp, the key handler's fallback for
 // keys above 255).
@@ -7155,6 +7166,7 @@ REAPER_PLUGIN_DLL_EXPORT int REAPER_PLUGIN_ENTRYPOINT(REAPER_PLUGIN_HINSTANCE hI
 		NSA11yWrapper::init();
 #else
 		LinuxA11yWrapper::init();
+		LinuxA11yWrapper::setFocusCallback(handleFocusChange);
 		LinuxA11yWrapper::startFocusHook(mainHwnd);
 #endif
 

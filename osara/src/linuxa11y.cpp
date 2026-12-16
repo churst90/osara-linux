@@ -36,6 +36,7 @@ static SPDConnection* conn = nullptr;
 static HWND focusHookOwner = nullptr;
 static UINT_PTR focusTimerId = 0;
 static HWND lastFocus = nullptr;
+static void (*focusCallback)(HWND, long) = nullptr;
 // Identifier of the focused/selected child *within* the current focused
 // widget — list view row index for SysListView32, HTREEITEM (cast through
 // uintptr_t) for SysTreeView32. Lets the poller detect "user arrowed to a
@@ -831,11 +832,13 @@ static void CALLBACK focusPollProc(HWND, UINT, UINT_PTR, DWORD) {
 	uintptr_t innerSel = cur ? innerSelectionId(cur, classBuf) : 0;
 	bool focusChanged = (cur != lastFocus);
 	bool selectionChanged = (innerSel != lastInnerSelection);
-	const uintptr_t menuSig = menuSignature(openMenus());
+	const std::vector<HWND> menus = openMenus();
+	const uintptr_t menuSig = menuSignature(menus);
 	bool menusChanged = (menuSig != lastMenuSignature);
 	if (!focusChanged && !selectionChanged && !menusChanged) {
 		return;
 	}
+	const uintptr_t prevInnerSel = lastInnerSelection;
 	lastMenuSignature = menuSig;
 	lastFocus = cur;
 	lastInnerSelection = innerSel;
@@ -868,6 +871,19 @@ static void CALLBACK focusPollProc(HWND, UINT, UINT_PTR, DWORD) {
 	// that does not have an owner is followed through openMenus below.
 	if (strcmp(classBuf, "__SWELL_MENU") == 0) {
 		return;
+	}
+
+	// What Win32 would report as a focus event, for OSARA's own handling. In a
+	// list view, Win32 focuses the focused item rather than the list, and
+	// moving to another item focuses that; selecting the same item again
+	// (Control+Space) is not a focus change.
+	if (focusCallback && menus.empty()) {
+		const bool isList = strcasecmp(classBuf, "SysListView32") == 0;
+		if (focusChanged || (isList && (innerSel >> 1) != (prevInnerSel >> 1))) {
+			const long childId = isList ?
+				ListView_GetNextItem(cur, -1, LVNI_FOCUSED) + 1 : 0;
+			focusCallback(cur, childId);
+		}
 	}
 
 	// A dialog opening moves focus to its first control, which we'd otherwise
@@ -1232,6 +1248,10 @@ static void detachFocusSource() {
 	focusSource = nullptr;
 }
 
+void setFocusCallback(void (*callback)(HWND focus, long childId)) {
+	focusCallback = callback;
+}
+
 void startFocusHook(HWND mainHwnd) {
 	if (focusTimerId) {
 		return;
@@ -1250,6 +1270,7 @@ void stopFocusHook() {
 	focusTimerId = 0;
 	focusHookOwner = nullptr;
 	lastFocus = nullptr;
+	focusCallback = nullptr;
 	lastInnerSelection = 0;
 	lastFocusClass[0] = '\0';
 	lastDialog = nullptr;
