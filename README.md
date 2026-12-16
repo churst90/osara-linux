@@ -21,6 +21,8 @@ technical.
 | 3b | integrate ATK bridge into the plugin (fresh AtkObject per focus, role + name + state) | done |
 | 3c | AtkText + AtkValue + check / radio state via OsaraControlInfo | done |
 | 3d | SWELL tree-view + list-view inner-selection tracking; menu-popup navigation; Linux keymap; Enter→default-button | done |
+| 3e | whole-window AT-SPI tree: AtkWindow per top-level, every control with its label, list/tree/menu items with position, AtkText edits, ATK on its own thread | done |
+| 3f | the keys of OSARA's Windows keyboard hook (context menus, FX chain, list selection) | done |
 | 4 | REAPER custom widgets (track list, FX chain, etc.) — out of scope for the platform layer; needs OSARA-side scrapers | open |
 
 What works today:
@@ -28,8 +30,24 @@ What works today:
 - OSARA's own output (track names, item info, cursor position, toggle reports)
   is delivered as AT-SPI announcements, with OSARA's `interrupt` flag mapped
   onto AT-SPI politeness so urgent messages cut in and the rest queue.
+- Each REAPER window is a real AT-SPI window (frame or dialog) that activates
+  and deactivates, holding every control it shows, so a screen reader can read
+  the whole dialog. Controls without text of their own are named after the
+  label before them, as on Windows.
+- The ATK bridge runs on its own thread, so speech keeps up with fast Tab and
+  arrow presses.
 - Controls announce with proper roles: push button, check box ("checked" / "not
   checked"), radio button, edit, combo box, slider, list, list box, tree, tabs.
+- List, tree and list-box items, and menu items, report their position
+  ("2 of 14") and, in trees, their level and expanded state.
+- Edit fields can be read by character, word and line (AtkText), and typing is
+  reported as text being inserted and removed.
+- The keys OSARA adds through its Windows keyboard hook: Applications,
+  Shift+F10 and Control+Applications for context menus; Control+Enter to
+  double-click a list item; Control+Up/Down Arrow and Control+Space for
+  non-contiguous selection in lists; F6, Control+B, Control+Tab and
+  Alt+Down Arrow in the FX chain; Control to stop a MIDI preview.
+- Translations load fully: labels with an access key (`&`) are translated too.
 - Arrowing *inside* a container announces the new item — list views, trees,
   list boxes, combo boxes and tab controls, none of which move focus when
   their selection changes.
@@ -50,6 +68,10 @@ What does not work yet:
 - Tab controls announce position ("2 of 5") but not the tab's name: SWELL
   stores tab labels in private data and exposes no getter for them. See
   DEVNOTES, "SWELL sharp edges".
+- Edit fields: the caret isn't tracked (SWELL keeps it private), and only
+  the first 1023 bytes of a field's text are exposed.
+- The send-controls context menu that Windows OSARA builds from MSAA isn't
+  ported (part of Phase 4).
 - Progress bars announce their role but not their value — SWELL implements
   no `PBM_GETPOS`.
 - Menu item state strings ("checked", "submenu") are English-only; they don't
@@ -196,3 +218,5 @@ additions are GPLv2 too.
 Upstream OSARA by James Teh / NV Access — https://github.com/jcsteh/osara.
 Linux port by Cody Thurst, with [Claude Code](https://claude.com/claude-code)
 as a pair-programming collaborator.
+The whole-window AT-SPI tree, the keyboard-hook keys and the translation fix
+in 0.2.0 are by [RealAmethyst](https://github.com/RealAmethyst).
