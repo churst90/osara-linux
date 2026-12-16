@@ -1735,7 +1735,12 @@ void cmdMidiNoteSplitOrJoin(int command) {
 	}
 }
 
-#ifdef _WIN32
+#ifndef CHILDID_SELF
+// SWELL has no MSAA. Callers on Linux pass 0 for the list itself, as Windows
+// does, and the focused item's index plus 1 for an item.
+#define CHILDID_SELF 0
+#endif
+
 using MidiEventListDataIterator = MidiEventIterator<MidiEventListData, HWND>;
 
 void focusNearestMidiEvent(HWND hwnd) {
@@ -1787,8 +1792,14 @@ void cmdMidiFilterWindow(int command) {
 	HWND editor = MIDIEditor_GetActive();
 	MIDIEditor_OnCommand(editor, command);
 	// TODO: we could also check the command state was "off", to skip searching otherwise
+#ifdef _WIN32
 	HWND filter = FindWindowW(L"#32770",
 		widen(LocalizeString("Filter Events", "midi_DLG_128", 0)).c_str());
+#else
+	// SWELL's dialogs don't have Win32's dialog class, so find it by title.
+	HWND filter = FindWindowEx(nullptr, nullptr, nullptr,
+		LocalizeString("Filter Events", "midi_DLG_128", 0));
+#endif
 	if (filter && (filter != GetFocus())) {
 		SetFocus(filter); // focus the window
 	}
@@ -1821,8 +1832,6 @@ void maybeHandleEventListItemFocus(HWND hwnd, long childId) {
 	MediaItem_Take* take = MIDIEditor_GetTake(editor);
 	previewNotes(take, {note});
 }
-
-#endif // _WIN32
 
 #ifndef __APPLE__
 void toggleListViewItemSelection(HWND list) {

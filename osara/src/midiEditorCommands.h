@@ -53,11 +53,9 @@ void cmdMidiMoveToPrevItem(int command) ;
 void cmdMidiMoveToTrack(int command);
 void cmdMidiSelectSamePitchStartingInTimeSelection(int command) ;
 void cmdMidiNoteSplitOrJoin(int command);
-#ifdef _WIN32
 void cmdFocusNearestMidiEvent(int command);
 void cmdMidiFilterWindow(int command);
 void maybeHandleEventListItemFocus(HWND hwnd, long childId);
-#endif
 #ifndef __APPLE__
 void toggleListViewItemSelection(HWND list);
 #endif

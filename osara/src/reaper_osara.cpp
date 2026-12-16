@@ -6325,12 +6325,10 @@ Command COMMANDS[] = {
 	{MIDI_EVENT_LIST_SECTION, {{0, 0, 40836}, nullptr}, nullptr, cmdMidiMoveToTrack}, // Activate previous MIDI track
 	{MIDI_EDITOR_SECTION, {{0, 0, 40664}, nullptr}, nullptr, cmdMidiToggleSelCC}, // Edit: Toggle selection of all CC events under selected notes
 	{MIDI_EDITOR_SECTION, {{0, 0, 42469}, nullptr}, nullptr, cmdMidiInsertCC}, // Edit: Insert CC event at edit cursor in current lane
-#ifdef _WIN32
 	{MIDI_EDITOR_SECTION, {{0, 0, 40762}, nullptr}, nullptr, cmdMidiFilterWindow}, // Filter: Show/hide filter window...
 	{MIDI_EDITOR_SECTION, {{ 0, 0, 40471}, nullptr}, nullptr, cmdMidiFilterWindow }, // Filter: Enable/disable event filter and show/hide filter window...
 	{MIDI_EVENT_LIST_SECTION, {{ 0, 0, 40762}, nullptr}, nullptr, cmdMidiFilterWindow}, // Filter: Show/hide filter window...
 	{MIDI_EVENT_LIST_SECTION, {{ 0, 0, 40471}, nullptr}, nullptr, cmdMidiFilterWindow}, // Filter: Enable/disable event filter and show/hide filter window...
-#endif
 };
 
 // Our own commands.
@@ -6428,9 +6426,7 @@ Command OSARA_COMMANDS[] = {
 	{MIDI_EDITOR_SECTION, {DEFACCEL, _t("OSARA: Move to next midi item on track")}, "OSARA_MIDINEXTITEM", cmdMidiMoveToNextItem},
 	{MIDI_EDITOR_SECTION, {DEFACCEL, _t("OSARA: Select all notes with the same pitch starting in time selection")}, "OSARA_SELSAMEPITCHTIMESEL", cmdMidiSelectSamePitchStartingInTimeSelection},
 	{ MIDI_EDITOR_SECTION, {DEFACCEL, _t("OSARA: Mute next message from OSARA")}, "OSARA_ME_MUTENEXTMESSAGE", cmdMuteNextMessage},
-#ifdef _WIN32
 	{MIDI_EVENT_LIST_SECTION, {DEFACCEL, _t("OSARA: Focus event nearest edit cursor")}, "OSARA_FOCUSMIDIEVENT", cmdFocusNearestMidiEvent},
-#endif
 	{ MIDI_EVENT_LIST_SECTION, {DEFACCEL, _t("OSARA: Mute next message from OSARA")}, "OSARA_ML_MUTENEXTMESSAGE", cmdMuteNextMessage},
 	{ MEDIA_EXPLORER_SECTION, {DEFACCEL, _t("OSARA: Mute next message from OSARA")}, "OSARA_MX_MUTENEXTMESSAGE", cmdMuteNextMessage},
 };
@@ -6948,6 +6944,54 @@ static void moveListViewFocus(HWND list, int delta) {
 	ListView_EnsureVisible(list, next, FALSE);
 }
 
+// F10 moves to the menu bar on Windows. SWELL has no such key: the only way
+// into its menu bar from the keyboard is Alt plus a menu's access key, which
+// DefWindowProc handles. So F10 opens the first menu as Alt plus its access key
+// would; SWELL has no state where the menu bar is highlighted with no menu
+// open, and Left and Right then move between the menus. It runs from a timer,
+// as a menu's own loop gets no keys while SWELL is still handling the key.
+static bool openFirstMenuBarMenu(HWND focus) {
+	HWND root = GetAncestor(focus, GA_ROOT);
+	HMENU menu = root ? GetMenu(root) : nullptr;
+	if (!menu) {
+		return false;
+	}
+	const int count = GetMenuItemCount(menu);
+	for (int i = 0; i < count; ++i) {
+		char text[256] = "";
+		MENUITEMINFO info{};
+		info.cbSize = sizeof(info);
+		info.fMask = MIIM_TYPE | MIIM_STATE;
+		info.dwTypeData = text;
+		info.cch = sizeof(text);
+		if (!GetMenuItemInfo(menu, i, TRUE, &info) || info.fType != MFT_STRING ||
+				(info.fState & MF_GRAYED)) {
+			continue;
+		}
+		// The access key follows the first '&' that isn't doubled.
+		for (const char* p = text; *p; ++p) {
+			if (*p != '&') {
+				continue;
+			}
+			if (p[1] == '&') {
+				++p;
+				continue;
+			}
+			const WPARAM letter = toupper((unsigned char)p[1]);
+			if (!(letter >= 'A' && letter <= 'Z') && !(letter >= '0' && letter <= '9')) {
+				break;
+			}
+			CallLater([root, letter] {
+				if (IsWindow(root)) {
+					DefWindowProc(root, WM_KEYDOWN, letter, FVIRTKEY | FALT);
+				}
+			}, 0);
+			return true;
+		}
+	}
+	return false;
+}
+
 // The keys OSARA's Windows keyboard hook (keyboardHookProc) handles, for
 // Linux, which has no such hook. REAPER's accelerator hook sees the keys of
 // its main window and modeless windows, the FX chain and the MIDI editor
@@ -6980,6 +7024,11 @@ static int linuxKeysTranslateAccel(MSG* msg) {
 			showReaperContextMenu(0);
 		}
 		return 1;
+	}
+	if (key == VK_F10 && !shift && !alt && !control) {
+		if (openFirstMenuBarMenu(focus)) {
+			return 1;
+		}
 	}
 	if (key == VK_CONTROL && msg->message == WM_SYSKEYDOWN) {
 		if (cancelPendingMidiPreviewNotesOff()) {
