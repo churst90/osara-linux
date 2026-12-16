@@ -23,7 +23,7 @@ technical.
 | 3d | SWELL tree-view + list-view inner-selection tracking; menu-popup navigation; Linux keymap; Enter→default-button | done |
 | 3e | whole-window AT-SPI tree: AtkWindow per top-level, every control with its label, list/tree/menu items with position, AtkText edits, ATK on its own thread | done |
 | 3f | the keys of OSARA's Windows keyboard hook (context menus, FX chain, list selection) | done |
-| 4 | REAPER custom widgets (track list, FX chain, etc.) — out of scope for the platform layer; needs OSARA-side scrapers | open |
+| 4 | the rest of Windows OSARA: F10 to the menu bar and the MIDI event list (done); what Windows does on each focus change; send controls | in progress |
 
 What works today:
 - Orca speaks REAPER through the AT-SPI bridge — no speech-dispatcher duplicate.
@@ -47,6 +47,13 @@ What works today:
   double-click a list item; Control+Up/Down Arrow and Control+Space for
   non-contiguous selection in lists; F6, Control+B, Control+Tab and
   Alt+Down Arrow in the FX chain; Control to stop a MIDI preview.
+- F10 opens the first menu of the menu bar (File in the main window), and
+  Left and Right Arrow move between menus. SWELL has no state where the menu
+  bar is highlighted with no menu open, so a menu is always open.
+- The track view, items, the MIDI editor's notes and chords, and the MIDI
+  event list: OSARA reads these through its own commands, the same on Linux as
+  on Windows. The event list's "Focus event nearest edit cursor" command and
+  the keys that move to the filter window work too.
 - Translations load fully: labels with an access key (`&`) are translated too.
 - Arrowing *inside* a container announces the new item — list views, trees,
   list boxes, combo boxes and tab controls, none of which move focus when
@@ -62,16 +69,18 @@ What works today:
   REAPER, see above.
 
 What does not work yet:
-- REAPER's native track view, FX chain list, MIDI editor — these are
-  custom-drawn widgets that AT-SPI can't see, and upstream OSARA scrapes
-  them on Windows via MSAA. Porting those scrapers to Linux is Phase 4.
+- Things Windows OSARA does each time focus moves (Phase 4): playing the
+  note you arrow to in the MIDI event list when note preview is on, saying
+  "bypassed" while arrowing the FX chain, reading the Preferences help text
+  for the focused setting, and returning focus to the right window when a
+  dialog such as Add FX closes.
 - Tab controls announce position ("2 of 5") but not the tab's name: SWELL
   stores tab labels in private data and exposes no getter for them. See
   DEVNOTES, "SWELL sharp edges".
 - Edit fields: the caret isn't tracked (SWELL keeps it private), and only
   the first 1023 bytes of a field's text are exposed.
 - The send-controls context menu that Windows OSARA builds from MSAA isn't
-  ported (part of Phase 4).
+  ported yet (Phase 4).
 - Progress bars announce their role but not their value — SWELL implements
   no `PBM_GETPOS`.
 - Menu item state strings ("checked", "submenu") are English-only; they don't

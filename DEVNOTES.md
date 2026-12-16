@@ -288,6 +288,13 @@ same keys there first:
 - Control+Up / Control+Down / Control+Space in multi-selection list views,
   Shift+Space in the MIDI editor's event list, and Control alone to stop a
   MIDI preview, with the Windows hook's exclusions.
+- F10 alone (`openFirstMenuBarMenu`). This isn't from the Windows hook:
+  Win32 itself moves F10 to the menu bar. SWELL's only keyboard way into
+  the menu bar is Alt plus an access key, handled in `DefWindowProc`, so F10
+  finds the first enabled menu's access key and sends that. SWELL has no
+  "menu bar highlighted, no menu open" state, so a menu always opens. It is
+  sent from a `CallLater`: a menu's loop started while SWELL is still
+  dispatching the F10 gets no keys.
 
 `isClassName` compares case-insensitively on Linux, as Win32 does: SWELL's
 combo box class is "combobox".
@@ -479,12 +486,35 @@ unhelpful role), the workflow is:
    without changing focus), extend `innerSelectionId()` so the poller
    notices the change.
 
-## Phase 4: REAPER's native widgets
+## Phase 4: the rest of Windows OSARA
 
-The big remaining gap is REAPER's custom-drawn widgets that bypass
-SWELL entirely: the track list (`REAPERTrackListWindow`), FX chain,
-MIDI editor, etc. Upstream OSARA on Windows handles these via custom
-scrapers wired into MSAA. The same scrapers will work on Linux, but
-they need to route their output through `linuxa11y_atk_announce()`
-instead of MSAA. That's a separate workstream from the platform layer
-this port establishes.
+An earlier version of this section said Windows OSARA reads the track view,
+FX chain and MIDI editor with MSAA "scrapers" that Linux would need. It
+doesn't. REAPER's track view and MIDI editor are custom-drawn on Windows too,
+and OSARA reads them through its own commands (move to next track, next
+chord, and so on), which build and run on Linux unchanged. The FX chain and
+the MIDI event list are ordinary list views, which SWELL has.
+
+What Windows OSARA has that Linux doesn't is code under `#ifdef _WIN32`.
+Going through it:
+
+- Ported: the keyboard hook keys (see "Keys from OSARA's Windows keyboard
+  hook"), the parameter slider value text, the FX chain helpers, and the
+  MIDI event list commands in `midiEditorCommands.cpp`
+  (`cmdFocusNearestMidiEvent`, `cmdMidiFilterWindow`; the filter window is
+  found by title, as SWELL dialogs aren't class "#32770").
+- Not needed: UI Automation (`uia.cpp`, `resetUia`), Win32-only cosmetic
+  fixes (`removeHasSetSelSubclassProc`, `EM_SETLIMITTEXT`).
+- Still to port: `handleWinEvent`, which Windows runs on every focus change.
+  It plays the note under the event list's focused item, reports FX
+  bypass while arrowing the chain, adds the Preferences help text as the
+  focused control's description, and refocuses the previous window when a
+  dialog closes onto the main window (Windows issue #747). Linux needs a
+  focus-change callback from the poller (`focusPollProc`) into
+  `reaper_osara.cpp` for these.
+- Still to port: the send-controls menu (`getSendContainer`, `sendMenu`),
+  which walks the track's send controls through MSAA. On Linux it would
+  walk the SWELL child windows instead.
+- Not portable as is: `sendNameChangeEventToMidiEditorEventListItem`, which
+  makes screen readers re-read an event list item after OSARA changes its
+  value. Linux needs the AT-SPI bridge to re-announce the focused item.
