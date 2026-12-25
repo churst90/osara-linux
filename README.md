@@ -236,3 +236,4 @@ Linux port by Cody Thurst, with [Claude Code](https://claude.com/claude-code)
 as a pair-programming collaborator.
 The whole-window AT-SPI tree, the keyboard-hook keys and the translation fix
 in 0.2.0 are by [RealAmethyst](https://github.com/RealAmethyst).
+The track view's name and role in 0.3.1 are by [serrebidev](https://github.com/serrebidev).
