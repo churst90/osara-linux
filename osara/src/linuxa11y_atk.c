@@ -666,6 +666,11 @@ static AtkRole role_from_class(const char *cls) {
 	if (!g_ascii_strcasecmp(cls, "msctls_progress32")) return ATK_ROLE_PROGRESS_BAR;
 	if (!g_ascii_strcasecmp(cls, "msctls_updown32"))   return ATK_ROLE_SPIN_BUTTON;
 	if (!g_ascii_strcasecmp(cls, "#32770"))          return ATK_ROLE_DIALOG;
+	/* The track view. REAPER draws it, so it has no role of its own, and a
+	 * screen reader says "unknown" whenever the focus returns to it. */
+	if (!g_ascii_strcasecmp(cls, "REAPERTrackListWindow") ||
+			!g_ascii_strcasecmp(cls, "REAPERtrackvu") ||
+			!g_ascii_strcasecmp(cls, "REAPERTCPDisplay")) return ATK_ROLE_PANEL;
 	/* Not window classes: the items the C++ side gives for lists and trees. */
 	if (!g_ascii_strcasecmp(cls, "ListItem"))        return ATK_ROLE_LIST_ITEM;
 	if (!g_ascii_strcasecmp(cls, "TreeItem"))        return ATK_ROLE_TREE_ITEM;

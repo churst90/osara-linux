@@ -27,6 +27,8 @@
 #include <cstdlib>
 #include <map>
 
+bool isTrackViewWindow(HWND hwnd); // reaper_osara.cpp
+
 namespace LinuxA11yWrapper {
 
 // speech-dispatcher only fires when the ATK bridge isn't usable (e.g. no
@@ -371,7 +373,8 @@ static void describeControl(HWND hwnd, const char* cls, ControlRecord& rec) {
 	// there is no way to read the current value back. The role alone still
 	// gets announced via role_from_class().
 
-	rec.name = spokenName;
+	// REAPER draws the track view, so it has no text.
+	rec.name = spokenName.empty() && isTrackViewWindow(hwnd) ? "track view" : spokenName;
 }
 
 static bool isListLike(const char* cls) {
